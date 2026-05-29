@@ -1,0 +1,196 @@
+import { Suspense, type ReactNode } from "react";
+import Script from "next/script";
+import { PublicFooter } from "@/components/public/PublicFooter";
+import PublicHeaderSwitch from "@/components/public/PublicHeaderSwitch";
+import PageViewTracker from "@/components/analytics/PageViewTracker";
+import WhatsappFloatingChat from "@/components/shared/WhatsappFloatingChat";
+import VisitorSalesChat from "@/components/shared/VisitorSalesChat";
+import { getPriceValidUntil, FUNJET_PHONE } from "@/lib/seo";
+
+const OFFER_SERVICE_SCHEMA = {
+  "@type": "Offer",
+  priceValidUntil: getPriceValidUntil(),
+  shippingDetails: {
+    "@type": "OfferShippingDetails",
+    doesNotShip: true,
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: "DO"
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 1,
+        unitCode: "d"
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 1,
+        unitCode: "d"
+      }
+    }
+  },
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy",
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+    applicableCountry: "DO",
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/FreeReturn"
+  }
+};
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OnlineBusiness",
+      "@id": "https://funjet.tours/#organization",
+      name: "Funjet",
+      url: "https://funjet.tours/",
+      logo: "https://funjet.tours/logo.png",
+      image: "https://funjet.tours/icon.png",
+      description:
+        "Tour operador de experiencias, traslados privados, rent a car y servicios turisticos en Republica Dominicana.",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios Funjet",
+        itemListElement: [
+          {
+            ...OFFER_SERVICE_SCHEMA,
+            itemOffered: {
+              "@type": "Service",
+              name: "Tours y Excursiones",
+              url: "https://funjet.tours/tours"
+            }
+          },
+          {
+            ...OFFER_SERVICE_SCHEMA,
+            itemOffered: {
+              "@type": "Service",
+              name: "Traslados Privados",
+              url: "https://funjet.tours/traslado"
+            }
+          },
+          {
+            ...OFFER_SERVICE_SCHEMA,
+            itemOffered: {
+              "@type": "Service",
+              name: "Rent a Car",
+              url: "https://funjet.tours/rent-a-car"
+            }
+          }
+        ]
+      }
+    }
+  ]
+};
+
+const TRAVEL_AGENCY_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: "Funjet",
+  alternateName: "Funjet Global",
+  url: "https://funjet.tours",
+  logo: "https://funjet.tours/logo.png",
+  image: "https://funjet.tours/icon.png",
+  telephone: FUNJET_PHONE,
+  email: "info@funjet.tours",
+  description:
+    "Plataforma lider en la gestion de experiencias turisticas y traslados privados a nivel global.",
+  areaServed: {
+    "@type": "Country",
+    name: "Worldwide"
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "DO"
+  },
+  hasPart: [
+    {
+      "@type": "WebPage",
+      name: "Traslados Privados",
+      url: "https://funjet.tours/traslado",
+      description: "Traslado de lujo y traslados de aeropuerto con estandar internacional."
+    },
+    {
+      "@type": "WebPage",
+      name: "Rent a Car",
+      url: "https://funjet.tours/rent-a-car",
+      description: "Renta de vehiculos y asistencia para viajes en Republica Dominicana."
+    },
+    {
+      "@type": "WebPage",
+      name: "Destinos Globales",
+      url: "https://funjet.tours/destinations",
+      description: "Guia de experiencias en los destinos mas importantes del mundo."
+    }
+  ]
+};
+
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://funjet.tours/#website",
+  url: "https://funjet.tours/",
+  name: "Funjet",
+  inLanguage: ["es", "en", "fr"],
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://funjet.tours/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+};
+
+export default function PublicLayout({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Script async src="https://www.googletagmanager.com/gtag/js?id=G-R3L9DE7KXL" strategy="lazyOnload" />
+      <Script id="gtag-init" strategy="lazyOnload">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-R3L9DE7KXL', {
+            send_page_view: false,
+            anonymize_ip: true
+          });
+          gtag('config', 'AW-17889405007');
+        `}
+      </Script>
+      <div className="flex min-h-screen flex-col bg-transparent text-slate-900">
+        <PageViewTracker />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_SCHEMA)
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(TRAVEL_AGENCY_SCHEMA)
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(WEBSITE_SCHEMA)
+          }}
+        />
+        <PublicHeaderSwitch />
+
+        <main className="flex-1">{children}</main>
+
+        <Suspense fallback={null}>
+          <VisitorSalesChat />
+          <WhatsappFloatingChat />
+        </Suspense>
+        <PublicFooter />
+      </div>
+    </>
+  );
+}

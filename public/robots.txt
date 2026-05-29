@@ -1,0 +1,38 @@
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-externalfetcher
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /portal
+Disallow: /customer
+Disallow: /checkout
+Disallow: /search
+Disallow: /preview
+
+Sitemap: https://funjet.tours/sitemap-index.xml
+Sitemap: https://funjet.tours/sitemap.xml
+Sitemap: https://funjet.tours/sitemap-hotels.xml
+Sitemap: https://funjet.tours/sitemap-transfers.xml
+Sitemap: https://funjet.tours/sitemap-golden-transfer-pages.xml
+Sitemap: https://funjet.tours/sitemap-tour-variants.xml
+Sitemap: https://funjet.tours/sitemap-golden-tour-pages.xml
+Sitemap: https://funjet.tours/sitemap-things-to-do.xml
+Sitemap: https://funjet.tours/sitemap-party-boat.xml
+Sitemap: https://funjet.tours/sitemap-santo-domingo.xml
+Sitemap: https://funjet.tours/sitemap-samana-whale.xml
+Sitemap: https://funjet.tours/sitemap-buggy-atv.xml
+Sitemap: https://funjet.tours/sitemap-parasailing.xml
+Sitemap: https://funjet.tours/sitemap-safety-guides.xml
+Sitemap: https://funjet.tours/sitemap-i18n.xml
+Sitemap: https://funjet.tours/sitemap-images.xml
+Sitemap: https://funjet.tours/sitemap-seo-only-tours.xml
+Sitemap: https://funjet.tours/sitemap-transfer-seo-only.xml
+Sitemap: https://funjet.tours/sitemap-prodiscovery.xml
+Sitemap: https://funjet.tours/sitemap-blog.xml
+Sitemap: https://funjet.tours/sitemap-urgent-discovered.xml
+Sitemap: https://funjet.tours/sitemap-rent-a-car.xml

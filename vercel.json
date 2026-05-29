@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/transfer-review-reminders",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/cron/gemini-seo-factory",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/gemini-rent-car-seo-factory",
+      "schedule": "0 4 */2 * *"
+    },
+    {
+      "path": "/api/cron/news-search-console",
+      "schedule": "5 * * * *"
+    },
+    {
+      "path": "/api/cron/seo-cleanup",
+      "schedule": "30 9 * * *"
+    }
+  ]
+}

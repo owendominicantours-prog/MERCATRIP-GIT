@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import RentCarDetailPage from "@/components/rentals/RentCarDetailPage";
+import {
+  buildRentCarDescription,
+  buildRentCarH1,
+  getRentCarOption,
+  getRentCarOptionPath
+} from "@/data/rentCarFleet";
+import { getRentCarFleetSettings } from "@/lib/rentCarSettings";
+
+export const revalidate = 86400;
+
+type PageProps = {
+  params: Promise<{ locationId: string; categorySlug: string }>;
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locationId, categorySlug } = await params;
+  const settings = await getRentCarFleetSettings();
+  const option = getRentCarOption(locationId, categorySlug, settings);
+  if (!option) return {};
+  const title = `${buildRentCarH1(option, "es")} | Funjet`;
+  const description = buildRentCarDescription(option, "es");
+  const path = getRentCarOptionPath(option.locationId, option.categorySlug, "es");
+  return {
+    title,
+    description,
+    alternates: { canonical: `https://funjet.tours${path}` },
+    openGraph: {
+      title,
+      description,
+      url: `https://funjet.tours${path}`,
+      siteName: "Funjet",
+      type: "website",
+      images: [{ url: `https://funjet.tours${option.image}` }]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`https://funjet.tours${option.image}`]
+    }
+  };
+}
+
+export default async function Page({ params }: PageProps) {
+  const { locationId, categorySlug } = await params;
+  const settings = await getRentCarFleetSettings();
+  return <RentCarDetailPage locationId={locationId} categorySlug={categorySlug} locale="es" settings={settings} />;
+}

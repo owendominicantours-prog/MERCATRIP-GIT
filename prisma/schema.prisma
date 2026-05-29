@@ -1,0 +1,1238 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum VehicleCategory {
+  SEDAN
+  VAN
+  SUV
+  VIP
+  BUS
+}
+
+enum TransferLocationType {
+  HOTEL
+  AIRPORT
+  PLACE
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model AgencyProfile {
+  id                String  @id
+  userId            String  @unique
+  companyName       String
+  approved          Boolean @default(false)
+  commissionPercent Float   @default(20)
+  User              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id                      String                  @id @default(cuid())
+  tourId                  String
+  tourOptionId            String?
+  tourOptionName          String?
+  tourOptionType          String?
+  tourOptionPrice         Float?
+  userId                  String
+  status                  String                  @default("CONFIRMED")
+  source                  String                  @default("WEB")
+  customerName            String
+  customerEmail           String
+  customerPhone           String?
+  bookingCode             String?                 @unique
+  travelDate              DateTime                @map("date")
+  paxAdults               Int                     @default(1)
+  paxChildren             Int                     @default(0)
+  passengers              Int?
+  pickup                  String?
+  hotel                   String?
+  originAirport           String?
+  pickupNotes             String?
+  discountPercent         Float?
+  discountAmount          Float?
+  totalAmount             Float
+  stripeSessionId         String?                 @map("stripe_session_id")
+  stripePaymentIntentId   String?                 @map("stripe_payment_intent_id")
+  stripeCheckoutUrl       String?                 @map("stripe_checkout_url")
+  paymentStatus           String?                 @map("payment_status")
+  supplierAmount          Float?
+  platformFee             Float?
+  agencyFee               Float?
+  startTime               String?
+  tripType                String?                 @default("one-way")
+  returnTravelDate        DateTime?
+  returnStartTime         String?
+  flightNumber            String?
+  flowType                String?                 @default("tour")
+  transferVehicleId       String?
+  transferVehicleName     String?
+  transferVehicleCategory String?
+  cancellationReason      String?
+  cancellationByRole      String?
+  cancellationAt          DateTime?
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime?               @updatedAt
+  User                    User                    @relation(fields: [userId], references: [id])
+  Tour                    Tour                    @relation(fields: [tourId], references: [id])
+  TourOption              TourOption?             @relation(fields: [tourOptionId], references: [id], onDelete: SetNull)
+  AgencyProLink           AgencyProLink?          @relation("AgencyProBookings", fields: [agencyProLinkId], references: [id])
+  agencyProLinkId         String?
+  AgencyTransferLink      AgencyTransferLink?     @relation("AgencyTransferBookings", fields: [agencyTransferLinkId], references: [id])
+  agencyTransferLinkId    String?
+  agencyMarkupAmount      Float?
+  agencyPricingMode       Boolean                 @default(false)
+  Conversation            Conversation?
+  paymentBrand            String?                 @map("payment_brand")
+  paymentLast4            String?                 @map("payment_last4")
+  paymentMethod           String?                 @map("payment_method")
+  TourReviews             TourReview[]
+  TransferReviews         TransferReview[]
+  TransferReviewReminder  TransferReviewReminder?
+}
+
+model Conversation {
+  id                      String                    @id
+  type                    String                    @default("SUPPORT")
+  reservationId           String?                   @unique
+  linkedBookingId         String?
+  status                  String                    @default("OPEN")
+  priority                String                    @default("NORMAL")
+  assignedDepartmentId    String?
+  assignedEmployeeId      String?
+  escalatedAt             DateTime?
+  closedAt                DateTime?
+  internalNote            String?                   @db.Text
+  createdById             String
+  createdAt               DateTime                  @default(now())
+  updatedAt               DateTime
+  User                    User                      @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  Booking                 Booking?                  @relation(fields: [reservationId], references: [id])
+  assignedDepartment      WorkplaceDepartment?      @relation("SupportAssignedDepartment", fields: [assignedDepartmentId], references: [id], onDelete: SetNull)
+  assignedEmployee        WorkplaceEmployee?        @relation("SupportAssignedEmployee", fields: [assignedEmployeeId], references: [id], onDelete: SetNull)
+  ConversationParticipant ConversationParticipant[]
+  Message                 Message[]
+
+  @@index([type])
+  @@index([status])
+  @@index([priority])
+  @@index([linkedBookingId])
+  @@index([assignedDepartmentId])
+  @@index([assignedEmployeeId])
+  @@index([updatedAt])
+}
+
+model ConversationParticipant {
+  conversationId String
+  userId         String
+  role           String?      @default("MEMBER")
+  User           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+}
+
+model LandingPage {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  body      String
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model LandingPageTraffic {
+  slug      String   @id
+  visits    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Message {
+  id             String       @id
+  conversationId String
+  senderId       String
+  senderRole     String
+  content        String
+  createdAt      DateTime     @default(now())
+  User           User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  Conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model Notification {
+  id         String   @id
+  type       String?
+  role       String?
+  title      String
+  message    String?
+  body       String?
+  bookingId  String?
+  metadata   String?
+  caseNumber String?
+  isRead     Boolean  @default(false) @map("read")
+  createdAt  DateTime @default(now())
+}
+
+model NotificationEmailSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  label       String
+  description String?
+  recipients  String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteContentSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  content   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HonorClient {
+  id         String   @id @default(cuid())
+  fullName   String
+  vipTitle   String
+  message    String   @db.Text
+  vipTitleEs String?
+  vipTitleEn String?
+  vipTitleFr String?
+  messageEs  String?  @db.Text
+  messageEn  String?  @db.Text
+  messageFr  String?  @db.Text
+  photoUrl   String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model PartnerApplication {
+  id           String   @id @default(cuid())
+  role         String
+  companyName  String
+  contactName  String
+  contactRole  String
+  email        String
+  phone        String
+  country      String
+  website      String?
+  serviceTypes String
+  description  String
+  documentName String?
+  documentUrl  String?
+  status       String   @default("PENDING")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  userId       String?
+  User         User?    @relation(fields: [userId], references: [id])
+}
+
+model Offer {
+  id            String          @id @default(cuid())
+  supplierId    String
+  tourId        String
+  title         String
+  description   String
+  discountType  String          @default("PERCENT")
+  discountValue Float           @default(0)
+  active        Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  Tour          Tour            @relation(fields: [tourId], references: [id])
+  Supplier      SupplierProfile @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  OfferTours    OfferTour[]
+}
+
+model OfferTour {
+  id        String   @id @default(cuid())
+  offerId   String
+  tourId    String
+  createdAt DateTime @default(now())
+
+  Offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  Tour  Tour  @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([offerId, tourId])
+  @@index([tourId])
+}
+
+/// Fase 1: definición de países/destinos públicos para catálogo. Las relaciones y migraciones se aplicarán después.
+model Country {
+  id                  String             @id @default(cuid())
+  name                String
+  slug                String             @unique
+  code                String             @unique
+  shortDescription    String?
+  heroImage           String?
+  destinations        Destination[]
+  locations           Location[]         @relation("CountryLocations")
+  tours               Tour[]             @relation("CountryTours")
+  microZones          MicroZone[]        @relation("CountryMicroZones")
+  transferZones       TransferZone[]
+  transferRates       TransferRate[]
+  transferZonesV2     TransferZoneV2[]
+  transferLocationsV2 TransferLocation[]
+  transferRoutesV2    TransferRoute[]
+}
+
+model Destination {
+  id               String      @id @default(cuid())
+  name             String
+  slug             String      @unique
+  shortDescription String?
+  heroImage        String?
+  country          Country     @relation(fields: [countryId], references: [id])
+  countryId        String
+  tours            Tour[]      @relation("TourDestination")
+  departureTours   Tour[]      @relation("TourDepartureDestination")
+  microZones       MicroZone[] @relation("DestinationMicroZones")
+  locations        Location[]  @relation("LocationDestination")
+}
+
+model MicroZone {
+  id            String      @id @default(cuid())
+  name          String
+  slug          String      @unique
+  destination   Destination @relation("DestinationMicroZones", fields: [destinationId], references: [id])
+  destinationId String
+  country       Country     @relation("CountryMicroZones", fields: [countryCode], references: [code])
+  countryCode   String
+  locations     Location[]  @relation("MicroZoneLocations")
+  tours         Tour[]      @relation("TourMicroZone")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Location {
+  id            String       @id @default(cuid())
+  name          String
+  slug          String       @unique
+  authorized    Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  country       Country      @relation("CountryLocations", fields: [countryId], references: [code])
+  countryId     String       @default("RD")
+  destination   Destination? @relation("LocationDestination", fields: [destinationId], references: [id])
+  destinationId String?
+  microZone     MicroZone?   @relation("MicroZoneLocations", fields: [microZoneId], references: [id])
+  microZoneId   String?
+}
+
+model TransferPoint {
+  id           String                @id @default(cuid())
+  name         String
+  code         String?               @unique
+  slug         String                @unique
+  type         String                @default("general")
+  description  String?
+  meta         Json?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  zones        TransferZone[]
+  destinations TransferDestination[]
+
+  @@map("TransferOrigin")
+}
+
+model TransferZone {
+  id               String                @id @default(cuid())
+  name             String
+  slug             String                @unique
+  countryCode      String
+  description      String?
+  meta             Json?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  country          Country               @relation(fields: [countryCode], references: [code])
+  originId         String?
+  origin           TransferPoint?        @relation(fields: [originId], references: [id])
+  destinations     TransferDestination[]
+  originRates      TransferRate[]        @relation("OriginRates")
+  destinationRates TransferRate[]        @relation("DestinationRates")
+}
+
+model TransferDestination {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  description      String?
+  heroImage        String?
+  zoneId           String
+  originId         String?
+  pricingOverrides Json?
+  locationSlug     String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  zone   TransferZone   @relation(fields: [zoneId], references: [id])
+  origin TransferPoint? @relation(fields: [originId], references: [id])
+
+  @@index([zoneId])
+}
+
+model TransferRate {
+  id                String          @id @default(cuid())
+  originZoneId      String
+  destinationZoneId String
+  countryCode       String
+  vehicleCategory   VehicleCategory
+  price             Float
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  originZone      TransferZone @relation("OriginRates", fields: [originZoneId], references: [id])
+  destinationZone TransferZone @relation("DestinationRates", fields: [destinationZoneId], references: [id])
+  country         Country      @relation(fields: [countryCode], references: [code])
+
+  @@unique([originZoneId, destinationZoneId, vehicleCategory])
+  @@index([countryCode])
+}
+
+model TransferZoneV2 {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  countryCode String
+  active      Boolean  @default(true)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  country     Country            @relation(fields: [countryCode], references: [code])
+  locations   TransferLocation[]
+  zoneARoutes TransferRoute[]    @relation("ZoneARoutes")
+  zoneBRoutes TransferRoute[]    @relation("ZoneBRoutes")
+}
+
+model TransferLocation {
+  id          String               @id @default(cuid())
+  name        String
+  slug        String               @unique
+  type        TransferLocationType
+  zoneId      String
+  countryCode String
+  description String?
+  address     String?
+  heroImage   String?
+  active      Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  zone                           TransferZoneV2               @relation(fields: [zoneId], references: [id])
+  country                        Country                      @relation(fields: [countryCode], references: [code])
+  originOverrides                TransferRoutePriceOverride[] @relation("OriginOverrides")
+  destinationOverrides           TransferRoutePriceOverride[] @relation("DestinationOverrides")
+  originAgencyTransferLinks      AgencyTransferLink[]         @relation("AgencyTransferOrigin")
+  destinationAgencyTransferLinks AgencyTransferLink[]         @relation("AgencyTransferDestination")
+}
+
+model TransferVehicle {
+  id        String          @id @default(cuid())
+  name      String
+  slug      String          @unique
+  minPax    Int
+  maxPax    Int
+  category  VehicleCategory
+  imageUrl  String?         @map("image_url")
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  routePrices         TransferRoutePrice[]
+  overrides           TransferRoutePriceOverride[]
+  agencyTransferLinks AgencyTransferLink[]
+}
+
+model TransferRoute {
+  id          String   @id @default(cuid())
+  zoneAId     String
+  zoneBId     String
+  countryCode String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  zoneA     TransferZoneV2               @relation("ZoneARoutes", fields: [zoneAId], references: [id])
+  zoneB     TransferZoneV2               @relation("ZoneBRoutes", fields: [zoneBId], references: [id])
+  country   Country                      @relation(fields: [countryCode], references: [code])
+  prices    TransferRoutePrice[]
+  overrides TransferRoutePriceOverride[]
+
+  @@unique([zoneAId, zoneBId])
+  @@index([countryCode])
+}
+
+model TransferRoutePrice {
+  id        String   @id @default(cuid())
+  routeId   String
+  vehicleId String
+  price     Float
+  currency  String   @default("USD")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  route   TransferRoute   @relation(fields: [routeId], references: [id])
+  vehicle TransferVehicle @relation(fields: [vehicleId], references: [id])
+
+  @@unique([routeId, vehicleId])
+}
+
+model TransferRoutePriceOverride {
+  id                    String   @id @default(cuid())
+  routeId               String
+  vehicleId             String
+  originLocationId      String?
+  destinationLocationId String?
+  price                 Float
+  notes                 String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  route               TransferRoute     @relation(fields: [routeId], references: [id])
+  vehicle             TransferVehicle   @relation(fields: [vehicleId], references: [id])
+  originLocation      TransferLocation? @relation("OriginOverrides", fields: [originLocationId], references: [id])
+  destinationLocation TransferLocation? @relation("DestinationOverrides", fields: [destinationLocationId], references: [id])
+
+  @@unique([routeId, vehicleId, originLocationId, destinationLocationId])
+  @@index([originLocationId])
+  @@index([destinationLocationId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SupplierProfile {
+  id                             String                         @id
+  userId                         String                         @unique
+  company                        String
+  approved                       Boolean                        @default(false)
+  productsEnabled                Boolean                        @default(false)
+  stripeAccountId                String?                        @map("stripe_account_id")
+  User                           User                           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Tour                           Tour[]
+  offers                         Offer[]
+  drafts                         TourDraft[]
+  minisite                       SupplierMinisite?
+  proDiscoveryGroupOpportunities ProDiscoveryGroupOpportunity[]
+}
+
+model SupplierMinisite {
+  id         String   @id @default(cuid())
+  supplierId String   @unique
+  slug       String   @unique
+  isActive   Boolean  @default(false)
+  themeId    Int      @default(1)
+  brandName  String
+  logoUrl    String?
+  whatsapp   String?
+  phone      String?
+  email      String?
+  bio        String?  @db.Text
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  Supplier SupplierProfile         @relation(fields: [supplierId], references: [id])
+  clicks   SupplierMinisiteClick[]
+}
+
+model SupplierMinisiteClick {
+  id         String   @id @default(cuid())
+  minisiteId String
+  tourSlug   String
+  createdAt  DateTime @default(now())
+
+  Minisite SupplierMinisite @relation(fields: [minisiteId], references: [id])
+}
+
+model TourDraft {
+  id         String          @id @default(cuid())
+  supplierId String
+  draftKey   String
+  title      String?
+  data       Json
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  Supplier   SupplierProfile @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  @@unique([supplierId, draftKey])
+}
+
+model AgencyProLink {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  tourId       String
+  agencyUserId String
+  price        Float
+  basePrice    Float
+  markup       Float
+  note         String?
+  active       Boolean   @default(true)
+  expiresAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  Tour         Tour      @relation(fields: [tourId], references: [id])
+  AgencyUser   User      @relation(fields: [agencyUserId], references: [id])
+  Booking      Booking[] @relation("AgencyProBookings")
+}
+
+model AgencyTransferLink {
+  id                    String           @id @default(cuid())
+  slug                  String           @unique
+  agencyUserId          String
+  originLocationId      String
+  destinationLocationId String
+  vehicleId             String
+  passengers            Int
+  tripType              String           @default("one-way")
+  price                 Float
+  basePrice             Float
+  markup                Float
+  note                  String?
+  active                Boolean          @default(true)
+  expiresAt             DateTime?
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  AgencyUser            User             @relation(fields: [agencyUserId], references: [id])
+  originLocation        TransferLocation @relation("AgencyTransferOrigin", fields: [originLocationId], references: [id])
+  destinationLocation   TransferLocation @relation("AgencyTransferDestination", fields: [destinationLocationId], references: [id])
+  vehicle               TransferVehicle  @relation(fields: [vehicleId], references: [id])
+  Booking               Booking[]        @relation("AgencyTransferBookings")
+
+  @@index([agencyUserId, active])
+  @@index([originLocationId, destinationLocationId])
+}
+
+enum TourTranslationStatus {
+  PENDING
+  TRANSLATED
+  NEEDS_REVIEW
+}
+
+enum TranslationStatus {
+  PENDING
+  TRANSLATED
+}
+
+model Tour {
+  id                     String            @id
+  title                  String
+  slug                   String            @unique
+  productId              String            @unique @default(uuid())
+  price                  Float
+  priceChild             Float?
+  priceYouth             Float?
+  duration               String
+  description            String            @db.Text
+  subtitle               String?
+  shortDescription       String?           @db.Text
+  category               String?
+  physicalLevel          String?
+  minAge                 Int?
+  accessibility          String?
+  confirmationType       String?
+  timeOptions            String?
+  operatingDays          String?
+  blackoutDates          String?
+  capacity               Int?
+  meetingPoint           String?
+  meetingInstructions    String?
+  pickup                 String?
+  requirements           String?
+  cancellationPolicy     String?
+  terms                  String?
+  highlights             Json?
+  language               String
+  includes               String
+  includesList           Json?
+  notIncludedList        Json?
+  location               String
+  supplierId             String
+  featured               Boolean           @default(false)
+  status                 String            @default("draft")
+  adminNote              String?
+  createdAt              DateTime          @default(now())
+  gallery                String?
+  heroImage              String?
+  departureDestinationId String?
+  departureDestination   Destination?      @relation("TourDepartureDestination", fields: [departureDestinationId], references: [id])
+  Booking                Booking[]
+  Offer                  Offer[]
+  OfferTours             OfferTour[]
+  platformSharePercent   Int               @default(20)
+  SupplierProfile        SupplierProfile   @relation(fields: [supplierId], references: [id])
+  AgencyProLinks         AgencyProLink[]
+  country                Country           @relation("CountryTours", fields: [countryId], references: [code])
+  countryId              String            @default("RD")
+  destination            Destination?      @relation("TourDestination", fields: [destinationId], references: [id])
+  destinationId          String?
+  microZone              MicroZone?        @relation("TourMicroZone", fields: [microZoneId], references: [id])
+  microZoneId            String?
+  translationHash        String?
+  translations           TourTranslation[]
+  options                TourOption[]
+  blogPosts              BlogPostTour[]
+  reviews                TourReview[]
+}
+
+model TourOption {
+  id                  String   @id @default(cuid())
+  tourId              String
+  name                String
+  type                String?
+  description         String?
+  imageUrl            String?
+  pricePerPerson      Float?
+  basePrice           Float?
+  baseCapacity        Int?
+  extraPricePerPerson Float?
+  pickupTimes         Json?
+  isDefault           Boolean  @default(false)
+  active              Boolean  @default(true)
+  sortOrder           Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  Tour     Tour      @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  Bookings Booking[]
+
+  @@index([tourId])
+}
+
+model TourReview {
+  id            String    @id @default(cuid())
+  tourId        String
+  bookingId     String?
+  userId        String?
+  customerName  String
+  customerEmail String
+  locale        String    @default("es")
+  rating        Int
+  title         String?
+  body          String    @db.Text
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  approvedAt    DateTime?
+
+  Tour    Tour     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  Booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  User    User?    @relation(fields: [userId], references: [id])
+
+  @@index([tourId])
+  @@index([bookingId])
+  @@index([status])
+}
+
+model TourVariant {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  type             String
+  tourSlug         String
+  titles           Json
+  heroSubtitles    Json
+  metaDescriptions Json
+  bodyBlocks       Json
+  faqs             Json
+  ctas             Json
+  status           String   @default("DRAFT")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([type])
+  @@index([status])
+}
+
+model TourTranslation {
+  id               String                @id @default(cuid())
+  tourId           String
+  locale           String
+  title            String?
+  subtitle         String?
+  shortDescription String?               @db.Text
+  description      String?               @db.Text
+  includesList     Json?
+  notIncludedList  Json?
+  itineraryStops   Json?
+  highlights       Json?
+  durationUnit     String?
+  status           TourTranslationStatus @default(PENDING)
+  sourceHash       String?
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  Tour             Tour                  @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@unique([tourId, locale])
+}
+
+model InfoPageTranslation {
+  id             String            @id @default(cuid())
+  pageKey        String
+  locale         String
+  seoTitle       String?
+  seoDescription String?
+  hero           Json
+  sections       Json
+  status         TranslationStatus @default(PENDING)
+  sourceHash     String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@unique([pageKey, locale])
+}
+
+model User {
+  id                      String                    @id @default(cuid())
+  name                    String?
+  email                   String                    @unique
+  emailVerified           DateTime?
+  image                   String?
+  password                String?
+  role                    String                    @default("CUSTOMER")
+  supplierApproved        Boolean                   @default(false)
+  agencyApproved          Boolean                   @default(false)
+  accountStatus           String                    @default("PENDING")
+  statusMessage           String?
+  rejectionAt             DateTime?
+  createdAt               DateTime                  @default(now())
+  accounts                Account[]
+  AgencyProfile           AgencyProfile?
+  Booking                 Booking[]
+  Conversation            Conversation[]
+  ConversationParticipant ConversationParticipant[]
+  Message                 Message[]
+  sessions                Session[]
+  SupplierProfile         SupplierProfile?
+  PartnerApplication      PartnerApplication[]
+  CustomerPayment         CustomerPayment?
+  CustomerPreference      CustomerPreference?
+  AgencyProLinks          AgencyProLink[]
+  AgencyTransferLinks     AgencyTransferLink[]
+  BlogPosts               BlogPost[]
+  TourReviews             TourReview[]
+  TransferReviews         TransferReview[]
+  WorkplaceEmployee       WorkplaceEmployee?
+}
+
+model WorkplaceDepartment {
+  id                           String                 @id @default(cuid())
+  name                         String
+  slug                         String                 @unique
+  description                  String?                @db.Text
+  active                       Boolean                @default(true)
+  createdAt                    DateTime               @default(now())
+  updatedAt                    DateTime               @updatedAt
+  employees                    WorkplaceEmployee[]
+  roles                        WorkplaceRole[]
+  chatRooms                    WorkplaceChatRoom[]
+  chatMentions                 WorkplaceChatMention[]
+  assignedSupportConversations Conversation[]         @relation("SupportAssignedDepartment")
+
+  @@index([active])
+}
+
+model WorkplaceRole {
+  id           String                    @id @default(cuid())
+  departmentId String?
+  name         String
+  slug         String                    @unique
+  description  String?                   @db.Text
+  level        Int                       @default(10)
+  active       Boolean                   @default(true)
+  permissions  Json
+  scope        Json?
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
+  department   WorkplaceDepartment?      @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  assignments  WorkplaceRoleAssignment[]
+
+  @@index([departmentId])
+  @@index([active])
+}
+
+model WorkplaceEmployee {
+  id                                     String                         @id @default(cuid())
+  userId                                 String                         @unique
+  departmentId                           String?
+  employeeCode                           String?                        @unique
+  jobTitle                               String?
+  avatarUrl                              String?
+  status                                 String                         @default("PENDING")
+  countryScope                           Json?
+  cityScope                              Json?
+  nicheScope                             Json?
+  productScope                           Json?
+  companyScope                           Json?
+  moduleScope                            Json?
+  permissionOverrides                    Json?
+  accessExpiresAt                        DateTime?
+  approvedAt                             DateTime?
+  approvedById                           String?
+  createdAt                              DateTime                       @default(now())
+  updatedAt                              DateTime                       @updatedAt
+  user                                   User                           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department                             WorkplaceDepartment?           @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  roles                                  WorkplaceRoleAssignment[]
+  auditLogs                              WorkplaceAuditLog[]
+  approvalRequests                       WorkplaceApprovalRequest[]
+  createdChatRooms                       WorkplaceChatRoom[]            @relation("WorkplaceChatRoomCreatedBy")
+  chatMessages                           WorkplaceChatMessage[]
+  chatMentions                           WorkplaceChatMention[]
+  assignedSupportConversations           Conversation[]                 @relation("SupportAssignedEmployee")
+  assignedProDiscoveryGroupOpportunities ProDiscoveryGroupOpportunity[]
+
+  @@index([status])
+  @@index([departmentId])
+}
+
+model ProDiscoveryGroupOpportunity {
+  id                      String             @id @default(cuid())
+  requestCode             String             @unique
+  locale                  String             @default("es")
+  city                    String
+  country                 String?
+  arrivalDate             DateTime?
+  departureDate           DateTime?
+  groupType               String
+  groupSize               Int
+  budgetTier              String
+  budgetMin               Float?
+  budgetMax               Float?
+  interests               Json
+  languages               Json?
+  assistance              Json?
+  holidayStyles           Json?
+  additionalServices      Json?
+  flexibleTiming          Boolean            @default(false)
+  preferredStartTime      String?
+  preferredEndTime        String?
+  leadPriority            String             @default("NORMAL")
+  dream                   String             @db.Text
+  contactName             String
+  contactEmail            String
+  contactPhone            String?
+  companyName             String?
+  status                  String             @default("NEW")
+  source                  String             @default("PRODISCOVERY_PLANNER")
+  estimatedBudget         Float?
+  acceptedBudget          Float?
+  depositPercent          Float              @default(20)
+  depositAmount           Float?
+  leaderGuideId           String?
+  leaderGuideName         String?
+  leaderGuideEmail        String?
+  leaderCommissionPercent Float?
+  leaderCommissionAmount  Float?
+  itineraryDraft          Json?
+  itinerarySummary        String?            @db.Text
+  geminiStatus            String             @default("PENDING")
+  geminiError             String?            @db.Text
+  emailStatus             String             @default("PENDING")
+  emailError              String?            @db.Text
+  assignedToEmployeeId    String?
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+  leaderGuide             SupplierProfile?   @relation(fields: [leaderGuideId], references: [id], onDelete: SetNull)
+  assignedToEmployee      WorkplaceEmployee? @relation(fields: [assignedToEmployeeId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([contactEmail])
+  @@index([city])
+  @@index([leaderGuideId])
+  @@index([assignedToEmployeeId])
+  @@index([leadPriority])
+}
+
+model WorkplaceRoleAssignment {
+  id           String            @id @default(cuid())
+  employeeId   String
+  roleId       String
+  assignedById String?
+  expiresAt    DateTime?
+  createdAt    DateTime          @default(now())
+  employee     WorkplaceEmployee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  role         WorkplaceRole     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, roleId])
+  @@index([roleId])
+  @@index([expiresAt])
+}
+
+model WorkplaceApprovalRequest {
+  id            String             @id @default(cuid())
+  employeeId    String?
+  requestedById String?
+  actionKey     String
+  moduleKey     String?
+  resourceType  String?
+  resourceId    String?
+  title         String
+  description   String?            @db.Text
+  payload       Json?
+  status        String             @default("PENDING")
+  decisionNote  String?            @db.Text
+  decidedById   String?
+  decidedAt     DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  employee      WorkplaceEmployee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([employeeId])
+  @@index([actionKey])
+  @@index([moduleKey])
+}
+
+model WorkplaceAuditLog {
+  id           String             @id @default(cuid())
+  actorUserId  String?
+  employeeId   String?
+  actionKey    String
+  moduleKey    String?
+  resourceType String?
+  resourceId   String?
+  ipAddress    String?
+  country      String?
+  device       String?
+  metadata     Json?
+  beforeData   Json?
+  afterData    Json?
+  createdAt    DateTime           @default(now())
+  employee     WorkplaceEmployee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId])
+  @@index([employeeId])
+  @@index([actionKey])
+  @@index([moduleKey])
+  @@index([createdAt])
+}
+
+model WorkplaceChatRoom {
+  id           String                 @id @default(cuid())
+  title        String
+  slug         String                 @unique
+  description  String?                @db.Text
+  departmentId String?
+  visibility   String                 @default("DEPARTMENT")
+  status       String                 @default("OPEN")
+  createdById  String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+  department   WorkplaceDepartment?   @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  createdBy    WorkplaceEmployee?     @relation("WorkplaceChatRoomCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  messages     WorkplaceChatMessage[]
+  mentions     WorkplaceChatMention[]
+
+  @@index([departmentId])
+  @@index([visibility])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WorkplaceChatMessage {
+  id               String                 @id @default(cuid())
+  roomId           String
+  employeeId       String?
+  senderUserId     String?
+  senderName       String?
+  senderDepartment String?
+  senderPosition   String?
+  senderAvatarUrl  String?
+  body             String                 @db.Text
+  mentions         Json?
+  createdAt        DateTime               @default(now())
+  room             WorkplaceChatRoom      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  employee         WorkplaceEmployee?     @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  mentionRecords   WorkplaceChatMention[]
+
+  @@index([roomId, createdAt])
+  @@index([employeeId])
+  @@index([senderUserId])
+}
+
+model WorkplaceChatMention {
+  id           String                @id @default(cuid())
+  roomId       String
+  messageId    String?
+  departmentId String?
+  employeeId   String?
+  status       String                @default("OPEN")
+  createdAt    DateTime              @default(now())
+  room         WorkplaceChatRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  message      WorkplaceChatMessage? @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  department   WorkplaceDepartment?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  employee     WorkplaceEmployee?    @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@index([departmentId, status])
+  @@index([employeeId, status])
+  @@index([roomId])
+  @@index([messageId])
+}
+
+model TransferReview {
+  id                   String    @id @default(cuid())
+  bookingId            String?   @unique
+  transferLandingSlug  String?
+  transferServiceLabel String?
+  userId               String?
+  customerName         String
+  customerEmail        String
+  locale               String    @default("es")
+  rating               Int
+  title                String?
+  body                 String    @db.Text
+  status               String    @default("PENDING")
+  createdAt            DateTime  @default(now())
+  approvedAt           DateTime?
+
+  Booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  User    User?    @relation(fields: [userId], references: [id])
+
+  @@index([status])
+  @@index([customerEmail])
+  @@index([transferLandingSlug])
+}
+
+model TransferReviewReminder {
+  id         String    @id @default(cuid())
+  bookingId  String    @unique
+  sendCount  Int       @default(0)
+  lastSentAt DateTime?
+  stoppedAt  DateTime?
+  stopReason String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  Booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([stoppedAt])
+}
+
+model CustomerPreference {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  preferredCountries    Json?
+  preferredDestinations Json?
+  preferredProductTypes Json?
+  discountEligible      Boolean   @default(false)
+  discountGrantedAt     DateTime?
+  discountRedeemedAt    DateTime?
+  completedAt           DateTime?
+  consentMarketing      Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  User                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmailSuppression {
+  id        String   @id @default(cuid())
+  email     String
+  scope     String   @default("optional")
+  source    String?
+  reason    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([email, scope])
+  @@index([email])
+}
+
+model BlogPost {
+  id           String                @id @default(cuid())
+  title        String
+  slug         String                @unique
+  excerpt      String?
+  coverImage   String?
+  contentHtml  String                @db.Text
+  status       String                @default("DRAFT")
+  publishedAt  DateTime?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  authorId     String?
+  author       User?                 @relation(fields: [authorId], references: [id])
+  tours        BlogPostTour[]
+  comments     BlogComment[]
+  translations BlogPostTranslation[]
+}
+
+model BlogPostTour {
+  blogPostId String
+  tourId     String
+  blogPost   BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+  tour       Tour     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+
+  @@id([blogPostId, tourId])
+}
+
+model BlogComment {
+  id         String    @id @default(cuid())
+  blogPostId String
+  name       String
+  email      String
+  body       String    @db.Text
+  status     String    @default("PENDING")
+  createdAt  DateTime  @default(now())
+  approvedAt DateTime?
+  blogPost   BlogPost  @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+}
+
+model BlogPostTranslation {
+  id          String   @id @default(cuid())
+  blogPostId  String
+  locale      String
+  title       String?
+  excerpt     String?
+  contentHtml String?  @db.Text
+  status      String   @default("PENDING")
+  sourceHash  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  blogPost    BlogPost @relation(fields: [blogPostId], references: [id], onDelete: Cascade)
+
+  @@unique([blogPostId, locale])
+}
+
+model CustomerPayment {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  method                String?
+  brand                 String?
+  last4                 String?
+  stripeCustomerId      String?  @map("stripe_customer_id")
+  stripePaymentMethodId String?  @map("stripe_payment_method_id")
+  stripeSetupIntentId   String?  @map("stripe_setup_intent_id")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  User User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
