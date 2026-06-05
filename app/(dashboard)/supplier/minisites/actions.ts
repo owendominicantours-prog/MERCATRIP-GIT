@@ -93,7 +93,7 @@ export async function upsertSupplierMinisiteAction(formData: FormData) {
     throw new Error("Necesitas al menos un tour publicado para generar un minisite.");
   }
 
-  const brandName = clampString(formData.get("brandName"), 60) || supplier.company || "Funjet";
+  const brandName = clampString(formData.get("brandName"), 60) || supplier.company || "Mercatrip";
   const logoUrl = cleanPublicUrl(formData.get("logoUrl"));
   const whatsapp = cleanPhone(formData.get("whatsapp"));
   const phone = cleanPhone(formData.get("phone"));

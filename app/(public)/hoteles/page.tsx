@@ -5,7 +5,7 @@ import { es } from "@/lib/translations";
 const canonicalUrl = "https://funjet.tours/hoteles";
 
 export const metadata: Metadata = {
-  title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Funjet",
+  title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Mercatrip",
   description:
     "Compara hoteles, resorts, apartamentos y casas vacacionales en Punta Cana. Solicita cotizacion con traslado y tours conectados.",
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Funjet",
+    title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Mercatrip",
     description:
       "Compara hoteles, resorts, apartamentos y villas en Punta Cana y cotiza tu estancia en minutos.",
     url: canonicalUrl,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Funjet",
+    title: "Hoteles, Resorts y Casas Vacacionales en Punta Cana | Mercatrip",
     description: "Cotiza hoteles, apartamentos y villas en Punta Cana con asesoria personalizada."
   },
   robots: {

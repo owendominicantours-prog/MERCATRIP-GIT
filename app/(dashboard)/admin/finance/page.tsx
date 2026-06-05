@@ -194,7 +194,7 @@ export default async function AdminFinancePage({ searchParams }: Props) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-sky-200">Finanzas</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight lg:text-4xl">Control real de ventas, comisiones y payouts.</h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200">
-              Revisa dinero confirmado, reservas con pago pendiente y montos que corresponden a suplidores, agencias y Funjet.
+              Revisa dinero confirmado, reservas con pago pendiente y montos que corresponden a suplidores, agencias y Mercatrip.
             </p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/10 p-4 backdrop-blur">
@@ -255,7 +255,7 @@ export default async function AdminFinancePage({ searchParams }: Props) {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <FinanceCard label="Ventas confirmadas" value={formatUsd(totalRevenue)} tone="emerald" />
-        <FinanceCard label="Margen Funjet" value={formatUsd(funjetMargin)} tone="sky" />
+        <FinanceCard label="Margen Mercatrip" value={formatUsd(funjetMargin)} tone="sky" />
         <FinanceCard label="Payout suplidores" value={formatUsd(supplierAmount)} tone="indigo" />
         <FinanceCard label="Comisión agencia" value={formatUsd(agencyFee + agencyMarkupAmount)} tone="amber" />
         <FinanceCard label="Pagos a revisar" value={paymentIssues.toLocaleString()} tone="rose" />

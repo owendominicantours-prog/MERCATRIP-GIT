@@ -7,7 +7,7 @@ export default function RentCarNotFound() {
         <p className="text-xs font-black uppercase tracking-[0.3em] text-emerald-700">Rent a car</p>
         <h1 className="mt-3 text-3xl font-black text-slate-950">Vehicle zone not available</h1>
         <p className="mt-3 text-sm leading-7 text-slate-600">
-          This exact car rental page is not active yet. Choose one of the available Funjet zones.
+          This exact car rental page is not active yet. Choose one of the available Mercatrip zones.
         </p>
         <Link
           href="/en/rent-a-car"

@@ -12,7 +12,7 @@ export const Header = () => {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <div>
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo.png" alt="Funjet logo" width={170} height={52} className="h-10 w-auto object-contain" />
+            <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip logo" width={170} height={52} className="h-10 w-auto object-contain" />
             <div className="hidden flex-col text-xs uppercase tracking-[0.3em] text-slate-400 lg:flex">
               <span>Marketplace</span>
               <span>SaaS turistico</span>

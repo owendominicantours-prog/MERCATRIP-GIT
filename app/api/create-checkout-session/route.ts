@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
         price_data: {
           currency,
           product_data: {
-            name: description ?? "Reserva Funjet"
+            name: description ?? "Reserva Mercatrip"
           },
           unit_amount: Math.round(amount)
         },

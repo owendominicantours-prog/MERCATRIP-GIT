@@ -127,21 +127,21 @@
   inset: 0;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  background: linear-gradient(90deg, #43cdd2, #f4a51c);
   transition: width 180ms ease-out;
 }
 
 :root {
   font-family: var(--font-inter, "Inter", system-ui, -apple-system, sans-serif);
   font-optical-sizing: auto;
-  background-color: #f4f7f8;
+  background-color: #f3fbfb;
   --font-heading: var(--font-geist, "Geist", "Inter", system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, "Geist Mono", ui-monospace, "SFMono-Regular", monospace);
-  --color-primary: #102a43;
-  --color-secondary: #1d3b6c;
-  --color-accent: #1f74c0;
-  --color-border: #d7e2eb;
-  --color-muted: #f0f4f8;
+  --color-primary: #003d52;
+  --color-secondary: #087987;
+  --color-accent: #f4a51c;
+  --color-border: #c9eef1;
+  --color-muted: #eaf9f9;
 }
 
 @media (max-width: 480px) {
@@ -164,11 +164,11 @@ body {
   font-family: var(--font-inter, "Inter", system-ui, -apple-system, sans-serif);
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 30% 20%, rgba(173, 232, 229, 0.28) 0%, rgba(173, 232, 229, 0) 38%),
-    radial-gradient(circle at 75% 18%, rgba(187, 231, 245, 0.22) 0%, rgba(187, 231, 245, 0) 34%),
-    radial-gradient(circle at 65% 78%, rgba(146, 220, 226, 0.18) 0%, rgba(146, 220, 226, 0) 36%),
-    linear-gradient(180deg, #f7fafb 0%, #eef7f7 48%, #f5fafa 100%);
-  background-color: #f4f7f8;
+    radial-gradient(circle at 28% 18%, rgba(67, 205, 210, 0.24) 0%, rgba(67, 205, 210, 0) 38%),
+    radial-gradient(circle at 76% 16%, rgba(244, 165, 28, 0.16) 0%, rgba(244, 165, 28, 0) 34%),
+    radial-gradient(circle at 65% 78%, rgba(8, 121, 135, 0.14) 0%, rgba(8, 121, 135, 0) 36%),
+    linear-gradient(180deg, #f8fcfc 0%, #eefafa 48%, #f7fbfb 100%);
+  background-color: #f3fbfb;
 }
 
 body::before {
@@ -255,7 +255,7 @@ a {
 
 .boton-naranja:hover,
 .boton-naranja:focus-visible {
-  background-color: #144365;
+  background-color: #d88f10;
   transform: translateY(-2px);
 }
 
@@ -285,32 +285,32 @@ a {
 }
 
 .step-pill.active {
-  background: #e0f2ff;
+  background: #dcfbfc;
   border-color: rgba(15, 23, 42, 0.2);
-  color: #0d3b6c;
+  color: #003d52;
 }
 
 .primary-btn {
-  background: #1d3b6c;
+  background: #003d52;
   color: #fff;
   border-radius: 999px;
   padding: 0.85rem 2rem;
   font-weight: 600;
-  box-shadow: 0 14px 30px rgba(29, 59, 108, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 61, 82, 0.32);
 }
 
 .secondary-btn {
   border-radius: 999px;
   padding: 0.85rem 1.8rem;
-  border: 1px solid rgba(29, 59, 108, 0.2);
-  color: #102a43;
+  border: 1px solid rgba(0, 61, 82, 0.2);
+  color: #003d52;
   background: #fff;
   font-weight: 600;
   transition: border-color 0.25s ease;
 }
 
 .secondary-btn:hover {
-  border-color: #1d3b6c;
+  border-color: #003d52;
 }
 
 .tracking-\[0\.2em\],
@@ -321,7 +321,7 @@ a {
 }
 
 .gradient-text {
-  background: linear-gradient(90deg, #1a1a1a, #4a4a4a);
+  background: linear-gradient(90deg, #003d52, #087987);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

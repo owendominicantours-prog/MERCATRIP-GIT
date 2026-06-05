@@ -20,7 +20,7 @@ const buildTrasladoSeoText = (hotelName: string) => {
     "Bavaro Shuttle"
   ];
   const paragraphOne = `Reserva tu Traslado Privado en Punta Cana directamente hacia ${hotelName}. Olvidate las esperas en el aeropuerto (PUJ) gracias a nuestro ${keywords[0]} que te lleva rapido y seguro.`;
-  const paragraphTwo = `Las unidades Originals Funjet operan como un ${keywords[2]} con cobertura fija en Punta Cana, Cap Cana y Uvero Alto. Disfruta aire acondicionado, chofer bilingue y respaldo en vivo.`;
+  const paragraphTwo = `Las unidades Originals Mercatrip operan como un ${keywords[2]} con cobertura fija en Punta Cana, Cap Cana y Uvero Alto. Disfruta aire acondicionado, chofer bilingue y respaldo en vivo.`;
   const paragraphThree = `El estilo ${keywords[3]} combina confort, limpieza y conectividad con tu hotel favorito. Cambia vuelos, actualiza datos y mantente en control del traslado.`;
   const paragraphFour = `Selecciona el ${keywords[2]} desde el formulario y veras la tarifa transparente para Sedan, Van y SUV. Confirma y el ${keywords[1]} seguira el itinerario exacto.`;
   return [paragraphOne, paragraphTwo, paragraphThree, paragraphFour].join("\n\n");
@@ -73,7 +73,7 @@ export async function generateMetadata({
   const resolvedParams = await params;
   if (!resolvedParams.hotelSlug) {
     return {
-      title: "Traslado Punta Cana | Funjet",
+      title: "Traslado Punta Cana | Mercatrip",
       description:
         "Traslados privados desde Punta Cana con precios claros, choferes verificados y soporte 24/7."
     };
@@ -82,16 +82,16 @@ export async function generateMetadata({
   const hotel = await findHotelBySlug(resolvedParams.hotelSlug);
   if (!hotel) {
     return {
-      title: "Traslado Punta Cana | Funjet",
+      title: "Traslado Punta Cana | Mercatrip",
       description:
         "Traslados privados desde Punta Cana con precios claros, choferes verificados y soporte 24/7."
     };
   }
   const canonical = new URL(`/traslado/punta-cana/to-${hotel.slug}`, "https://funjet.tours").toString();
   return {
-    title: `Traslado directo a ${hotel.name} | Funjet`,
+    title: `Traslado directo a ${hotel.name} | Mercatrip`,
     description: `Reserva tu traslado privado desde PUJ hacia ${hotel.name} con tarifas claras, chofer bilingue y confirmacion inmediata. Servicio puerta a puerta con soporte 24/7.`,
-    keywords: ["traslado PUJ", hotel.name, "Punta Cana transfer", "traslado privado", "Funjet"],
+    keywords: ["traslado PUJ", hotel.name, "Punta Cana transfer", "traslado privado", "Mercatrip"],
     alternates: { canonical }
   };
 }

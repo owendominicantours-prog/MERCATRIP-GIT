@@ -20,7 +20,7 @@ export async function requestAccountDeletionAction(formData: FormData) {
   const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL ?? process.env.NOTIFY_FROM_EMAIL ?? FUNJET_EMAIL;
   const requestHtml = `
     <div style="font-family:Inter,Arial,sans-serif;line-height:1.6;color:#0f172a">
-      <h1>Solicitud de eliminacion de cuenta Funjet App</h1>
+      <h1>Solicitud de eliminacion de cuenta Mercatrip App</h1>
       <p><strong>Email:</strong> ${email}</p>
       <p><strong>Nombre:</strong> ${name || "No indicado"}</p>
       <p><strong>Detalle:</strong> ${details || "Sin detalle adicional"}</p>
@@ -30,7 +30,7 @@ export async function requestAccountDeletionAction(formData: FormData) {
 
   await sendEmail({
     to: adminEmail,
-    subject: "Solicitud de eliminacion de cuenta Funjet App",
+    subject: "Solicitud de eliminacion de cuenta Mercatrip App",
     category: "internal",
     html: requestHtml
   }).catch((error) => {
@@ -44,7 +44,7 @@ export async function requestAccountDeletionAction(formData: FormData) {
     html: `
       <div style="font-family:Inter,Arial,sans-serif;line-height:1.6;color:#0f172a">
         <h1>Solicitud recibida</h1>
-        <p>Recibimos tu solicitud para eliminar una cuenta de cliente de la app Funjet.</p>
+        <p>Recibimos tu solicitud para eliminar una cuenta de cliente de la app Mercatrip.</p>
         <p>Por seguridad, nuestro equipo puede pedir verificacion antes de eliminar datos de una cuenta.</p>
         <p>Las sesiones, preferencias y metodos de pago guardados se eliminan cuando la cuenta se procesa. Algunos registros de reservas, pagos, seguridad, impuestos o disputas pueden conservarse cuando sea necesario.</p>
       </div>

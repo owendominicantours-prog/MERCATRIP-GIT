@@ -40,7 +40,7 @@ export default async function AgencyTransferLandingPage({
   const paramsForCheckout = new URLSearchParams();
   paramsForCheckout.set("type", "transfer");
   paramsForCheckout.set("agencyLink", link.slug);
-  paramsForCheckout.set("tourTitle", "Transfer privado Funjet");
+  paramsForCheckout.set("tourTitle", "Transfer privado Mercatrip");
   paramsForCheckout.set("tourImage", process.env.NEXT_PUBLIC_TRANSFER_IMAGE ?? "/transfer/sedan.png");
   if (process.env.NEXT_PUBLIC_TRANSFER_TOUR_ID) {
     paramsForCheckout.set("tourId", process.env.NEXT_PUBLIC_TRANSFER_TOUR_ID);
@@ -172,7 +172,7 @@ export default async function AgencyTransferLandingPage({
                 <li>Fecha y hora de salida</li>
                 {isRoundTrip ? <li>Fecha y hora de regreso</li> : null}
                 <li>Datos del pasajero principal en checkout</li>
-                <li>Pago seguro desde Funjet</li>
+                <li>Pago seguro desde Mercatrip</li>
               </ul>
             </div>
           </aside>

@@ -269,7 +269,7 @@ export default function GoldenTourLandingPage({ locale, tour, intent, pageSlug, 
     name: headline,
     description,
     image: gallery.map((image) => toAbsoluteUrl(image)),
-    brand: { "@type": "Brand", name: "Funjet" },
+    brand: { "@type": "Brand", name: "Mercatrip" },
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
@@ -418,7 +418,7 @@ export default function GoldenTourLandingPage({ locale, tour, intent, pageSlug, 
               },
               {
                 q: locale === "es" ? "Puedo pedir ayuda?" : locale === "fr" ? "Puis-je demander de l aide ?" : "Can I ask for help?",
-                a: locale === "es" ? "Si. Funjet puede ayudarte por WhatsApp antes y despues de reservar." : locale === "fr" ? "Oui. Funjet peut aider via WhatsApp avant et apres reservation." : "Yes. Funjet can help on WhatsApp before and after booking."
+                a: locale === "es" ? "Si. Mercatrip puede ayudarte por WhatsApp antes y despues de reservar." : locale === "fr" ? "Oui. Mercatrip peut aider via WhatsApp avant et apres reservation." : "Yes. Mercatrip can help on WhatsApp before and after booking."
               }
             ].map((item) => (
               <div key={item.q} className="rounded-2xl bg-white/10 p-4">
@@ -459,7 +459,7 @@ export default function GoldenTourLandingPage({ locale, tour, intent, pageSlug, 
       <section className="mx-auto max-w-6xl px-4 pb-12">
         <div className="rounded-[28px] bg-emerald-500 p-6 text-slate-950 sm:flex sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.28em]">Funjet</p>
+            <p className="text-xs font-black uppercase tracking-[0.28em]">Mercatrip</p>
             <h2 className="mt-2 text-3xl font-black">{headline}</h2>
           </div>
           <Link

@@ -146,11 +146,10 @@ const buildSegmentsContext = async (segments: string[]): Promise<LandingContext 
   };
 };
 
-const DEFAULT_TITLE = "Traslados Funjet";
-const DEFAULT_DESCRIPTION = "Descubre la red global de traslados premium de Funjet.";
-const DEFAULT_METADATA_IMAGE = "https://www.funjet.tours/transfer/sedan.png";
-const TRANSFER_BANNER_IMAGE =
-  "https://cfplxlfjp1i96vih.public.blob.vercel-storage.com/transfer/banner%20%20%20%20transfer.jpeg";
+const DEFAULT_TITLE = "Traslados Mercatrip";
+const DEFAULT_DESCRIPTION = "Descubre la red global de traslados premium de Mercatrip.";
+const DEFAULT_METADATA_IMAGE = "https://funjet.tours/mercatrip/hero-transfer.webp";
+const TRANSFER_BANNER_IMAGE = "/mercatrip/hero-transfer.webp";
 const TRANSFER_BASE_URL = "https://funjet.tours/traslado";
 
 const resolveLocale = async (): Promise<Locale> => {
@@ -264,7 +263,7 @@ export async function generateMetadata({
       title,
       description,
       url: pageUrl,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       images: [
         {
@@ -543,19 +542,21 @@ export default async function TrasladoHierarchicalLanding({ params }: TrasladoLa
     <div className="travel-surface min-h-screen">
       <StructuredData data={landingSchema} />
       <StructuredData data={breadcrumbSchema} />
-      <section className="relative flex min-h-[360px] items-center overflow-hidden border-b border-slate-200">
+      <section className="relative flex min-h-[410px] items-center overflow-hidden border-b border-[#d8eeee]">
         <div className="absolute inset-0">
           <Image
             src={TRANSFER_BANNER_IMAGE}
-            alt="Traslados Funjet"
+            alt="Traslados Mercatrip"
             fill
             sizes="100vw"
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-slate-900/55 md:bg-slate-900/65" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,43,58,0.9)_0%,rgba(0,61,82,0.64)_52%,rgba(0,61,82,0.22)_100%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#eefafa] to-transparent" />
         </div>
-        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12">
+        <div className="relative mx-auto grid w-full max-w-6xl gap-6 px-4 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+          <div className="flex flex-col gap-5">
           <nav className="text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
             {breadcrumbItems.map((item, index) => (
               <span key={item.href} className="inline-flex items-center gap-1">
@@ -571,17 +572,30 @@ export default async function TrasladoHierarchicalLanding({ params }: TrasladoLa
           <div className="flex flex-wrap gap-3">
               <Link
                 href={callToAction}
-                className="rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-emerald-500"
+                className="rounded-full bg-white px-6 py-3 text-sm font-black uppercase tracking-[0.24em] text-brand transition hover:bg-[#eefafa]"
               >
                 {translate(LOCALE, "transfer.button.primary")}
               </Link>
             <Link
               href={toursPath}
-              className="rounded-full border border-white/70 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white transition hover:border-white"
+              className="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-black uppercase tracking-[0.24em] text-white transition hover:bg-white/20"
             >
               {toursCtaLabel}
             </Link>
           </div>
+          </div>
+          <aside className="hidden rounded-[28px] border border-white/25 bg-white/10 p-5 text-white shadow-2xl backdrop-blur lg:block" aria-hidden="true">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-brand-soft">Mercatrip</p>
+            <p className="mt-4 text-4xl font-black">PUJ</p>
+            <p className="mt-2 text-sm font-semibold leading-6 text-white/75">
+              {LOCALE === "es"
+                ? "Llegada organizada, ruta clara y soporte humano."
+                : LOCALE === "fr"
+                  ? "Arrivee organisee, trajet clair et support humain."
+                  : "Organized arrival, clear route, and human support."}
+            </p>
+            <div className="mt-5 h-1 rounded-full bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" />
+          </aside>
         </div>
       </section>
 

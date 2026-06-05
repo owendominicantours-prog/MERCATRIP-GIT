@@ -46,7 +46,7 @@ const ROUND_TRIP_DISCOUNT_PERCENT = (() => {
   return Math.min(100, Math.max(0, value));
 })();
 
-const TRANSFER_TOUR_TITLE = process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Funjet";
+const TRANSFER_TOUR_TITLE = process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Mercatrip";
 const TRANSFER_TOUR_IMAGE = process.env.NEXT_PUBLIC_TRANSFER_IMAGE ?? "/transfer/sedan.png";
 const TRANSFER_TOUR_ID = process.env.NEXT_PUBLIC_TRANSFER_TOUR_ID ?? "";
 

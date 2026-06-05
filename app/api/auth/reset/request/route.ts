@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
 
     const html = buildEmailShell({
       title: "Restablece tu contrasena",
-      intro: "Recibimos una solicitud para cambiar la contrasena de tu cuenta en Funjet.",
+      intro: "Recibimos una solicitud para cambiar la contrasena de tu cuenta en Mercatrip.",
       baseUrl: APP_BASE_URL,
       tone: "warning",
       disclaimer:
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
 
     await sendEmail({
       to: user.email,
-      subject: "Restablece tu contrasena en Funjet",
+      subject: "Restablece tu contrasena en Mercatrip",
       html,
       from: NOTIFY_FROM_EMAIL
     });

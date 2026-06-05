@@ -53,7 +53,7 @@ export function buildBookingPresentation(input: BookingPresentationInput) {
       primaryDetailsLabel: "Datos de la renta",
       primaryDetailsValue:
         input.pickupNotes ??
-        "Entrega, devolucion y documentos coordinados por Funjet."
+        "Entrega, devolucion y documentos coordinados por Mercatrip."
     };
   }
 

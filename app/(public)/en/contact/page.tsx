@@ -5,7 +5,7 @@ import PublicContactPage from "@/components/public/PublicContactPage";
 const canonicalUrl = "https://funjet.tours/en/contact";
 
 export const metadata: Metadata = {
-  title: "Contact | Funjet | Global Support",
+  title: "Contact | Mercatrip | Global Support",
   description:
     "24/7 support in Spanish and English via email, WhatsApp, and phone. Reach out and we'll handle your request quickly.",
   alternates: {

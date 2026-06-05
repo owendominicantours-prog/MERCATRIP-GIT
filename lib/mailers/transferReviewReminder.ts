@@ -42,7 +42,7 @@ export async function sendTransferReviewReminder(payload: TransferReviewReminder
     baseUrl: APP_BASE_URL,
     tone: "primary",
     disclaimer:
-      "Este correo fue enviado para invitarte a dejar una opinion sobre un traslado realizado con Funjet.",
+      "Este correo fue enviado para invitarte a dejar una opinion sobre un traslado realizado con Mercatrip.",
     footerNote: "Responder toma menos de un minuto y nos ayuda a mejorar el servicio para futuros viajeros.",
     contentHtml: `
       <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">

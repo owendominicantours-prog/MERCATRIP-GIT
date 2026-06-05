@@ -91,7 +91,7 @@ export default function RentCarLeadCard({ option, compact = false, locale = "en"
           sending: "Creando reserva...",
           success: "Reserva creada. Abriendo confirmacion...",
           google: "Continuar con Google",
-          note: "No se cobra nada en este paso. La reserva queda registrada en Funjet y nuestro equipo confirma disponibilidad, clase y punto de entrega."
+          note: "No se cobra nada en este paso. La reserva queda registrada en Mercatrip y nuestro equipo confirma disponibilidad, clase y punto de entrega."
         }
       : locale === "fr"
         ? {
@@ -125,7 +125,7 @@ export default function RentCarLeadCard({ option, compact = false, locale = "en"
             sending: "Creation...",
             success: "Reservation creee. Ouverture de la confirmation...",
             google: "Continuer avec Google",
-            note: "Aucun paiement a cette etape. La reservation est enregistree dans Funjet et notre equipe confirme disponibilite, classe et lieu."
+            note: "Aucun paiement a cette etape. La reservation est enregistree dans Mercatrip et notre equipe confirme disponibilite, classe et lieu."
           }
         : {
             perDay: "per day",
@@ -158,7 +158,7 @@ export default function RentCarLeadCard({ option, compact = false, locale = "en"
             sending: "Creating reservation...",
             success: "Reservation created. Opening confirmation...",
             google: "Continue with Google",
-            note: "Nothing is charged in this step. The reservation is registered in Funjet and our team confirms availability, class and delivery point."
+            note: "Nothing is charged in this step. The reservation is registered in Mercatrip and our team confirms availability, class and delivery point."
           };
 
   const reserve = async () => {
@@ -237,7 +237,7 @@ export default function RentCarLeadCard({ option, compact = false, locale = "en"
       <div className="border-b border-slate-100 py-4">
         <p className="text-sm font-black text-slate-950">{labels.benefitsTitle}</p>
         <p className="mt-2 text-sm font-bold text-slate-700">✓ Online check-in</p>
-        <p className="mt-1 text-sm font-bold text-slate-700">✓ Funjet VIP support</p>
+        <p className="mt-1 text-sm font-bold text-slate-700">✓ Mercatrip VIP support</p>
       </div>
 
       <div className="border-b border-slate-100 py-4">

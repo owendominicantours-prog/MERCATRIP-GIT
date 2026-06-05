@@ -12,11 +12,11 @@ export const SupplierTopbar = () => {
     <div className="flex items-center justify-between bg-white px-6 py-4 shadow">
       <div className="flex items-center gap-3">
         <span className="inline-flex rounded-2xl border border-slate-100 bg-white px-3 py-2 shadow-sm">
-          <Image src="/logo.png" alt="Funjet" width={150} height={45} className="h-8 w-auto object-contain" />
+          <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={150} height={45} className="h-8 w-auto object-contain" />
         </span>
         <div>
           <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Panel operador</p>
-          <p className="text-lg font-semibold text-slate-900">Operacion Funjet</p>
+          <p className="text-lg font-semibold text-slate-900">Operacion Mercatrip</p>
         </div>
       </div>
       <div className="flex items-center gap-3">

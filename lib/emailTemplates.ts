@@ -94,7 +94,7 @@ const buildDetailGrid = (items: Array<{ label: string; value?: string | number |
     .join("");
 
 export const buildEmailShell = ({
-  eyebrow = "Funjet",
+  eyebrow = "Mercatrip",
   title,
   intro,
   contentHtml,
@@ -102,7 +102,7 @@ export const buildEmailShell = ({
   disclaimer,
   reasonWhyReceived,
   supportEmail = "support@funjet.tours",
-  supportLabel = "Soporte Funjet",
+  supportLabel = "Soporte Mercatrip",
   baseUrl = "https://funjet.tours",
   tone = "primary"
 }: EmailShellOptions) => {
@@ -129,14 +129,14 @@ export const buildEmailShell = ({
               ${
                 intro
                   ? escapeHtml(intro)
-                  : "Este mensaje contiene informacion operativa y enlaces seguros relacionados con tu cuenta o actividad dentro de Funjet."
+                  : "Este mensaje contiene informacion operativa y enlaces seguros relacionados con tu cuenta o actividad dentro de Mercatrip."
               }
             </p>
             <p style="margin:10px 0 0;font-size:13px;line-height:1.75;color:#64748b;">
               ${
                 reasonWhyReceived
                   ? escapeHtml(reasonWhyReceived)
-                  : "Recibes este correo porque realizaste una accion dentro de Funjet, como registrarte, reservar, solicitar ayuda o participar en una comunicacion operativa."
+                  : "Recibes este correo porque realizaste una accion dentro de Mercatrip, como registrarte, reservar, solicitar ayuda o participar en una comunicacion operativa."
               }
             </p>
           </div>
@@ -152,7 +152,7 @@ export const buildEmailShell = ({
             ${
               disclaimer
                 ? escapeHtml(disclaimer)
-                : "Este correo fue enviado por Funjet como parte de la gestion de tu cuenta, reserva o solicitud dentro de nuestra plataforma."
+                : "Este correo fue enviado por Mercatrip como parte de la gestion de tu cuenta, reserva o solicitud dentro de nuestra plataforma."
             }
           </p>
           <p style="margin:0 0 8px;font-size:12px;line-height:1.7;color:#64748b;">
@@ -217,7 +217,7 @@ export const buildCustomerEticketEmail = ({
     { label: "Correo", value: booking.customerEmail },
     { label: "Telefono", value: booking.customerPhone ?? "Pendiente" },
     { label: isTransfer ? "Tipo de traslado" : "Punto de encuentro", value: isTransfer ? tripTypeLabel : meetingPoint },
-    { label: isTransfer ? "Hotel / destino" : "Operador", value: isTransfer ? booking.hotel ?? "Hotel por confirmar" : supplierName ?? "Funjet" },
+    { label: isTransfer ? "Hotel / destino" : "Operador", value: isTransfer ? booking.hotel ?? "Hotel por confirmar" : supplierName ?? "Mercatrip" },
     { label: "Total pagado", value: `$${booking.totalAmount.toFixed(2)} USD` },
     { label: "ID de reserva", value: booking.id }
   ]);
@@ -245,7 +245,7 @@ export const buildCustomerEticketEmail = ({
   return buildEmailShell({
     eyebrow: "Voucher digital",
     title: "Reserva confirmada",
-    intro: "Gracias por reservar con Funjet. Tu servicio ya quedo confirmado y puedes guardar este voucher.",
+    intro: "Gracias por reservar con Mercatrip. Tu servicio ya quedo confirmado y puedes guardar este voucher.",
     baseUrl,
     tone: "primary",
     disclaimer:
@@ -319,7 +319,7 @@ export const buildCustomerEticketEmail = ({
         Correo enviado a ${escapeHtml(booking.customerEmail)}. Si necesitas ajustar un detalle operativo, abre tu reserva desde el panel del cliente.
       </p>
       <p style="margin-top:12px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#94a3b8;">
-        ID de reserva: ${escapeHtml(booking.id)} - Funjet LLC
+        ID de reserva: ${escapeHtml(booking.id)} - Mercatrip LLC
       </p>
     `
   });
@@ -347,9 +347,9 @@ export const buildSupplierBookingEmail = ({
     baseUrl,
     tone: "dark",
     disclaimer:
-      "Este correo fue enviado al proveedor asignado para coordinar y operar una reserva confirmada dentro de Funjet.",
+      "Este correo fue enviado al proveedor asignado para coordinar y operar una reserva confirmada dentro de Mercatrip.",
     reasonWhyReceived:
-      "Recibes este correo porque tu cuenta o empresa aparece como responsable de operar una reserva confirmada dentro de Funjet.",
+      "Recibes este correo porque tu cuenta o empresa aparece como responsable de operar una reserva confirmada dentro de Mercatrip.",
     footerNote:
       "Revisa el panel para validar horarios, contacto del viajero, logistica y documentacion antes del servicio.",
     contentHtml: `

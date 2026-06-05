@@ -2,6 +2,13 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { errorOnce } from "@/lib/logOnce";
 import { HIDDEN_TRANSFER_SLUG } from "@/lib/hiddenTours";
+import {
+  STATIC_COUNTRIES,
+  STATIC_DESTINATIONS,
+  getStaticTours,
+  getStaticTourTitle
+} from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const safePrismaArray = async <T>(label: string, fn: () => Promise<T[]>): Promise<T[]> => {
   try {
@@ -25,6 +32,25 @@ const publishedTourWhereBase: Prisma.TourWhereInput = {
   status: "published",
   slug: { not: HIDDEN_TRANSFER_SLUG }
 };
+
+const staticCountryBySlug = (slug: string) => STATIC_COUNTRIES.find((country) => country.slug === slug) ?? null;
+const staticDestinationBySlug = (slug: string) => STATIC_DESTINATIONS.find((destination) => destination.slug === slug) ?? null;
+const staticDestinationBySlugs = (countrySlug: string, destinationSlug: string) =>
+  STATIC_DESTINATIONS.find((destination) => destination.slug === destinationSlug && destination.countrySlug === countrySlug) ?? null;
+
+const mapStaticTourForCard = (tour: ReturnType<typeof getStaticTours>[number]): TourForCard => ({
+  id: tour.id,
+  slug: tour.slug,
+  title: getStaticTourTitle(tour, "es"),
+  price: tour.price,
+  duration: tour.duration,
+  location: tour.location,
+  heroImage: tour.heroImage,
+  departureDestination: {
+    name: tour.destinationName,
+    slug: tour.destinationSlug
+  }
+});
 
 export type CountryWithMeta = {
   id: string;
@@ -123,6 +149,18 @@ const buildDestinationCountMaps = async () => {
 };
 
 export async function getCountriesWithTours(): Promise<CountryWithMeta[]> {
+  if (USE_PUBLIC_STATIC_CATALOG) {
+    return STATIC_COUNTRIES.map((country) => ({
+      id: country.code ?? country.slug,
+      name: country.name,
+      slug: country.slug,
+      code: country.code ?? null,
+      shortDescription: null,
+      heroImage: null,
+      toursCount: getStaticTours({ country: country.slug }).length
+    }));
+  }
+
   const { perCountry } = await buildDestinationCountMaps();
 
   const countries = await safePrismaArray("fetching countries with tours", () =>
@@ -150,14 +188,36 @@ export async function getCountriesWithTours(): Promise<CountryWithMeta[]> {
     })
   );
 
-  return countries.map((country) => ({
+  const mapped = countries.map((country) => ({
     ...country,
     toursCount: perCountry.get(country.id) ?? 0
+  }));
+  return mapped.length ? mapped : STATIC_COUNTRIES.map((country) => ({
+    id: country.code ?? country.slug,
+    name: country.name,
+    slug: country.slug,
+    code: country.code ?? null,
+    shortDescription: null,
+    heroImage: null,
+    toursCount: getStaticTours({ country: country.slug }).length
   }));
 }
 
 export async function getCountryBySlug(slug: string) {
-  return safePrismaSingle("fetching country by slug", () =>
+  const staticCountry = staticCountryBySlug(slug);
+  if (USE_PUBLIC_STATIC_CATALOG) {
+    return staticCountry
+      ? {
+          id: staticCountry.code ?? staticCountry.slug,
+          name: staticCountry.name,
+          slug: staticCountry.slug,
+          code: staticCountry.code ?? null,
+          shortDescription: null,
+          heroImage: null
+        }
+      : null;
+  }
+  return (await safePrismaSingle("fetching country by slug", () =>
     prisma.country.findFirst({
       where: { slug },
       select: {
@@ -169,11 +229,28 @@ export async function getCountryBySlug(slug: string) {
         heroImage: true
       }
     })
-  );
+  )) ?? (staticCountry
+    ? {
+        id: staticCountry.code ?? staticCountry.slug,
+        name: staticCountry.name,
+        slug: staticCountry.slug,
+        code: staticCountry.code ?? null,
+        shortDescription: null,
+        heroImage: null
+      }
+    : null);
 }
 
 export async function getDestinationsByCountrySlug(slug: string) {
-  return safePrismaArray("fetching destinations by country", () =>
+  const staticDestinations = STATIC_DESTINATIONS.filter((destination) => destination.countrySlug === slug).map((destination) => ({
+    id: destination.id ?? `static-destination-${destination.slug}`,
+    name: destination.name,
+    slug: destination.slug,
+    shortDescription: null,
+    heroImage: null
+  }));
+  if (USE_PUBLIC_STATIC_CATALOG) return staticDestinations;
+  const destinations = await safePrismaArray("fetching destinations by country", () =>
     prisma.destination.findMany({
       where: {
         country: {
@@ -192,10 +269,29 @@ export async function getDestinationsByCountrySlug(slug: string) {
       }
     })
   );
+  return destinations.length ? destinations : staticDestinations;
 }
 
 export async function getDestinationBySlugs(countrySlug: string, destinationSlug: string): Promise<DestinationWithCountry | null> {
-  return safePrismaSingle("fetching destination by slugs", () =>
+  const staticDestination = staticDestinationBySlugs(countrySlug, destinationSlug);
+  const staticCountry = staticDestination ? staticCountryBySlug(staticDestination.countrySlug) : null;
+  const staticResult: DestinationWithCountry | null = staticDestination && staticCountry
+    ? {
+        id: staticDestination.id ?? `static-destination-${staticDestination.slug}`,
+        name: staticDestination.name,
+        slug: staticDestination.slug,
+        shortDescription: null,
+        heroImage: null,
+        country: {
+          id: staticCountry.code ?? staticCountry.slug,
+          name: staticCountry.name,
+          slug: staticCountry.slug,
+          code: staticCountry.code ?? null
+        }
+      }
+    : null;
+  if (USE_PUBLIC_STATIC_CATALOG) return staticResult;
+  return (await safePrismaSingle("fetching destination by slugs", () =>
     prisma.destination.findFirst({
       where: {
         slug: destinationSlug,
@@ -219,11 +315,29 @@ export async function getDestinationBySlugs(countrySlug: string, destinationSlug
         }
       }
     })
-  );
+  )) ?? staticResult;
 }
 
 export async function getDestinationBySlug(slug: string): Promise<DestinationWithCountry | null> {
-  return safePrismaSingle("fetching destination by slug", () =>
+  const staticDestination = staticDestinationBySlug(slug);
+  const staticCountry = staticDestination ? staticCountryBySlug(staticDestination.countrySlug) : null;
+  const staticResult: DestinationWithCountry | null = staticDestination && staticCountry
+    ? {
+        id: staticDestination.id ?? `static-destination-${staticDestination.slug}`,
+        name: staticDestination.name,
+        slug: staticDestination.slug,
+        shortDescription: null,
+        heroImage: null,
+        country: {
+          id: staticCountry.code ?? staticCountry.slug,
+          name: staticCountry.name,
+          slug: staticCountry.slug,
+          code: staticCountry.code ?? null
+        }
+      }
+    : null;
+  if (USE_PUBLIC_STATIC_CATALOG) return staticResult;
+  return (await safePrismaSingle("fetching destination by slug", () =>
     prisma.destination.findFirst({
       where: { slug },
       select: {
@@ -242,17 +356,20 @@ export async function getDestinationBySlug(slug: string): Promise<DestinationWit
         }
       }
     })
-  );
+  )) ?? staticResult;
 }
 
 export async function getAllDestinationSlugs() {
-  return safePrismaArray("fetching destination slugs", () =>
+  const staticSlugs = STATIC_DESTINATIONS.map((destination) => ({ slug: destination.slug }));
+  if (USE_PUBLIC_STATIC_CATALOG) return staticSlugs;
+  const slugs = await safePrismaArray("fetching destination slugs", () =>
     prisma.destination.findMany({
       select: {
         slug: true
       }
     })
   );
+  return slugs.length ? slugs : staticSlugs;
 }
 
 const selectTourForCard = Prisma.validator<Prisma.TourSelect>()({
@@ -294,6 +411,8 @@ const mapToTourForCard = (tour: TourWithDestination): TourForCard => ({
 });
 
 export async function getToursByCountrySlug(countrySlug: string): Promise<TourForCard[]> {
+  const staticTours = getStaticTours({ country: countrySlug }).map(mapStaticTourForCard);
+  if (USE_PUBLIC_STATIC_CATALOG) return staticTours;
   const tours = await safePrismaArray("fetching tours by country", () =>
     prisma.tour.findMany({
       where: {
@@ -311,10 +430,13 @@ export async function getToursByCountrySlug(countrySlug: string): Promise<TourFo
     })
   );
 
-  return tours.map(mapToTourForCard);
+  const mapped = tours.map(mapToTourForCard);
+  return mapped.length ? mapped : staticTours;
 }
 
 export async function getToursByDestinationSlug(countrySlug: string, destinationSlug: string): Promise<TourForCard[]> {
+  const staticTours = getStaticTours({ country: countrySlug, destination: destinationSlug }).map(mapStaticTourForCard);
+  if (USE_PUBLIC_STATIC_CATALOG) return staticTours;
   const tours = await safePrismaArray("fetching tours by destination", () =>
     prisma.tour.findMany({
       where: {
@@ -333,10 +455,13 @@ export async function getToursByDestinationSlug(countrySlug: string, destination
     })
   );
 
-  return tours.map(mapToTourForCard);
+  const mapped = tours.map(mapToTourForCard);
+  return mapped.length ? mapped : staticTours;
 }
 
 export async function getAllTours(): Promise<TourForCard[]> {
+  const staticTours = getStaticTours().map(mapStaticTourForCard);
+  if (USE_PUBLIC_STATIC_CATALOG) return staticTours;
   const tours = await safePrismaArray("fetching all tours", () =>
     prisma.tour.findMany({
       where: publishedTourWhereBase,
@@ -347,5 +472,6 @@ export async function getAllTours(): Promise<TourForCard[]> {
     })
   );
 
-  return tours.map(mapToTourForCard);
+  const mapped = tours.map(mapToTourForCard);
+  return mapped.length ? mapped : staticTours;
 }

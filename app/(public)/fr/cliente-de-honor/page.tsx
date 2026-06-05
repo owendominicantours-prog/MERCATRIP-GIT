@@ -5,17 +5,17 @@ import { getActiveHonorClients } from "@/lib/honorClients";
 const canonical = "https://funjet.tours/fr/cliente-de-honor";
 
 export const metadata: Metadata = {
-  title: "Client d'Honneur | Funjet VIP",
+  title: "Client d'Honneur | Mercatrip VIP",
   description:
-    "Nous reconnaissons les clients qui ont cru en nous des le debut. Mur VIP exclusif Funjet.",
+    "Nous reconnaissons les clients qui ont cru en nous des le debut. Mur VIP exclusif Mercatrip.",
   alternates: {
     canonical
   },
   openGraph: {
-    title: "Client d'Honneur | Funjet VIP",
-    description: "Mur exclusif de reconnaissance pour les clients elite de Funjet.",
+    title: "Client d'Honneur | Mercatrip VIP",
+    description: "Mur exclusif de reconnaissance pour les clients elite de Mercatrip.",
     url: canonical,
-    siteName: "Funjet",
+    siteName: "Mercatrip",
     type: "website"
   }
 };

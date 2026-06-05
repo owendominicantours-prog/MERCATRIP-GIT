@@ -34,7 +34,7 @@ export async function POST(_request: NextRequest) {
       email: user.email ?? undefined,
       business_type: "company",
       company: {
-        name: supplier.company || user.name || "Funjet Supplier"
+        name: supplier.company || user.name || "Mercatrip Supplier"
       }
     });
     accountId = account.id;

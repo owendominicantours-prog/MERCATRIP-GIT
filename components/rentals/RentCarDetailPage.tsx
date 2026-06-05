@@ -39,7 +39,7 @@ const labelsByLocale = {
     airportDesk: "Airport or hotel delivery",
     score: "verified rental requests",
     ratingDetails: "View rating details",
-    memberTitle: "Sign in and reserve to keep this rental organized in your Funjet account",
+    memberTitle: "Sign in and reserve to keep this rental organized in your Mercatrip account",
     signIn: "Sign in",
     freeCancel: "Free cancellation",
     freeCancelBody: "Hold today's price and cancel if your plans change. No upfront payment is collected here.",
@@ -58,10 +58,10 @@ const labelsByLocale = {
     includesTitle: "What is included",
     includeA: "Minimum contact pickup with online coordination.",
     includeB: "No payment is charged on this page.",
-    includeC: "Funjet support reviews the request before confirming.",
+    includeC: "Mercatrip support reviews the request before confirming.",
     localFleet: "More cars in this zone",
     otherRegions: "Other pickup zones",
-    appTitle: "Move further with Funjet support",
+    appTitle: "Move further with Mercatrip support",
     appBody: "Your reservation goes to a local coordination flow, not a blind checkout."
   },
   es: {
@@ -75,7 +75,7 @@ const labelsByLocale = {
     airportDesk: "Entrega en aeropuerto u hotel",
     score: "solicitudes verificadas",
     ratingDetails: "Ver detalles de puntuacion",
-    memberTitle: "Inicia sesion y conserva esta renta organizada en tu cuenta Funjet",
+    memberTitle: "Inicia sesion y conserva esta renta organizada en tu cuenta Mercatrip",
     signIn: "Iniciar sesion",
     freeCancel: "Cancelacion gratuita",
     freeCancelBody: "Asegura el precio de hoy y cancela si cambian tus planes. Aqui no cobramos por adelantado.",
@@ -94,10 +94,10 @@ const labelsByLocale = {
     includesTitle: "Que incluye",
     includeA: "Recogida con contacto minimo y coordinacion en linea.",
     includeB: "No se realiza ningun cobro en esta pagina.",
-    includeC: "Soporte Funjet revisa la solicitud antes de confirmar.",
+    includeC: "Soporte Mercatrip revisa la solicitud antes de confirmar.",
     localFleet: "Mas autos en esta zona",
     otherRegions: "Otras zonas de recogida",
-    appTitle: "Llega mas lejos con soporte Funjet",
+    appTitle: "Llega mas lejos con soporte Mercatrip",
     appBody: "Tu reserva entra a un flujo de coordinacion local, no a un checkout ciego."
   },
   fr: {
@@ -111,7 +111,7 @@ const labelsByLocale = {
     airportDesk: "Livraison aeroport ou hotel",
     score: "demandes verifiees",
     ratingDetails: "Voir les details",
-    memberTitle: "Connectez-vous pour garder cette location dans votre compte Funjet",
+    memberTitle: "Connectez-vous pour garder cette location dans votre compte Mercatrip",
     signIn: "Connexion",
     freeCancel: "Annulation gratuite",
     freeCancelBody: "Gardez le prix du jour et annulez si vos plans changent. Aucun paiement initial ici.",
@@ -130,10 +130,10 @@ const labelsByLocale = {
     includesTitle: "Inclus",
     includeA: "Prise en charge avec coordination en ligne.",
     includeB: "Aucun paiement sur cette page.",
-    includeC: "Le support Funjet verifie la demande avant confirmation.",
+    includeC: "Le support Mercatrip verifie la demande avant confirmation.",
     localFleet: "Plus de voitures dans cette zone",
     otherRegions: "Autres zones",
-    appTitle: "Allez plus loin avec Funjet",
+    appTitle: "Allez plus loin avec Mercatrip",
     appBody: "Votre reservation passe par une coordination locale, pas un checkout aveugle."
   }
 } satisfies Record<RentCarLocale, Record<string, string>>;
@@ -336,7 +336,7 @@ export default function RentCarDetailPage({ locationId, categorySlug, locale = "
 
           <section className="grid overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white shadow-sm md:grid-cols-[320px_minmax(0,1fr)]">
             <div className="relative min-h-52 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#f7f7f5_48%,#ececea_100%)]">
-              <Image src="/transfer/suv.png" alt="Funjet rent a car" fill sizes="320px" className="object-contain p-4 scale-[1.12]" />
+              <Image src="/transfer/suv.png" alt="Mercatrip rent a car" fill sizes="320px" className="object-contain p-4 scale-[1.12]" />
             </div>
             <div className="p-6">
               <h2 className="text-3xl font-black text-slate-950">{labels.appTitle}</h2>

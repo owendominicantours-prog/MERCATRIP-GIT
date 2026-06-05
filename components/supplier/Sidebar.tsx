@@ -20,7 +20,7 @@ const menu = [
 export const SupplierSidebar = () => (
   <aside className="fixed left-0 top-0 h-screen w-64 bg-slate-950/95 p-6 text-white shadow-xl">
     <Link href="/supplier" className="mb-10 inline-flex rounded-2xl bg-white px-4 py-3">
-      <Image src="/logo.png" alt="Funjet" width={170} height={50} className="h-9 w-auto object-contain" />
+      <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={170} height={50} className="h-9 w-auto object-contain" />
     </Link>
     <nav className="space-y-2 text-sm">
       {menu.map((item) => (

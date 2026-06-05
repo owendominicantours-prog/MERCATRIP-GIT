@@ -120,7 +120,7 @@ export default function PartnerRequestForm({ role, subtitle, id, initialOpportun
     const statusLabel =
       status === "covered"
         ? "Este servicio aparece como cubierto; deseo ofrecer una variante o mejor operacion."
-        : "Este servicio aparece disponible para vender en Funjet.";
+        : "Este servicio aparece disponible para vender en Mercatrip.";
     const note = [
       `Servicio seleccionado desde el mapa de oportunidades: ${opportunity}.`,
       category ? `Categoria: ${category}.` : null,

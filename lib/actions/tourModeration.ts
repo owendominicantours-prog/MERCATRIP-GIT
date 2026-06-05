@@ -187,7 +187,7 @@ export async function sendToReview(formData: FormData) {
   const tour = await notifySupplier(
     tourId,
     "Tour en revisión",
-    "Tu tour fue enviado a revisión. El equipo de Funjet lo revisará pronto.",
+    "Tu tour fue enviado a revisión. El equipo de Mercatrip lo revisará pronto.",
     "SUPPLIER_ACCOUNT_STATUS"
   );
   if (tour) {

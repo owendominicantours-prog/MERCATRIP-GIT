@@ -16,10 +16,10 @@ type Locale = "es" | "en" | "fr";
 
 const copyByLocale = {
   es: {
-    metadataTitle: "AgencyPro para agencias | Funjet",
+    metadataTitle: "AgencyPro para agencias | Mercatrip",
     metadataDescription:
-      "Descubre como funciona Funjet para agencias: reservas directas, AgencyPro, traslados, control operativo y herramientas para vender mejor.",
-    badge: "AgencyPro by Funjet",
+      "Descubre como funciona Mercatrip para agencias: reservas directas, AgencyPro, traslados, control operativo y herramientas para vender mejor.",
+    badge: "AgencyPro by Mercatrip",
     heroTitle: "AgencyPro: la plataforma comercial para agencias que venden tours y traslados con mas control",
     heroBody:
       "AgencyPro combina reservas directas, enlaces con tu propio precio, cotizacion de traslados, control operativo y trazabilidad comercial en un solo workspace para agencias serias.",
@@ -110,7 +110,7 @@ const copyByLocale = {
       {
         step: "01",
         title: "Solicita acceso y activa tu cuenta",
-        body: "Aplicas como agencia, validamos tu perfil comercial y habilitamos tu panel para trabajar con el programa de Funjet."
+        body: "Aplicas como agencia, validamos tu perfil comercial y habilitamos tu panel para trabajar con el programa de Mercatrip."
       },
       {
         step: "02",
@@ -125,7 +125,7 @@ const copyByLocale = {
     ],
     faqs: [
       {
-        question: "Como gana dinero una agencia dentro de Funjet?",
+        question: "Como gana dinero una agencia dentro de Mercatrip?",
         answer: "Hay dos modelos. En la reserva directa trabajas con tarifa neta de agencia. En AgencyPro fijas tu precio final y conservas el margen que agregaste."
       },
       {
@@ -163,10 +163,10 @@ const copyByLocale = {
     ]
   },
   en: {
-    metadataTitle: "AgencyPro for agencies | Funjet",
+    metadataTitle: "AgencyPro for agencies | Mercatrip",
     metadataDescription:
-      "Learn how Funjet works for travel agencies: direct bookings, AgencyPro, transfers, operational control, and sales tools.",
-    badge: "AgencyPro by Funjet",
+      "Learn how Mercatrip works for travel agencies: direct bookings, AgencyPro, transfers, operational control, and sales tools.",
+    badge: "AgencyPro by Mercatrip",
     heroTitle: "AgencyPro: the commercial workspace for agencies selling tours and transfers with more control",
     heroBody:
       "AgencyPro combines direct bookings, links with your own selling price, transfer quoting, operational control, and commercial traceability in one serious workspace.",
@@ -272,7 +272,7 @@ const copyByLocale = {
     ],
     faqs: [
       {
-        question: "How does an agency earn money inside Funjet?",
+        question: "How does an agency earn money inside Mercatrip?",
         answer: "There are two models. With direct booking you work with the agency net rate. With AgencyPro you define the final price and keep the added margin."
       },
       {
@@ -310,10 +310,10 @@ const copyByLocale = {
     ]
   },
   fr: {
-    metadataTitle: "AgencyPro pour agences | Funjet",
+    metadataTitle: "AgencyPro pour agences | Mercatrip",
     metadataDescription:
-      "Decouvrez comment Funjet fonctionne pour les agences: reservations directes, AgencyPro, transferts, controle operationnel et outils commerciaux.",
-    badge: "AgencyPro by Funjet",
+      "Decouvrez comment Mercatrip fonctionne pour les agences: reservations directes, AgencyPro, transferts, controle operationnel et outils commerciaux.",
+    badge: "AgencyPro by Mercatrip",
     heroTitle: "AgencyPro : l espace commercial pour les agences qui vendent tours et transferts avec plus de controle",
     heroBody:
       "AgencyPro combine reservations directes, liens avec votre propre prix, devis transferts, controle operationnel et tracabilite commerciale dans un seul espace de travail.",
@@ -419,7 +419,7 @@ const copyByLocale = {
     ],
     faqs: [
       {
-        question: "Comment une agence gagne-t-elle de l argent avec Funjet?",
+        question: "Comment une agence gagne-t-elle de l argent avec Mercatrip?",
         answer: "Il y a deux modeles. Avec la reservation directe vous travaillez au tarif net agence. Avec AgencyPro vous fixez le prix final et gardez la marge ajoutee."
       },
       {

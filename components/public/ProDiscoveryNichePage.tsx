@@ -367,7 +367,7 @@ export async function ProDiscoveryNichePage({ locale, niche }: Props) {
     areaServed: t.areaServed,
     provider: {
       "@type": "Organization",
-      name: "Funjet",
+      name: "Mercatrip",
       url: FUNJET_URL
     },
     url: pageUrl,

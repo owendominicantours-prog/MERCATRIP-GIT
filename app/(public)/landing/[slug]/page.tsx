@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const landing = landingPages.find((item) => item.slug === resolved.slug);
   if (!landing) {
     return {
-      title: "Landing not found | Funjet",
+      title: "Landing not found | Mercatrip",
       robots: { index: false, follow: false }
     };
   }
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     `${landing.title}. Plan excursions, transfers and resorts in Punta Cana with local support.`;
 
   return {
-    title: `${landing.title} | Funjet`,
+    title: `${landing.title} | Mercatrip`,
     description,
     alternates: { canonical },
     openGraph: {

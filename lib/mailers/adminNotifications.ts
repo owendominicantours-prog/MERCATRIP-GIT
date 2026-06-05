@@ -56,7 +56,7 @@ const buildAdminHtml = (subject: string, summary: string, details: AdminDetail[]
     baseUrl: APP_BASE_URL,
     tone: "dark",
     disclaimer:
-      "Este correo fue enviado por Funjet para informar un evento interno del panel administrativo. Compartelo solo con el equipo autorizado.",
+      "Este correo fue enviado por Mercatrip para informar un evento interno del panel administrativo. Compartelo solo con el equipo autorizado.",
     footerNote: footer ?? `Generado automaticamente el ${now}.`,
     contentHtml: `
       <table role="presentation" style="width:100%;border-collapse:collapse;">
@@ -334,7 +334,7 @@ export async function notifySupplierTourModeration({
     baseUrl: APP_BASE_URL,
     tone: action === "approved" ? "success" : action === "deleted" ? "warning" : "dark",
     disclaimer:
-      "Este correo fue enviado por Funjet para informarte el estado actual de un tour dentro del flujo de moderacion y publicacion.",
+      "Este correo fue enviado por Mercatrip para informarte el estado actual de un tour dentro del flujo de moderacion y publicacion.",
     footerNote: "Puedes entrar al panel supplier para revisar el historial completo del tour y responder cualquier observacion pendiente.",
     contentHtml: `
       <table role="presentation" style="width:100%;border-collapse:collapse;">

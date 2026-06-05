@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { FUNJET_WHATSAPP_LINK } from "@/lib/seo";
 
-const DEFAULT_WHATSAPP_LINK = `${FUNJET_WHATSAPP_LINK}?text=Hola%20Funjet`;
+const DEFAULT_WHATSAPP_LINK = `${FUNJET_WHATSAPP_LINK}?text=Hola%20Mercatrip`;
 
 const COPY = {
   es: { title: "Soporte inmediato", cta: "Chatea por WhatsApp", intro: "Hola, vengo de" },
@@ -46,7 +46,7 @@ export default function WhatsappFloatingChat() {
       <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/10 sm:h-12 sm:w-12">
         <Image
           src="/fotoperfilwhatsapp.png"
-          alt="Funjet"
+          alt="Mercatrip"
           width={48}
           height={48}
           className="h-10 w-10 object-cover sm:h-12 sm:w-12"
@@ -54,7 +54,7 @@ export default function WhatsappFloatingChat() {
         <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-400" />
       </span>
       <span className="hidden flex-col text-left sm:flex">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">Funjet</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">Mercatrip</span>
         <span className="text-sm font-semibold">{title}</span>
         <span className="text-xs text-white/80">{cta}</span>
       </span>

@@ -168,7 +168,7 @@ export const buildBayahibeBuggyMetadata = async (
       title: content.title,
       description: content.description,
       url: content.pageUrl,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       locale: content.ogLocale,
       images: [
         {
@@ -200,7 +200,7 @@ export const buildBayahibeBuggySchemaGraph = (
       {
         "@type": "Organization",
         "@id": `${FUNJET_URL}/#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: FUNJET_URL,
         logo: {
           "@type": "ImageObject",
@@ -216,7 +216,7 @@ export const buildBayahibeBuggySchemaGraph = (
         "@type": "WebSite",
         "@id": `${FUNJET_URL}/#website`,
         url: FUNJET_URL,
-        name: "Funjet",
+        name: "Mercatrip",
         publisher: {
           "@id": `${FUNJET_URL}/#organization`
         },

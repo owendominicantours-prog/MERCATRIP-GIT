@@ -324,7 +324,7 @@ export async function buildRecogidaPickupMetadata(slug: string, locale: Locale):
       description: translate(locale, "recogida.pickup.meta.description", { hotel: pickupTarget.name }),
       url: buildPickupCanonical(pickupTarget.slug, locale),
       type: "website",
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
       images: [{ url: `${BASE_URL}/fototours/fototour.jpeg`, alt: pickupTarget.name }]
     },
@@ -625,7 +625,7 @@ export async function RecogidaPage({
     isPartOf: {
       "@type": "WebSite",
       "@id": `${BASE_URL}/#website`,
-      name: "Funjet",
+      name: "Mercatrip",
       url: BASE_URL
     },
     about: {
@@ -640,7 +640,7 @@ export async function RecogidaPage({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${BASE_URL}/#organization`,
-    name: "Funjet",
+    name: "Mercatrip",
     url: BASE_URL,
     logo: `${BASE_URL}/icon.png`,
     image: `${BASE_URL}/fototours/fototour.jpeg`
@@ -651,7 +651,7 @@ export async function RecogidaPage({
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
     url: BASE_URL,
-    name: "Funjet",
+    name: "Mercatrip",
     publisher: {
       "@id": `${BASE_URL}/#organization`
     },
@@ -663,7 +663,7 @@ export async function RecogidaPage({
     "@id": `${canonicalUrl}#breadcrumb`,
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Funjet", item: `${BASE_URL}${localizedHome}` },
+      { "@type": "ListItem", position: 1, name: "Mercatrip", item: `${BASE_URL}${localizedHome}` },
       { "@type": "ListItem", position: 2, name: t("recogida.hero.eyebrow"), item: `${BASE_URL}${localizedRecogidaBase}` },
       { "@type": "ListItem", position: 3, name: pickupTarget.name, item: canonicalUrl }
     ]
@@ -1029,10 +1029,10 @@ export async function buildRecogidaHubMetadata(locale: Locale): Promise<Metadata
   const basePath = pickupBasePathByLocale[locale];
   const title =
     locale === "en"
-      ? "Excursions with Hotel Pickup in Punta Cana | Funjet"
+      ? "Excursions with Hotel Pickup in Punta Cana | Mercatrip"
       : locale === "fr"
-        ? "Excursions avec pickup hotel a Punta Cana | Funjet"
-        : "Excursiones con recogida en hotel en Punta Cana | Funjet";
+        ? "Excursions avec pickup hotel a Punta Cana | Mercatrip"
+        : "Excursiones con recogida en hotel en Punta Cana | Mercatrip";
   const description =
     locale === "en"
       ? "Find excursions with hotel pickup in Punta Cana, filter resorts by area, and open the right landing before booking your tour."
@@ -1060,7 +1060,7 @@ export async function buildRecogidaHubMetadata(locale: Locale): Promise<Metadata
       title,
       description,
       url: `${BASE_URL}${basePath}`,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
       images: [{ url: `${BASE_URL}/fototours/fototour.jpeg`, alt: "Excursions with hotel pickup" }]
@@ -1113,14 +1113,14 @@ export async function RecogidaHubPage({ locale }: { locale: Locale }) {
       {
         "@type": "Organization",
         "@id": `${BASE_URL}/#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: BASE_URL,
         logo: `${BASE_URL}/icon.png`
       },
       {
         "@type": "WebSite",
         "@id": `${BASE_URL}/#website`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: BASE_URL,
         publisher: { "@id": `${BASE_URL}/#organization` }
       },

@@ -99,7 +99,7 @@ export async function GET(
   doc.info.Title = `E-Ticket ${orderCode}`;
   doc.font("Helvetica");
 
-  doc.fillColor("#0f172a").fontSize(24).text("Funjet", { align: "left" });
+  doc.fillColor("#0f172a").fontSize(24).text("Mercatrip", { align: "left" });
   doc.fontSize(10).fillColor("#64748b").text("Voucher digital", { align: "left" });
   doc.moveDown(0.5);
 
@@ -137,10 +137,10 @@ export async function GET(
     .moveDown(0.3)
     .fontSize(11)
     .fillColor("#0f172a")
-    .text(`Cliente: ${booking.customerName ?? booking.User.name ?? "Viajero Funjet"}`)
+    .text(`Cliente: ${booking.customerName ?? booking.User.name ?? "Viajero Mercatrip"}`)
     .text(`Email: ${booking.customerEmail}`)
     .text(`Telefono: ${booking.customerPhone ?? "No proporcionado"}`)
-    .text(`Proveedor: ${booking.Tour.SupplierProfile?.company ?? "Funjet"}`)
+    .text(`Proveedor: ${booking.Tour.SupplierProfile?.company ?? "Mercatrip"}`)
     .moveDown();
 
   if (booking.pickupNotes) {
@@ -172,7 +172,7 @@ export async function GET(
   doc.moveDown(2);
   doc.fontSize(10).fillColor("#475569").text(
     isRentCar
-      ? "Este documento digital sirve como comprobante de reserva. Presentalo al equipo de Funjet durante la coordinacion del vehiculo."
+      ? "Este documento digital sirve como comprobante de reserva. Presentalo al equipo de Mercatrip durante la coordinacion del vehiculo."
       : "Este documento digital sirve como comprobante de pago. Presentalo al guia junto al codigo QR.",
     { width: doc.page.width - 96 }
   );

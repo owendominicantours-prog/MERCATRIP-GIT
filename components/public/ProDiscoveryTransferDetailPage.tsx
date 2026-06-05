@@ -45,7 +45,7 @@ const COPY: Record<Locale, Copy> = {
     from: "Desde",
     book: "Cotizar y reservar",
     quoteNow: "Ver tarifa final",
-    commercialCta: "Reservar con Funjet",
+    commercialCta: "Reservar con Mercatrip",
     reviewCountLabel: "opiniones aprobadas",
     details: "Lo que incluye",
     map: "Ver en mapa",
@@ -63,7 +63,7 @@ const COPY: Record<Locale, Copy> = {
     from: "From",
     book: "Quote and book",
     quoteNow: "See final rate",
-    commercialCta: "Book with Funjet",
+    commercialCta: "Book with Mercatrip",
     reviewCountLabel: "approved reviews",
     details: "What is included",
     map: "View map",
@@ -81,7 +81,7 @@ const COPY: Record<Locale, Copy> = {
     from: "A partir de",
     book: "Devis et reservation",
     quoteNow: "Voir le tarif final",
-    commercialCta: "Reserver avec Funjet",
+    commercialCta: "Reserver avec Mercatrip",
     reviewCountLabel: "avis approuves",
     details: "Ce qui est inclus",
     map: "Voir la carte",
@@ -201,7 +201,7 @@ export default async function ProDiscoveryTransferDetailPage({ locale, landingSl
         isPartOf: {
           "@type": "WebSite",
           "@id": `${FUNJET_URL}#website`,
-          name: "Funjet",
+          name: "Mercatrip",
           url: FUNJET_URL
         },
         about: {

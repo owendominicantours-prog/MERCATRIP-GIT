@@ -66,7 +66,7 @@ const COPY: Record<Locale, Copy> = {
     related: "Mas ideas para grupos",
     relatedCta: "Ver idea",
     noPublicPrice: "Sin precio publico: el presupuesto depende de personas, fecha, transporte y privacidad.",
-    baseExperience: "Inspirado en un producto real de Funjet",
+    baseExperience: "Inspirado en un producto real de Mercatrip",
     fallbackDescription:
       "Esta experiencia se puede convertir en un plan privado para empresas, familias, bodas o grupos de amigos con una propuesta hecha a medida.",
     details: [
@@ -99,7 +99,7 @@ const COPY: Record<Locale, Copy> = {
     related: "More group ideas",
     relatedCta: "View idea",
     noPublicPrice: "No public price: the proposal depends on people, date, transport and privacy.",
-    baseExperience: "Inspired by a real Funjet product",
+    baseExperience: "Inspired by a real Mercatrip product",
     fallbackDescription:
       "This experience can become a private plan for companies, families, weddings or groups of friends with a tailored proposal.",
     details: [
@@ -132,7 +132,7 @@ const COPY: Record<Locale, Copy> = {
     related: "Plus d idees groupe",
     relatedCta: "Voir idee",
     noPublicPrice: "Sans prix public: le budget depend des personnes, de la date, du transport et de la confidentialite.",
-    baseExperience: "Inspire d un vrai produit Funjet",
+    baseExperience: "Inspire d un vrai produit Mercatrip",
     fallbackDescription:
       "Cette experience peut devenir un plan prive pour entreprises, familles, mariages ou groupes d amis avec une proposition sur mesure.",
     details: [
@@ -363,7 +363,7 @@ export default async function ProDiscoveryTourDetailPage({ locale, slug }: Props
     serviceType: "Custom group travel planning",
     provider: {
       "@type": "Organization",
-      name: "Funjet",
+      name: "Mercatrip",
       url: FUNJET_URL
     },
     areaServed: destinationLabel,

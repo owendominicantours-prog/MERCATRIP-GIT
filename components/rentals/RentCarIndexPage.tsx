@@ -124,7 +124,7 @@ const copyByLocale = {
     price: "Total price",
     sort: "Recommended",
     results: "cars include taxes and local charges",
-    loginTitle: "Sign in and save with Funjet member prices",
+    loginTitle: "Sign in and save with Mercatrip member prices",
     loginCta: "Start session",
     reserve: "Reserve",
     from: "From",
@@ -134,22 +134,22 @@ const copyByLocale = {
     payPickup: "Pay after confirmation",
     cancel: "Free cancellation",
     online: "Online support",
-    supplier: "Original Funjet",
+    supplier: "Original Mercatrip",
     more: "View more",
     tipsTitle: "Car rental: tips and useful information",
     tipsIntro:
-      "Choose by exact travel zone, vehicle size and luggage. Funjet confirms pickup instructions before the trip, so the rental is managed instead of improvised.",
+      "Choose by exact travel zone, vehicle size and luggage. Mercatrip confirms pickup instructions before the trip, so the rental is managed instead of improvised.",
     longTerm: "Long term car rental",
     longTermBody: "Reserve a weekly or monthly option with local pickup support.",
     airport: "Airport pickup",
     airportBody: "Arriving by flight? Combine rental timing with your arrival plan.",
     usefulTitle: "Discover more options for your next trip",
     national: "Rental car destinations",
-    appTitle: "Move further with Funjet support",
+    appTitle: "Move further with Mercatrip support",
     appBody: "A local team helps coordinate pickup, return and changes before the vehicle is delivered.",
     faq: [
       ["How much does it cost to rent a car?", "Prices depend on zone and vehicle class. Economy cars start lower, while SUV and luxury models increase by space, demand and service level."],
-      ["Can I reserve without paying immediately?", "The request is sent with all trip details. Funjet confirms availability, class and final instructions before payment."],
+      ["Can I reserve without paying immediately?", "The request is sent with all trip details. Mercatrip confirms availability, class and final instructions before payment."],
       ["Do I need an airport flight number?", "Only if pickup is connected to an airport arrival. Hotel or address pickups do not need a flight number."],
       ["Can I choose a specific model?", "The listed model is the featured class. A similar 2024/2025 model may be confirmed when fleet logistics require it."]
     ]
@@ -176,7 +176,7 @@ const copyByLocale = {
     price: "Precio total",
     sort: "Recomendados",
     results: "autos incluyen impuestos y cargos locales",
-    loginTitle: "Inicia sesion y accede a precios Funjet",
+    loginTitle: "Inicia sesion y accede a precios Mercatrip",
     loginCta: "Iniciar sesion",
     reserve: "Reservar",
     from: "Desde",
@@ -186,22 +186,22 @@ const copyByLocale = {
     payPickup: "Paga despues de confirmar",
     cancel: "Cancelacion gratuita",
     online: "Soporte en linea",
-    supplier: "Original Funjet",
+    supplier: "Original Mercatrip",
     more: "Ver mas",
     tipsTitle: "Renta de autos: tips e informacion util",
     tipsIntro:
-      "Elige por zona real, tamano del vehiculo y equipaje. Funjet confirma instrucciones de recogida antes del viaje para que la renta se sienta organizada, no improvisada.",
+      "Elige por zona real, tamano del vehiculo y equipaje. Mercatrip confirma instrucciones de recogida antes del viaje para que la renta se sienta organizada, no improvisada.",
     longTerm: "Renta de autos a largo plazo",
     longTermBody: "Reserva una opcion semanal o mensual con soporte local de recogida.",
     airport: "Recogida en aeropuerto",
     airportBody: "Si llegas por vuelo, coordinamos horario y entrega con tu plan de llegada.",
     usefulTitle: "Descubre mas opciones para tu proximo viaje",
     national: "Destinos de renta de autos",
-    appTitle: "Llega mas lejos con soporte Funjet",
+    appTitle: "Llega mas lejos con soporte Mercatrip",
     appBody: "Un equipo local ayuda a coordinar recogida, devolucion y cambios antes de entregar el vehiculo.",
     faq: [
       ["Cuanto cuesta rentar un auto?", "El precio depende de la zona y la clase. Los economy inician mas bajo; SUV y lujo suben por espacio, demanda y nivel de servicio."],
-      ["Puedo reservar sin pagar de inmediato?", "La solicitud sale con todos los datos del viaje. Funjet confirma disponibilidad, clase e instrucciones finales antes del pago."],
+      ["Puedo reservar sin pagar de inmediato?", "La solicitud sale con todos los datos del viaje. Mercatrip confirma disponibilidad, clase e instrucciones finales antes del pago."],
       ["Necesito numero de vuelo?", "Solo si la recogida esta conectada a una llegada por aeropuerto. Hotel o direccion no necesitan vuelo."],
       ["Puedo elegir un modelo exacto?", "El modelo mostrado es la clase destacada. Puede confirmarse un 2024/2025 similar si la logistica de flota lo requiere."]
     ]
@@ -228,7 +228,7 @@ const copyByLocale = {
     price: "Prix total",
     sort: "Recommandes",
     results: "voitures avec taxes et frais locaux",
-    loginTitle: "Connectez-vous pour acceder aux prix Funjet",
+    loginTitle: "Connectez-vous pour acceder aux prix Mercatrip",
     loginCta: "Connexion",
     reserve: "Reserver",
     from: "A partir de",
@@ -238,22 +238,22 @@ const copyByLocale = {
     payPickup: "Paiement apres confirmation",
     cancel: "Annulation gratuite",
     online: "Support en ligne",
-    supplier: "Original Funjet",
+    supplier: "Original Mercatrip",
     more: "Voir plus",
     tipsTitle: "Location de voiture: conseils utiles",
     tipsIntro:
-      "Choisissez par zone exacte, taille du vehicule et bagages. Funjet confirme les instructions avant le voyage pour une location organisee.",
+      "Choisissez par zone exacte, taille du vehicule et bagages. Mercatrip confirme les instructions avant le voyage pour une location organisee.",
     longTerm: "Location longue duree",
     longTermBody: "Reservez une option hebdomadaire ou mensuelle avec support local.",
     airport: "Prise en charge aeroport",
     airportBody: "Si vous arrivez en vol, nous coordonnons l'heure et la livraison.",
     usefulTitle: "Plus d'options pour votre prochain voyage",
     national: "Destinations de location",
-    appTitle: "Allez plus loin avec le support Funjet",
+    appTitle: "Allez plus loin avec le support Mercatrip",
     appBody: "Une equipe locale aide a coordonner prise en charge, retour et changements.",
     faq: [
       ["Combien coute une location?", "Le prix depend de la zone et de la categorie. Economy est plus bas; SUV et luxe augmentent avec l'espace et la demande."],
-      ["Puis-je reserver sans payer tout de suite?", "La demande part avec les details. Funjet confirme disponibilite, categorie et instructions avant paiement."],
+      ["Puis-je reserver sans payer tout de suite?", "La demande part avec les details. Mercatrip confirme disponibilite, categorie et instructions avant paiement."],
       ["Le numero de vol est-il necessaire?", "Seulement si la prise en charge est liee a une arrivee aeroport. Hotel ou adresse n'en ont pas besoin."],
       ["Puis-je choisir un modele exact?", "Le modele affiche est la classe mise en avant. Un modele 2024/2025 similaire peut etre confirme selon la flotte."]
     ]
@@ -330,19 +330,31 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
 
   return (
     <main className="bg-[#eefafa] pb-12 text-slate-950">
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8">
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-sky-700">{String(copy.eyebrow)}</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">{ui.h1 as string}</h1>
+      <section
+        className="relative overflow-hidden border-b border-[#d8eeee] bg-brand text-white"
+        style={{
+          backgroundImage: "url('/mercatrip/hero-transfer.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center"
+        }}
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,43,58,0.92)_0%,rgba(0,61,82,0.72)_58%,rgba(0,61,82,0.28)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#eefafa] to-transparent" />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 md:py-16">
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-brand-soft">{String(copy.eyebrow)}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-tight md:text-6xl">{ui.h1 as string}</h1>
+          <p className="mt-4 max-w-2xl text-sm font-semibold leading-7 text-white/80">
+            {ui.appBody as string}
+          </p>
 
-          <div className="mt-6 rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-xl shadow-slate-200/60">
+          <div className="mt-8 rounded-[1.5rem] border border-white/40 bg-white p-3 text-slate-950 shadow-2xl shadow-black/20">
             <div className="flex flex-wrap gap-2 border-b border-slate-100 pb-3">
-              <span className="rounded-full bg-slate-950 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white">
+              <span className="rounded-full bg-brand px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white">
                 {ui.tabRent as string}
               </span>
               <Link
                 href={transferHref}
-                className="rounded-full bg-slate-50 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-slate-600 transition hover:bg-sky-50 hover:text-sky-700"
+                className="rounded-full bg-[#e8fbfb] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-brand transition hover:bg-[#d6f6f7]"
               >
                 {ui.tabTransfer as string}
               </Link>
@@ -391,7 +403,7 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
               </label>
               <Link
                 href={searchHref}
-                className="inline-flex items-center justify-center rounded-2xl bg-sky-600 px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-sky-200 transition hover:bg-sky-700"
+                className="inline-flex items-center justify-center rounded-2xl bg-brand px-5 py-4 text-sm font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-brand/20 transition hover:bg-[#087987]"
               >
                 {ui.search as string}
               </Link>
@@ -410,7 +422,7 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
                   <button
                     type="button"
                     onClick={() => setSelectedFilters(defaultFilters)}
-                    className="text-xs font-black uppercase tracking-[0.16em] text-sky-700"
+                className="text-xs font-black uppercase tracking-[0.16em] text-brand"
                   >
                     {locale === "es" ? "Reiniciar" : locale === "fr" ? "Reset" : "Reset"}
                   </button>
@@ -428,10 +440,10 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
           <div className="space-y-5">
             <div className="grid gap-4 md:grid-cols-[190px_minmax(0,1fr)]">
               <div className="overflow-hidden rounded-[1.4rem] border border-slate-200 bg-white shadow-sm">
-                <div className="h-28 bg-[linear-gradient(135deg,#d7f4ff,#f7fbff_45%,#c7ecdc)] p-3">
+                <div className="h-28 bg-[linear-gradient(135deg,#d8f8f9,#ffffff_45%,#fff2d2)] p-3">
                   <div className="h-full rounded-2xl border border-white/70 bg-white/50 p-3">
-                    <div className="h-2 w-20 rounded-full bg-sky-500/50" />
-                    <div className="mt-4 h-2 w-28 rounded-full bg-emerald-600/50" />
+                    <div className="h-2 w-20 rounded-full bg-brand-soft/70" />
+                    <div className="mt-4 h-2 w-28 rounded-full bg-accent/70" />
                     <div className="mt-5 grid grid-cols-3 gap-2">
                       <span className="h-7 rounded-full bg-white shadow-sm" />
                       <span className="h-7 rounded-full bg-white shadow-sm" />
@@ -439,18 +451,18 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
                     </div>
                   </div>
                 </div>
-                <Link href="#rentcar-results" className="block px-4 py-3 text-center text-xs font-black uppercase tracking-[0.16em] text-sky-700">
+                <Link href="#rentcar-results" className="block px-4 py-3 text-center text-xs font-black uppercase tracking-[0.16em] text-brand">
                   {ui.map as string}
                 </Link>
               </div>
 
-              <div className="rounded-[1.4rem] border border-slate-200 bg-slate-950 p-5 text-white shadow-xl shadow-slate-300/50">
+              <div className="rounded-[1.4rem] border border-[#d8eeee] bg-brand p-5 text-white shadow-xl shadow-brand/10">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.22em] text-sky-200">{String(copy.modelGuarantee)}</p>
+                    <p className="text-xs font-black uppercase tracking-[0.22em] text-brand-soft">{String(copy.modelGuarantee)}</p>
                     <h2 className="mt-2 text-xl font-black">{ui.loginTitle as string}</h2>
                   </div>
-                  <Link href="/auth/login" className="rounded-full bg-sky-500 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white">
+                  <Link href="/auth/login" className="rounded-full bg-accent px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-slate-950">
                     {ui.loginCta as string}
                   </Link>
                 </div>
@@ -466,7 +478,7 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
                   <Link
                     key={location.id}
                     href={getRentCarLocationDefaultPath(location.id, locale, settings)}
-                    className="rounded-full bg-slate-50 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-slate-600 transition hover:bg-sky-50 hover:text-sky-700"
+                    className="rounded-full bg-slate-50 px-3 py-2 text-[11px] font-black uppercase tracking-[0.12em] text-slate-600 transition hover:bg-[#e8fbfb] hover:text-brand"
                   >
                     {location.airportLabel}
                   </Link>
@@ -496,7 +508,7 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
             <div className="flex justify-center pt-2">
               <Link
                 href={defaultHref}
-                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-black text-slate-700 transition hover:border-sky-300 hover:text-sky-700"
+                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-black text-slate-700 transition hover:border-brand-soft hover:text-brand"
               >
                 {ui.more as string}
               </Link>
@@ -534,7 +546,7 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
               <Link
                 key={location.id}
                 href={getRentCarLocationDefaultPath(location.id, locale, settings)}
-                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black text-slate-800 transition hover:border-sky-300 hover:bg-white"
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-black text-slate-800 transition hover:border-brand-soft hover:bg-white"
               >
                 {location.name}
               </Link>
@@ -544,10 +556,10 @@ export default function RentCarIndexPage({ locale = "en", settings }: RentCarInd
 
         <div className="mt-6 grid overflow-hidden rounded-[1.8rem] border border-slate-200 bg-white shadow-sm md:grid-cols-[360px_minmax(0,1fr)]">
           <div className="relative min-h-56 bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#f7f7f5_48%,#ececea_100%)]">
-            <Image src="/transfer/suv.png" alt="Funjet rent a car" fill sizes="360px" className="object-contain p-4 scale-[1.12]" />
+            <Image src="/transfer/suv.png" alt="Mercatrip rent a car" fill sizes="360px" className="object-contain p-4 scale-[1.12]" />
           </div>
           <div className="p-6">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-emerald-700">Funjet VIP</p>
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-brand">Mercatrip VIP</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{ui.appTitle as string}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{ui.appBody as string}</p>
           </div>
@@ -587,7 +599,7 @@ function FilterGroup({
                 type="checkbox"
                 checked={selected.includes(value)}
                 onChange={() => onToggle(group, value)}
-                className="h-4 w-4 shrink-0 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                className="h-4 w-4 shrink-0 rounded border-slate-300 text-brand focus:ring-brand"
               />
               <span className="truncate">{item.label}</span>
             </span>
@@ -610,7 +622,7 @@ function RentCarResultCard({ option, locale }: { option: RentCarOption; locale: 
   return (
     <Link
       href={href}
-      className="group grid gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-xl hover:shadow-slate-200/70 md:grid-cols-[210px_minmax(0,1fr)_155px]"
+      className="group grid gap-4 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-soft hover:shadow-xl hover:shadow-slate-200/70 md:grid-cols-[210px_minmax(0,1fr)_155px]"
     >
       <div className="relative h-44 overflow-hidden rounded-[1.2rem] bg-[radial-gradient(ellipse_at_50%_45%,#ffffff_0%,#f7f7f5_48%,#ececea_100%)] md:h-36">
         <div className="absolute inset-x-[18%] bottom-[12%] h-[12%] rounded-full bg-black/20 blur-[16px]" />
@@ -622,7 +634,7 @@ function RentCarResultCard({ option, locale }: { option: RentCarOption; locale: 
           className="object-contain p-0 scale-[1.18] transition duration-500 group-hover:scale-[1.23]"
           loading="lazy"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-sky-700 shadow">
+        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-brand shadow">
           {option.airportLabel}
         </span>
       </div>
@@ -630,7 +642,7 @@ function RentCarResultCard({ option, locale }: { option: RentCarOption; locale: 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg font-black leading-tight text-slate-950">{option.categoryLabel}</h3>
-          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-emerald-700">
+          <span className="rounded-full bg-[#e8fbfb] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-brand">
             {option.tag}
           </span>
         </div>
@@ -641,7 +653,7 @@ function RentCarResultCard({ option, locale }: { option: RentCarOption; locale: 
             <span key={item}>{item}</span>
           ))}
         </div>
-        <div className="mt-3 grid gap-1 text-xs font-bold text-emerald-700 sm:grid-cols-2">
+        <div className="mt-3 grid gap-1 text-xs font-bold text-brand sm:grid-cols-2">
           {benefits.map((item) => (
             <span key={item}>{item}</span>
           ))}
@@ -656,7 +668,7 @@ function RentCarResultCard({ option, locale }: { option: RentCarOption; locale: 
           <p className="text-3xl font-black text-slate-950">${option.price}</p>
           <p className="text-xs font-bold text-slate-500">/{ui.day as string}</p>
         </div>
-        <span className="rounded-full bg-sky-600 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-sky-100 transition group-hover:bg-sky-700">
+        <span className="rounded-full bg-brand px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white shadow-lg shadow-brand/10 transition group-hover:bg-[#087987]">
           {ui.reserve as string}
         </span>
       </div>

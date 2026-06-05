@@ -223,20 +223,20 @@ const buildDescription = (keyword: string, locale: "es" | "en" | "fr") => {
 
 const buildSeoTitle = (keyword: string, locale: "es" | "en" | "fr") => {
   const localized = localizeKeyword(keyword, locale);
-  if (locale === "en") return `${titleize(keyword)} | Punta Cana transfers | Funjet`;
-  if (locale === "fr") return `Transferts Punta Cana | ${titleize(localized)} | Funjet`;
-  return `Traslados Punta Cana | ${titleize(localized)} | Funjet`;
+  if (locale === "en") return `${titleize(keyword)} | Punta Cana transfers | Mercatrip`;
+  if (locale === "fr") return `Transferts Punta Cana | ${titleize(localized)} | Mercatrip`;
+  return `Traslados Punta Cana | ${titleize(localized)} | Mercatrip`;
 };
 
 const buildMetaDescription = (keyword: string, locale: "es" | "en" | "fr") => {
   const localized = localizeKeyword(keyword, locale);
   if (locale === "en") {
-    return `Book ${keyword} with bilingual drivers, flight tracking, and 24/7 support on Funjet.`;
+    return `Book ${keyword} with bilingual drivers, flight tracking, and 24/7 support on Mercatrip.`;
   }
   if (locale === "fr") {
-    return `Reservez ${localized} avec chauffeur bilingue, suivi de vol et support 24/7 chez Funjet.`;
+    return `Reservez ${localized} avec chauffeur bilingue, suivi de vol et support 24/7 chez Mercatrip.`;
   }
-  return `Reserva ${localized} con chofer bilingue, seguimiento de vuelo y soporte 24/7 en Funjet.`;
+  return `Reserva ${localized} con chofer bilingue, seguimiento de vuelo y soporte 24/7 en Mercatrip.`;
 };
 
 export const genericTransferLandings: GenericTransferLanding[] = rawKeywords.map((keyword) => {

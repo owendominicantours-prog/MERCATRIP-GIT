@@ -13,6 +13,8 @@ import { getPriceValidUntil, FUNJET_URL } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { allLandings } from "@/data/transfer-landings";
 import { CalendarCheck, Car, Compass, CreditCard, MapPinned, MessageCircle, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { getStaticTours, getStaticTourShortDescription, getStaticTourTitle } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 type PublicHomePageProps = {
   locale: Locale;
@@ -54,7 +56,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
   const homeOverrides = await getHomeContentOverrides(locale);
   const transferBannerImage =
     homeOverrides.transferBanner?.backgroundImage ??
-    "https://cfplxlfjp1i96vih.public.blob.vercel-storage.com/transfer/banner%20%20%20%20transfer.jpeg";
+    "/mercatrip/hero-transfer.webp";
   const priceValidUntil = getPriceValidUntil();
   const localePrefix = locale === "es" ? "" : `/${locale}`;
   const localePath = (path: string) => `${localePrefix}${path}`;
@@ -204,25 +206,50 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
     }
   ];
 
-  const [publishedTours, tourRatingAgg, transferRatingAgg] = await Promise.all([
-    prisma.tour.findMany({
-      where: { status: { in: ["published", "seo_only"] } },
-      select: { id: true, slug: true, title: true, price: true, shortDescription: true },
-      orderBy: { createdAt: "desc" }
-    }),
-    prisma.tourReview.groupBy({
-      by: ["tourId"],
-      where: { status: "APPROVED" },
-      _avg: { rating: true },
-      _count: { rating: true }
-    }),
-    prisma.transferReview.groupBy({
-      by: ["transferLandingSlug"],
-      where: { status: "APPROVED", transferLandingSlug: { not: null } },
-      _avg: { rating: true },
-      _count: { rating: true }
-    })
-  ]);
+  const staticPublishedTours = getStaticTours().map((tour) => ({
+    id: tour.id,
+    slug: tour.slug,
+    title: getStaticTourTitle(tour, locale),
+    price: tour.price,
+    shortDescription: getStaticTourShortDescription(tour, locale)
+  }));
+  const [dbPublishedTours, tourRatingAgg, transferRatingAgg] = USE_PUBLIC_STATIC_CATALOG
+    ? [staticPublishedTours, [], []] as const
+    : await Promise.all([
+        prisma.tour
+          .findMany({
+            where: { status: { in: ["published", "seo_only"] } },
+            select: { id: true, slug: true, title: true, price: true, shortDescription: true },
+            orderBy: { createdAt: "desc" }
+          })
+          .catch((error) => {
+            console.warn("[PublicHomePage] Falling back without database tours", error);
+            return [];
+          }),
+        prisma.tourReview
+          .groupBy({
+            by: ["tourId"],
+            where: { status: "APPROVED" },
+            _avg: { rating: true },
+            _count: { rating: true }
+          })
+          .catch((error) => {
+            console.warn("[PublicHomePage] Falling back without tour reviews", error);
+            return [];
+          }),
+        prisma.transferReview
+          .groupBy({
+            by: ["transferLandingSlug"],
+            where: { status: "APPROVED", transferLandingSlug: { not: null } },
+            _avg: { rating: true },
+            _count: { rating: true }
+          })
+          .catch((error) => {
+            console.warn("[PublicHomePage] Falling back without transfer reviews", error);
+            return [];
+          })
+      ]);
+  const publishedTours = dbPublishedTours.length ? dbPublishedTours : staticPublishedTours;
   const transferLandings = allLandings();
   const uniquePublishedTours = Array.from(
     new Map(publishedTours.map((tour) => [tour.slug, tour])).values()
@@ -283,7 +310,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
       image: `${FUNJET_URL}/fototours/fotosimple.jpg`,
       brand: {
         "@type": "Brand",
-        name: "Funjet"
+        name: "Mercatrip"
       },
       aggregateRating: {
         "@type": "AggregateRating",
@@ -344,7 +371,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
       image: `${FUNJET_URL}${landing.heroImage}`,
       brand: {
         "@type": "Brand",
-        name: "Funjet"
+        name: "Mercatrip"
       },
       aggregateRating: {
         "@type": "AggregateRating",
@@ -428,13 +455,13 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
       {
         "@type": "OnlineBusiness",
         "@id": "https://funjet.tours/#organization",
-        name: "Funjet",
+        name: "Mercatrip",
         url: "https://funjet.tours/",
         logo: "https://funjet.tours/logo.png",
         description: translate(locale, "home.schema.description"),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Servicios Funjet",
+          name: "Servicios Mercatrip",
           itemListElement: [
             {
               "@type": "Offer",
@@ -560,7 +587,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
         "@type": "WebPage",
         "@id": `${localizedPath("/")}#webpage`,
         url: localizedPath("/"),
-        name: locale === "es" ? "Inicio Funjet" : locale === "fr" ? "Accueil Funjet" : "Funjet Home",
+        name: locale === "es" ? "Inicio Mercatrip" : locale === "fr" ? "Accueil Mercatrip" : "Mercatrip Home",
         isPartOf: {
           "@id": `${FUNJET_URL}/#website`
         },
@@ -587,7 +614,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
       {
         "@type": "ItemList",
         "@id": `${localizedPath("/")}#public-pages`,
-        name: locale === "es" ? "Paginas publicas Funjet" : locale === "fr" ? "Pages publiques Funjet" : "Funjet public pages",
+        name: locale === "es" ? "Paginas publicas Mercatrip" : locale === "fr" ? "Pages publiques Mercatrip" : "Mercatrip public pages",
         numberOfItems: allPublicPageItems.length,
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         itemListElement: allPublicPageItems
@@ -595,7 +622,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
       {
         "@type": "ItemList",
         "@id": `${localizedPath("/")}#product-catalog`,
-        name: locale === "es" ? "Catalogo de productos Funjet" : locale === "fr" ? "Catalogue de produits Funjet" : "Funjet product catalog",
+        name: locale === "es" ? "Catalogo de productos Mercatrip" : locale === "fr" ? "Catalogue de produits Mercatrip" : "Mercatrip product catalog",
         numberOfItems: tourProducts.length + transferProducts.length,
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         itemListElement: [...tourProducts, ...transferProducts].map((product, index) => ({
@@ -630,26 +657,55 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
 
   return (
     <div className="bg-slate-50 text-slate-900 overflow-x-hidden">
-      <HomeHeroCarousel>
+      <HomeHeroCarousel locale={locale}>
         <HomeHeroContent locale={locale} overrides={homeOverrides.hero} />
       </HomeHeroCarousel>
 
-      <section className="relative z-10 -mt-16 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.16)]">
-          <div className="grid gap-px bg-slate-200/70 md:grid-cols-3">
+      <section className="relative z-10 -mt-14 px-4 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[0.92fr_1.58fr] lg:items-stretch">
+          <div className="relative overflow-hidden rounded-[28px] bg-brand p-6 text-white shadow-[0_22px_60px_rgba(0,61,82,0.24)]">
+            <div className="absolute inset-x-0 bottom-0 h-1 bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" aria-hidden />
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-brand-soft">Mercatrip</p>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight">
+              {locale === "es"
+                ? "Una forma nueva de empezar el viaje"
+                : locale === "fr"
+                  ? "Une nouvelle facon de commencer le voyage"
+                  : "A new way to start the trip"}
+            </h2>
+            <p className="mt-4 text-sm font-medium leading-6 text-white/75">
+              {locale === "es"
+                ? "Elige experiencia, confirma traslado y avanza con apoyo local desde un solo lugar."
+                : locale === "fr"
+                  ? "Choisissez une experience, confirmez le transfert et avancez avec une aide locale au meme endroit."
+                  : "Choose an experience, confirm a transfer, and move with local support from one place."}
+            </p>
+            <div className="mt-6 grid gap-2">
+              {trustNotes.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <span key={item.text} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-white/90">
+                    <Icon className="h-4 w-4 text-[#f4a51c]" aria-hidden />
+                    {item.text}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
             {tripStartCards.map((card) => {
               const Icon = card.icon;
               return (
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group flex min-h-[190px] flex-col justify-between bg-white p-6 transition hover:bg-slate-50"
+                  className="group flex min-h-[220px] flex-col justify-between rounded-[24px] border border-[#d6ecee] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-soft hover:shadow-xl"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-100 transition group-hover:-translate-y-0.5 group-hover:bg-sky-600 group-hover:text-white">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8fbfb] text-brand ring-1 ring-[#bdecef] transition group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-emerald-700">
+                    <span className="rounded-full bg-[#fff5dc] px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#8a5b00]">
                       {card.label}
                     </span>
                   </div>
@@ -658,17 +714,6 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
                     <p className="text-sm font-medium leading-6 text-slate-600">{card.body}</p>
                   </div>
                 </Link>
-              );
-            })}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4">
-            {trustNotes.map((item) => {
-              const Icon = item.icon;
-              return (
-                <span key={item.text} className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-slate-200">
-                  <Icon className="h-4 w-4 text-emerald-600" aria-hidden />
-                  {item.text}
-                </span>
               );
             })}
           </div>
@@ -731,7 +776,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="grid gap-5 lg:grid-cols-[0.9fr_1.6fr] lg:items-stretch">
             <div className="rounded-[32px] border border-slate-200 bg-slate-950 p-7 text-white shadow-sm">
-              <p className="text-xs font-black uppercase tracking-[0.32em] text-sky-300">
+              <p className="text-xs font-black uppercase tracking-[0.32em] text-brand-soft">
                 {locale === "es" ? "Cómo funciona" : locale === "fr" ? "Comment ça marche" : "How it works"}
               </p>
               <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight">
@@ -757,7 +802,7 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
                     key={step.title}
                     className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                   >
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8fbfb] text-brand ring-1 ring-[#bdecef]">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <h3 className="mt-5 text-lg font-black leading-tight text-slate-950">{step.title}</h3>
@@ -802,20 +847,27 @@ export default async function PublicHomePage({ locale }: PublicHomePageProps) {
         </div>
       </section>
 
-      <section className="border-t border-slate-100 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-2">
-          <div className="overflow-hidden rounded-[32px] bg-slate-900">
+      <section className="border-t border-[#d8eeee] bg-[#eefafa]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div className="space-y-4 lg:pr-4">
+            <HomeAboutContent locale={locale} overrides={homeOverrides.about} />
+          </div>
+          <div className="relative min-h-[360px] overflow-hidden rounded-[28px] bg-brand shadow-xl shadow-brand/10">
             <Image
-              src="/mini-portada.png"
+              src="/mercatrip/footer-travelers.webp"
               alt="Grupo de viajeros felices"
-              width={900}
-              height={600}
-              className="object-cover"
+              width={1200}
+              height={900}
+              className="h-full min-h-[360px] w-full object-cover"
               priority
             />
-          </div>
-          <div className="space-y-4">
-            <HomeAboutContent locale={locale} overrides={homeOverrides.about} />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#003d52]/85 to-transparent" aria-hidden />
+            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-white backdrop-blur">
+              <span className="text-sm font-black uppercase tracking-[0.2em]">
+                {locale === "es" ? "Viaje local" : locale === "fr" ? "Voyage local" : "Local travel"}
+              </span>
+              <span className="text-xs font-bold text-white/80">Mercatrip</span>
+            </div>
           </div>
         </div>
       </section>

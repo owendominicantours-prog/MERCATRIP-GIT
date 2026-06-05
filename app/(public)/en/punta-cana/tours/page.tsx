@@ -5,7 +5,7 @@ import PuntaCanaToursHub from "@/components/public/PuntaCanaToursHub";
 const canonicalUrl = "https://funjet.tours/en/punta-cana/tours";
 
 export const metadata: Metadata = {
-  title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Funjet",
+  title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Mercatrip",
   description:
     "Compare and book Punta Cana excursions with hotel pickup, including Saona Island, buggy tours, party boat cruises, and catamaran experiences.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Funjet",
+    title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Mercatrip",
     description:
       "Book top Punta Cana excursions with hotel pickup, clear pricing, and local support.",
     url: canonicalUrl,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Funjet",
+    title: "Punta Cana Excursions: Saona, Buggy, Party Boat and Catamaran | Mercatrip",
     description: "Book top Punta Cana activities with hotel pickup, clear pricing, and fast confirmation."
   },
   robots: {

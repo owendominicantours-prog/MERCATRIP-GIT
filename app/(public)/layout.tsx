@@ -48,7 +48,7 @@ const ORGANIZATION_SCHEMA = {
     {
       "@type": "OnlineBusiness",
       "@id": "https://funjet.tours/#organization",
-      name: "Funjet",
+      name: "Mercatrip",
       url: "https://funjet.tours/",
       logo: "https://funjet.tours/logo.png",
       image: "https://funjet.tours/icon.png",
@@ -56,7 +56,7 @@ const ORGANIZATION_SCHEMA = {
         "Tour operador de experiencias, traslados privados, rent a car y servicios turisticos en Republica Dominicana.",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Servicios Funjet",
+        name: "Servicios Mercatrip",
         itemListElement: [
           {
             ...OFFER_SERVICE_SCHEMA,
@@ -91,8 +91,8 @@ const ORGANIZATION_SCHEMA = {
 const TRAVEL_AGENCY_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
-  name: "Funjet",
-  alternateName: "Funjet Global",
+  name: "Mercatrip",
+  alternateName: "Mercatrip Global",
   url: "https://funjet.tours",
   logo: "https://funjet.tours/logo.png",
   image: "https://funjet.tours/icon.png",
@@ -135,7 +135,7 @@ const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   "@id": "https://funjet.tours/#website",
   url: "https://funjet.tours/",
-  name: "Funjet",
+  name: "Mercatrip",
   inLanguage: ["es", "en", "fr"],
   potentialAction: {
     "@type": "SearchAction",

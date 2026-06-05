@@ -8,7 +8,7 @@ export const revalidate = 86400;
 const copy = getRentCarCopy("es");
 
 export const metadata: Metadata = {
-  title: `${String(copy.rootTitle)} | Funjet`,
+  title: `${String(copy.rootTitle)} | Mercatrip`,
   description: String(copy.rootDescription),
   alternates: { canonical: "https://funjet.tours/rent-a-car" }
 };

@@ -6,7 +6,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const metadata = {
-  title: "Finanzas · Funjet"
+  title: "Finanzas · Mercatrip"
 };
 
 export default async function SupplierFinancePage() {

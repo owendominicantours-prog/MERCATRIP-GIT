@@ -32,11 +32,11 @@ export default function TransferHeroNotices({ locale }: Props) {
   return (
     <div className="flex flex-wrap gap-2 text-xs text-white/80">
       <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1">
-        <span className="h-2 w-2 rounded-full bg-emerald-300" />
+        <span className="h-2 w-2 rounded-full bg-accent" />
         {translate(locale, firstKey)}
       </span>
       <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1">
-        <span className="h-2 w-2 rounded-full bg-emerald-300" />
+        <span className="h-2 w-2 rounded-full bg-accent" />
         {translate(locale, secondKey)}
       </span>
     </div>

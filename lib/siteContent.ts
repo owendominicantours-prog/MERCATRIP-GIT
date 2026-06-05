@@ -212,7 +212,7 @@ const PREMIUM_TRANSFER_FALLBACKS: Record<Locale, PremiumTransferContentOverrides
     ]
   },
   en: {
-    seoTitle: "Punta Cana Luxury Airport Pickup & Private SUV Transfer | Funjet",
+    seoTitle: "Punta Cana Luxury Airport Pickup & Private SUV Transfer | Mercatrip",
     seoDescription:
       "Book a luxury airport pickup or private SUV transfer in Punta Cana with professional drivers, flight tracking, and direct service to resorts, villas, and private events.",
     heroBadge: "Elite Ground Transportation",

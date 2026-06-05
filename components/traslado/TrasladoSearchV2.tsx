@@ -299,7 +299,7 @@ export default function TrasladoSearchV2({
     params.set("origin", selectedOrigin.slug);
     params.set("originLabel", selectedOrigin.name);
     params.set("originHotelName", selectedDestination.name);
-    params.set("tourTitle", `Transfer privado Funjet - ${vehicle.name}`);
+    params.set("tourTitle", `Transfer privado Mercatrip - ${vehicle.name}`);
     params.set("tourImage", vehicle.imageUrl || "/transfer/sedan.png");
     params.set("vehicleId", vehicle.id);
     params.set("vehicleName", vehicle.name);

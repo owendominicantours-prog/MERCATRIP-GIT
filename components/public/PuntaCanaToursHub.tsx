@@ -2,6 +2,8 @@ import Link from "next/link";
 import StructuredData from "@/components/schema/StructuredData";
 import { prisma } from "@/lib/prisma";
 import { Locale, translate } from "@/lib/translations";
+import { getStaticTours, getStaticTourShortDescription, getStaticTourTitle } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const buildToursHubHref = (locale: Locale) =>
   locale === "es" ? "/punta-cana/tours" : `/${locale}/punta-cana/tours`;
@@ -36,35 +38,51 @@ export default async function PuntaCanaToursHub({ locale }: Props) {
   const paragraphs = parseParagraphs(t("puntaCana.toursHub.body"));
   const highlights = parseList(t("puntaCana.toursHub.highlights"));
 
-  const tours = await prisma.tour.findMany({
-    where: {
-      status: "published",
-      departureDestination: { is: { slug: "punta-cana" } }
-    },
-    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
-    take: 8,
-    select: {
-      slug: true,
-      title: true,
-      shortDescription: true,
-      heroImage: true,
-      translations: {
-        where: { locale },
+  const staticTours = getStaticTours({ destination: "punta-cana" })
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    .slice(0, 8)
+    .map((tour) => ({
+      slug: tour.slug,
+      title: getStaticTourTitle(tour, locale),
+      shortDescription: getStaticTourShortDescription(tour, locale),
+      heroImage: tour.heroImage,
+      translations: []
+    }));
+  const tours = USE_PUBLIC_STATIC_CATALOG
+    ? staticTours
+    : await prisma.tour.findMany({
+        where: {
+          status: "published",
+          departureDestination: { is: { slug: "punta-cana" } }
+        },
+        orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+        take: 8,
         select: {
+          slug: true,
           title: true,
-          shortDescription: true
+          shortDescription: true,
+          heroImage: true,
+          translations: {
+            where: { locale },
+            select: {
+              title: true,
+              shortDescription: true
+            }
+          }
         }
-      }
-    }
-  });
+      }).catch((error) => {
+        console.warn("[PuntaCanaToursHub] Falling back without database tours", error);
+        return staticTours;
+      });
 
-  const tourCards = tours.map((tour) => {
+  const resolvedTours = tours.length ? tours : staticTours;
+  const tourCards = resolvedTours.map((tour) => {
     const translation = tour.translations[0];
     return {
       slug: tour.slug,
       title: translation?.title ?? tour.title,
       description: translation?.shortDescription ?? tour.shortDescription,
-      image: tour.heroImage ?? "/mini-portada.png"
+      image: tour.heroImage ?? "/mercatrip/hero-catamaran.webp"
     };
   });
 

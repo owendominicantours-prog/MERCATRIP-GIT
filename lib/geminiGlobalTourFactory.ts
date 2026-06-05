@@ -251,10 +251,10 @@ const extractText = (data: GeminiApiResponse) =>
   data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("\n").trim() ?? "";
 
 const buildPrompt = (seed: GlobalTourSeed, angle: string, config: GeminiGlobalTourFactoryConfig) => `
-You are Funjet Global Tour Factory, a senior travel product manager, SEO strategist, and tour operations planner.
+You are Mercatrip Global Tour Factory, a senior travel product manager, SEO strategist, and tour operations planner.
 Use Google Search grounding to understand current traveler intent and common inclusions for this tour type.
 
-Create one draft tour product for Funjet.
+Create one draft tour product for Mercatrip.
 Return strict JSON only. Do not wrap in markdown.
 
 Seed:
@@ -264,10 +264,10 @@ Commercial angle:
 ${angle}
 
 Business rules:
-- Funjet does not yet have a contracted local supplier for this global product.
+- Mercatrip does not yet have a contracted local supplier for this global product.
 - The product must be a DRAFT for internal review.
 - Do not claim instant confirmation, exclusive operation, verified supplier, fake reviews, fake discounts, fake inventory, or guaranteed availability.
-- Use a soft commercial promise: fast manual confirmation by the Funjet team.
+- Use a soft commercial promise: fast manual confirmation by the Mercatrip team.
 - Customer booking rule: minimum ${config.minLeadHours} hours before activity date.
 - Set a sellable public price in USD using current market expectations plus at least ${config.markupPerPerson} USD margin per adult.
 - Pick realistic child/youth prices only when common for this activity.
@@ -407,17 +407,17 @@ const normalizePayload = (raw: Record<string, unknown>, seed: GlobalTourSeed): G
     pickup: safeString(raw.pickup),
     meetingPoint: safeString(raw.meetingPoint),
     meetingInstructions: safeString(raw.meetingInstructions),
-    shortDescription: safeString(raw.shortDescription, `Reserva ${title} con confirmacion rapida del equipo Funjet.`).slice(0, 260),
-    description: safeString(raw.description, `${title} con coordinacion manual de Funjet y detalles claros antes del viaje.`),
-    highlights: safeArray(raw.highlights, ["Confirmacion rapida por el equipo Funjet", "Detalles claros antes de pagar", "Soporte humano para coordinar la experiencia"], 8),
-    includesList: safeArray(raw.includesList, ["Coordinacion de reserva", "Soporte Funjet", "Confirmacion operativa"], 12),
+    shortDescription: safeString(raw.shortDescription, `Reserva ${title} con confirmacion rapida del equipo Mercatrip.`).slice(0, 260),
+    description: safeString(raw.description, `${title} con coordinacion manual de Mercatrip y detalles claros antes del viaje.`),
+    highlights: safeArray(raw.highlights, ["Confirmacion rapida por el equipo Mercatrip", "Detalles claros antes de pagar", "Soporte humano para coordinar la experiencia"], 8),
+    includesList: safeArray(raw.includesList, ["Coordinacion de reserva", "Soporte Mercatrip", "Confirmacion operativa"], 12),
     notIncludedList: safeArray(raw.notIncludedList, ["Gastos personales", "Propinas", "Servicios no indicados como incluidos"], 12),
     itineraryStops: normalizeItinerary(raw.itineraryStops),
     operatingDays: safeArray(raw.operatingDays, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], 7),
     timeOptions: normalizeTimeOptions(raw.timeOptions),
     cancellationPolicy: safeString(raw.cancellationPolicy, "Cancelacion flexible segun condiciones del operador confirmado."),
     requirements: safeString(raw.requirements),
-    terms: safeString(raw.terms, `Reserva con al menos ${DEFAULT_CONFIG.minLeadHours} horas de anticipacion. Confirmacion final por el equipo Funjet.`),
+    terms: safeString(raw.terms, `Reserva con al menos ${DEFAULT_CONFIG.minLeadHours} horas de anticipacion. Confirmacion final por el equipo Mercatrip.`),
     seoKeywords: safeArray(raw.seoKeywords, [seed.activity, seed.destination, `${seed.activity} ${seed.destination}`], 20),
     translations: {
       en: {
@@ -562,7 +562,7 @@ const ensureCountry = async (payload: GeminiGlobalTourPayload) => {
       code,
       name: countryName || code,
       slug: await uniqueSlug(payload.country.slug || payload.country.name || code, "country"),
-      shortDescription: `Destino global agregado por Funjet para experiencias seleccionadas en ${countryName || code}.`
+      shortDescription: `Destino global agregado por Mercatrip para experiencias seleccionadas en ${countryName || code}.`
     }
   });
 };
@@ -582,7 +582,7 @@ const ensureDestination = async (payload: GeminiGlobalTourPayload, countryId: st
     data: {
       name: payload.destination.name,
       slug: slugify(slug),
-      shortDescription: `Tours y experiencias seleccionadas por Funjet en ${payload.destination.name}.`,
+      shortDescription: `Tours y experiencias seleccionadas por Mercatrip en ${payload.destination.name}.`,
       countryId
     }
   });
@@ -611,16 +611,16 @@ const ensureMicroZone = async (payload: GeminiGlobalTourPayload, destinationId: 
   });
 };
 
-const ensureFunjetSupplier = async () => {
+const ensureMercatripSupplier = async () => {
   const original = await prisma.supplierProfile.findFirst({
-    where: { company: { equals: "Original Funjet", mode: "insensitive" } }
+    where: { company: { equals: "Original Mercatrip", mode: "insensitive" } }
   });
   if (original) return original;
 
   const profiles = await prisma.supplierProfile.findMany({
     where: {
       OR: [
-        { company: { contains: "Funjet", mode: "insensitive" } },
+        { company: { contains: "Mercatrip", mode: "insensitive" } },
         { User: { email: { contains: "funjet", mode: "insensitive" } } }
       ]
     },
@@ -648,7 +648,7 @@ const ensureFunjetSupplier = async () => {
     (await prisma.user.create({
       data: {
         email: "global-products@funjet.tours",
-        name: "Funjet Global Products",
+        name: "Mercatrip Global Products",
         role: "ADMIN",
         accountStatus: "APPROVED"
       }
@@ -657,14 +657,14 @@ const ensureFunjetSupplier = async () => {
   return prisma.supplierProfile.upsert({
     where: { userId: adminUser.id },
     update: {
-      company: "Original Funjet",
+      company: "Original Mercatrip",
       approved: true,
       productsEnabled: true
     },
     create: {
       id: randomUUID(),
       userId: adminUser.id,
-      company: "Original Funjet",
+      company: "Original Mercatrip",
       approved: true,
       productsEnabled: true
     }
@@ -703,7 +703,7 @@ const buildAdminNote = (payload: GeminiGlobalTourPayload, config: GeminiGlobalTo
 };
 
 const createTourFromPayload = async (payload: GeminiGlobalTourPayload, config: GeminiGlobalTourFactoryConfig) => {
-  const supplier = await ensureFunjetSupplier();
+  const supplier = await ensureMercatripSupplier();
   const country = await ensureCountry(payload);
   const destination = await ensureDestination(payload, country.id);
   const microZone = await ensureMicroZone(payload, destination.id, country.code);
@@ -761,7 +761,7 @@ const createTourFromPayload = async (payload: GeminiGlobalTourPayload, config: G
       tourId: tour.id,
       name: "Reserva estandar",
       type: "standard",
-      description: `Confirmacion manual por el equipo Funjet con minimo ${config.minLeadHours} horas.`,
+      description: `Confirmacion manual por el equipo Mercatrip con minimo ${config.minLeadHours} horas.`,
       pricePerPerson: payload.priceUsd,
       pickupTimes: payload.timeOptions.map((slot) => `${slot.hour}:${slot.minute} ${slot.period}`),
       isDefault: true,
@@ -805,7 +805,7 @@ export async function runGeminiGlobalTourFactoryBatch({ manualLimit }: { manualL
     return { generated: 0, drafted: 0, errors: ["Global Tour Factory esta pausado."] };
   }
 
-  const supplier = await ensureFunjetSupplier();
+  const supplier = await ensureMercatripSupplier();
   await syncExistingGlobalDraftsToSupplier(supplier.id);
 
   const generatedToday = await getGeminiGlobalToursGeneratedTodayCount();

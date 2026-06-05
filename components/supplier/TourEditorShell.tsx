@@ -11,7 +11,7 @@ export function TourEditorShell({ title, children, action }: Props) {
     <div className="mx-auto max-w-5xl space-y-6 px-6">
       <header className="flex items-center justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Operacion Funjet</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Operacion Mercatrip</p>
           <h1 className="text-3xl font-semibold text-slate-900">{title}</h1>
         </div>
         <button

@@ -5,7 +5,7 @@ import PublicHomePage from "@/components/public/PublicHomePage";
 const canonicalUrl = "https://funjet.tours/fr";
 
 export const metadata: Metadata = {
-  title: "Tours, Excursions et Transferts a Punta Cana | Funjet",
+  title: "Tours, Excursions et Transferts a Punta Cana | Mercatrip",
   description:
     "Reservez des tours a Punta Cana, des excursions populaires et des transferts prives aeroport avec prix clairs, support 24/7 et confirmation rapide.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Tours, Excursions et Transferts a Punta Cana | Funjet",
+    title: "Tours, Excursions et Transferts a Punta Cana | Mercatrip",
     description:
       "Reservez des tours, excursions et transferts prives a Punta Cana avec confirmation rapide.",
     url: canonicalUrl,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tours, Excursions et Transferts a Punta Cana | Funjet",
+    title: "Tours, Excursions et Transferts a Punta Cana | Mercatrip",
     description: "Reservez vos activites et transferts a Punta Cana avec prix clairs."
   },
   robots: {

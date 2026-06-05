@@ -6,7 +6,7 @@ import PublicToursPage from "@/components/public/PublicToursPage";
 const canonicalUrl = "https://funjet.tours/excursiones";
 
 export const metadata: Metadata = {
-  title: "Excursiones en Punta Cana: Saona, Buggy, Catamaran y mas | Funjet",
+  title: "Excursiones en Punta Cana: Saona, Buggy, Catamaran y mas | Mercatrip",
   description:
     "Reserva excursiones en Punta Cana con recogida en hotel, precios claros, fotos reales y soporte local 24/7.",
   alternates: {

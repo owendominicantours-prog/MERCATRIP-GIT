@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 const BASE_URL = "https://funjet.tours";
 const LOCALES = ["es", "en", "fr"] as const;
-const NEWS_PUBLICATION_NAME = "Funjet News";
+const NEWS_PUBLICATION_NAME = "Mercatrip News";
 
 const escapeXml = (value: string) =>
   value

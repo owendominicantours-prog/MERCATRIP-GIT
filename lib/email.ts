@@ -80,7 +80,7 @@ export async function sendEmail({
       ? `
         <div style="font-family:Inter,system-ui,-apple-system,sans-serif;background:#eef3fb;padding:0 32px 32px;color:#64748b;">
           <div style="max-width:680px;margin:0 auto;font-size:12px;line-height:1.7;">
-            Si no deseas recibir correos no esenciales de Funjet, puedes
+            Si no deseas recibir correos no esenciales de Mercatrip, puedes
             <a href="${unsubscribeUrl}" style="color:#0ea5e9;text-decoration:none;font-weight:600;">darte de baja aqui</a>.
             Los correos operativos de reservas, pagos o seguridad pueden seguir enviandose cuando sean necesarios.
           </div>
@@ -88,7 +88,7 @@ export async function sendEmail({
       `
       : "";
   const payload = {
-    from: from ?? `"Funjet" <${user}>`,
+    from: from ?? `"Mercatrip" <${user}>`,
     to,
     subject,
     html: `${html}${unsubscribeFooter}`,
@@ -98,7 +98,7 @@ export async function sendEmail({
     }),
     headers: {
       "X-Priority": "3",
-      "X-Mailer": "Funjet CRM",
+      "X-Mailer": "Mercatrip CRM",
       ...(unsubscribeApiUrl
         ? {
             "List-Unsubscribe": `<${unsubscribeApiUrl}>`,

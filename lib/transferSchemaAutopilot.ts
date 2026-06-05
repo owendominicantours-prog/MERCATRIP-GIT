@@ -79,7 +79,7 @@ export async function buildTransferSchemaPreviewData(
         : `Private transfer to ${localizedLanding.hotelName}`,
     provider: {
       "@type": "TravelAgency",
-      name: "Funjet",
+      name: "Mercatrip",
       url: "https://funjet.tours",
       logo: "https://funjet.tours/icon.png",
       sameAs: SAME_AS_URLS
@@ -124,7 +124,7 @@ export async function buildTransferSchemaPreviewData(
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     "@id": `${FUNJET_URL}#organization`,
-    name: "Funjet",
+    name: "Mercatrip",
     url: "https://funjet.tours",
     logo: "https://funjet.tours/icon.png",
     image: [toAbsoluteImageUrl(localizedLanding.heroImage)],

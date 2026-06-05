@@ -56,7 +56,7 @@ export default function ContactForm() {
           <input
             name="name"
             required
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand focus:outline-none"
             placeholder={t("contact.form.field.name.placeholder")}
           />
         </div>
@@ -66,7 +66,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             required
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand focus:outline-none"
             placeholder={t("contact.form.field.email.placeholder")}
           />
         </div>
@@ -75,7 +75,7 @@ export default function ContactForm() {
           <select
             name="topic"
             required
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand focus:outline-none"
           >
             <option value="" disabled>
               {t("contact.form.field.topic.placeholder")}
@@ -93,16 +93,16 @@ export default function ContactForm() {
             name="message"
             rows={4}
             required
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand focus:outline-none"
             placeholder={t("contact.form.field.message.placeholder")}
           />
         </div>
         {statusError && <p className="text-sm text-rose-500">{statusError}</p>}
-        {statusMessage && <p className="text-sm text-emerald-600">{statusMessage}</p>}
+        {statusMessage && <p className="text-sm text-brand">{statusMessage}</p>}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] text-white transition hover:bg-emerald-500 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-3 text-sm font-semibold uppercase tracking-[0.35em] text-white transition hover:bg-[#087987] disabled:opacity-60"
         >
           {isSubmitting ? t("contact.form.status.sending") : t("contact.form.submit")}
         </button>

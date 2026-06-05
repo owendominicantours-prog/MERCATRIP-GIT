@@ -5,14 +5,14 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#1d3b6c",
-          light: "#2f5c9d",
-          soft: "#8fb8d7"
+          DEFAULT: "#003d52",
+          light: "#087987",
+          soft: "#43cdd2"
         },
-        accent: "#22c1c3"
+        accent: "#f4a51c"
       },
       boxShadow: {
-        card: "0 20px 45px rgba(13, 40, 73, 0.15)",
+        card: "0 20px 45px rgba(0, 61, 82, 0.16)",
         glass: "0 15px 35px rgba(255, 255, 255, 0.3)"
       },
       fontFamily: {

@@ -456,9 +456,9 @@ export const GOLDEN_TOUR_INTENTS: GoldenTourIntent[] = [
       fr: "Ideal pour voyageurs qui veulent du support apres paiement."
     },
     proof: {
-      es: "Funjet confirma detalles, recogida y dudas operativas por WhatsApp.",
-      en: "Funjet confirms details, pickup and operational questions on WhatsApp.",
-      fr: "Funjet confirme details, pickup et questions par WhatsApp."
+      es: "Mercatrip confirma detalles, recogida y dudas operativas por WhatsApp.",
+      en: "Mercatrip confirms details, pickup and operational questions on WhatsApp.",
+      fr: "Mercatrip confirme details, pickup et questions par WhatsApp."
     },
     cta: { es: "Reservar con soporte", en: "Book with support", fr: "Reserver avec support" }
   }

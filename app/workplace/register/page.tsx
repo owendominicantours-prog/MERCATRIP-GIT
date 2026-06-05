@@ -7,7 +7,7 @@ type Props = {
 };
 
 export const metadata = {
-  title: "Registro Workplace | Funjet"
+  title: "Registro Workplace | Mercatrip"
 };
 
 export default async function WorkplaceRegisterPage({ searchParams }: Props) {
@@ -21,7 +21,7 @@ export default async function WorkplaceRegisterPage({ searchParams }: Props) {
           <p className="text-[11px] font-bold uppercase tracking-[0.34em] text-cyan-200">Admin Workplace</p>
           <h1 className="mt-4 text-4xl font-black tracking-tight lg:text-5xl">Registro interno de empleados</h1>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">
-            Esta entrada es solo para personal autorizado de Funjet. La cuenta queda pendiente hasta que un Super Admin
+            Esta entrada es solo para personal autorizado de Mercatrip. La cuenta queda pendiente hasta que un Super Admin
             apruebe el acceso, departamento, alcance y permisos.
           </p>
           <div className="mt-6 grid gap-3 text-sm text-slate-200">
@@ -30,7 +30,7 @@ export default async function WorkplaceRegisterPage({ searchParams }: Props) {
             <p className="rounded-2xl border border-white/10 bg-white/10 p-4">Todas las acciones internas quedan auditadas.</p>
           </div>
           <Link href="/" className="mt-6 inline-flex rounded-2xl border border-white/15 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
-            Volver a Funjet
+            Volver a Mercatrip
           </Link>
         </div>
 

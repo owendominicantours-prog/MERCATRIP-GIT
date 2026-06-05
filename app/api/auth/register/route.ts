@@ -107,11 +107,11 @@ export async function POST(request: Request) {
     const htmlBody = buildEmailShell({
       eyebrow: "Bienvenido",
       title: "Tu cuenta ya esta lista",
-      intro: `Hola ${rawName || "viajero"}, ya puedes explorar tours, traslados y reservas dentro de Funjet.`,
+      intro: `Hola ${rawName || "viajero"}, ya puedes explorar tours, traslados y reservas dentro de Mercatrip.`,
       baseUrl: APP_BASE_URL,
       tone: "primary",
       disclaimer:
-        "Este correo confirma la creacion de tu cuenta en Funjet y contiene accesos directos a tu experiencia inicial dentro de la plataforma.",
+        "Este correo confirma la creacion de tu cuenta en Mercatrip y contiene accesos directos a tu experiencia inicial dentro de la plataforma.",
       footerNote: `ID de cuenta: ${user.id}. Usa este identificador si necesitas ayuda con tu perfil.`,
       contentHtml: `
         <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">
@@ -138,7 +138,7 @@ export async function POST(request: Request) {
 
     await sendEmail({
       to: normalizedEmail,
-      subject: "Bienvenido a Funjet",
+      subject: "Bienvenido a Mercatrip",
       html: htmlBody
     }).catch((err) => {
       console.warn("No se pudo enviar el email de bienvenida a", normalizedEmail, err?.message ?? err);

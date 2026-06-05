@@ -132,12 +132,12 @@ export async function POST(request: NextRequest) {
 
   const applicantHtml = buildEmailShell({
     eyebrow: "Solicitud recibida",
-    title: "Gracias por aplicar a Funjet",
+    title: "Gracias por aplicar a Mercatrip",
     intro: `Hola ${application.contactName ?? "aliado"}, ya recibimos tu solicitud como ${role === "SUPPLIER" ? "supplier" : "agencia"}.`,
     baseUrl: APP_BASE_URL,
     tone: "primary",
     disclaimer:
-      "Este correo confirma que tu solicitud comercial fue recibida por Funjet y se encuentra en revision interna.",
+      "Este correo confirma que tu solicitud comercial fue recibida por Mercatrip y se encuentra en revision interna.",
     footerNote: "Nuestro equipo revisara la informacion y te contactara con la respuesta o con pasos adicionales si fueran necesarios.",
     contentHtml: `
       <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">

@@ -51,7 +51,7 @@ export async function POST(
         content: `[[SUPPORT_BOOKING_LINK]]${JSON.stringify({
           bookingId: booking.id,
           bookingCode: booking.bookingCode ?? booking.id,
-          service: booking.Tour?.title ?? "Servicio Funjet"
+          service: booking.Tour?.title ?? "Servicio Mercatrip"
         })}`
       }
     })

@@ -104,7 +104,7 @@ export async function getBookingConfirmationData(
   const supplier = tour.SupplierProfile?.User
     ? {
         id: tour.SupplierProfile.User.id,
-        name: tour.SupplierProfile.User.name ?? "Funjet"
+        name: tour.SupplierProfile.User.name ?? "Mercatrip"
       }
     : null;
   const agencyUser = booking.AgencyProLink?.AgencyUser ?? (booking.source === "AGENCY" ? booking.User : null);
@@ -191,7 +191,7 @@ export async function getBookingConfirmationData(
     duration: stop.time
   }));
 
-  const whatsappLink = process.env.NEXT_PUBLIC_WHATSAPP_LINK ?? "https://wa.me/?text=Hola%20Funjet";
+  const whatsappLink = process.env.NEXT_PUBLIC_WHATSAPP_LINK ?? "https://wa.me/?text=Hola%20Mercatrip";
   const orderCode = booking.bookingCode ?? `#PR-${booking.id.slice(-4).toUpperCase()}`;
   const travelDateLabel = new Intl.DateTimeFormat("es-ES", { dateStyle: "long" }).format(booking.travelDate);
   const startTimeLabel = booking.startTime ?? "Hora por confirmar";

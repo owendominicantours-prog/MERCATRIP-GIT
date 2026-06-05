@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const destination = await getDestinationBySlug(resolvedParams.slug);
   if (!destination) return {};
 
-  const title = `Tours y traslados en ${destination.name} | Funjet`;
+  const title = `Tours y traslados en ${destination.name} | Mercatrip`;
   const baseDescription =
     destination.shortDescription ??
     `Explora ${destination.name} con tours, excursiones y traslados privados verificados.`;
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       "excursiones",
       "traslados",
       "actividades",
-      "Funjet"
+      "Mercatrip"
     ],
     alternates: {
       canonical: `/destinos/${destination.slug}`

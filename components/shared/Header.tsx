@@ -4,13 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { CSSProperties, ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 type HeaderProps = {
   navItems: { label: string; href: string }[];
   navDisplay?: "inline" | "dropdown";
   rightSlot?: ReactNode;
-  logoScale?: number;
   dropdownNav?: { label: string; items: { label: string; href: string }[] };
 };
 
@@ -18,7 +17,6 @@ export const Header = ({
   navItems,
   navDisplay = "inline",
   rightSlot,
-  logoScale = 3,
   dropdownNav
 }: HeaderProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,12 +48,11 @@ export const Header = ({
         <div className="flex min-w-0 items-center">
           <Link href="/" className="flex items-center">
             <Image
-              src="/logo.png"
-              alt="Funjet"
-              width={200}
-              height={60}
-              className="h-[8.5rem] w-auto max-w-[520px] origin-left object-contain transition-transform sm:h-[7rem] sm:max-w-[420px] lg:h-12 lg:max-w-none lg:scale-[var(--logo-scale)]"
-              style={{ "--logo-scale": logoScale } as CSSProperties}
+              src="/logo.png?v=mercatrip-source"
+              alt="Mercatrip"
+              width={280}
+              height={84}
+              className="h-14 w-auto max-w-[250px] object-contain sm:h-16 sm:max-w-[300px] lg:h-14 lg:max-w-[280px]"
             />
           </Link>
         </div>
@@ -69,8 +66,8 @@ export const Header = ({
                   href={item.href}
                   className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] transition ${
                     isActivePath(item.href)
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      ? "bg-brand text-white shadow-sm"
+                      : "text-slate-600 hover:bg-brand-soft/15 hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -100,8 +97,8 @@ export const Header = ({
                           onClick={() => setDropdownOpen(false)}
                           className={`rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition ${
                             isActivePath(item.href)
-                              ? "bg-slate-900 text-white"
-                              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                              ? "bg-brand text-white"
+                              : "text-slate-600 hover:bg-brand-soft/15 hover:text-brand"
                           }`}
                         >
                           {item.label}
@@ -136,8 +133,8 @@ export const Header = ({
                       onClick={() => setDropdownOpen(false)}
                       className={`rounded-2xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] transition ${
                         isActivePath(item.href)
-                          ? "bg-slate-900 text-white"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          ? "bg-brand text-white"
+                          : "text-slate-600 hover:bg-brand-soft/15 hover:text-brand"
                       }`}
                     >
                       {item.label}
@@ -204,8 +201,8 @@ export const Header = ({
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-3xl border px-4 py-4 transition ${
                     isActivePath(item.href)
-                      ? "border-slate-900 bg-slate-900 text-white shadow-sm"
-                      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+                      ? "border-brand bg-brand text-white shadow-sm"
+                      : "border-slate-200 bg-white hover:border-brand-soft hover:bg-brand-soft/10 hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -226,8 +223,8 @@ export const Header = ({
                       onClick={() => setMobileOpen(false)}
                       className={`rounded-3xl border px-4 py-4 transition ${
                         isActivePath(item.href)
-                          ? "border-slate-900 bg-slate-900 text-white shadow-sm"
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+                          ? "border-brand bg-brand text-white shadow-sm"
+                          : "border-slate-200 bg-white hover:border-brand-soft hover:bg-brand-soft/10 hover:text-brand"
                       }`}
                     >
                       {item.label}

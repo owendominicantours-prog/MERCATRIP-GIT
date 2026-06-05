@@ -149,7 +149,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       locale: "es_DO",
       images: [
         {
@@ -189,7 +189,7 @@ export default async function BuggyParasailingLandingPage() {
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         image: `${SITE_URL}/logo.png`,
@@ -200,7 +200,7 @@ export default async function BuggyParasailingLandingPage() {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Funjet",
+        name: "Mercatrip",
         publisher: {
           "@id": `${SITE_URL}/#organization`
         },
@@ -394,7 +394,7 @@ export default async function BuggyParasailingLandingPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/75">Combo más buscado</p>
               <p className="mt-2 text-2xl font-semibold">{tour.title}</p>
               <p className="mt-2 max-w-md text-sm text-white/80">
-                Diseñado para viajeros que quieren combinar adrenalina, paisaje costero y reserva directa con Funjet.
+                Diseñado para viajeros que quieren combinar adrenalina, paisaje costero y reserva directa con Mercatrip.
               </p>
             </div>
           </div>
@@ -544,7 +544,7 @@ export default async function BuggyParasailingLandingPage() {
             <h2 className="text-3xl font-semibold leading-tight">Reserva el combo de buggy + parasailing en Punta Cana antes de que cambie la disponibilidad</h2>
             <p className="text-sm leading-8 text-white/80">
               Esta landing está creada para captar tráfico comercial y llevarlo al producto real. Si ya tomaste la decisión,
-              entra a la ficha del tour y completa tu reserva con Funjet.
+              entra a la ficha del tour y completa tu reserva con Mercatrip.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link

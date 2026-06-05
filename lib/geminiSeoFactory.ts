@@ -513,10 +513,10 @@ const ensureKeywordInVisibleContent = (
 
   const keywordSentence =
     locale === "es"
-      ? `Si buscas ${keyword}, esta pagina te ayuda a comparar la opcion correcta con precio claro y soporte de Funjet.`
+      ? `Si buscas ${keyword}, esta pagina te ayuda a comparar la opcion correcta con precio claro y soporte de Mercatrip.`
       : locale === "fr"
-        ? `Si vous recherchez ${keyword}, cette page aide a comparer la bonne option avec prix clair et support Funjet.`
-        : `If you are searching for ${keyword}, this page helps you compare the right option with clear pricing and Funjet support.`;
+        ? `Si vous recherchez ${keyword}, cette page aide a comparer la bonne option avec prix clair et support Mercatrip.`
+        : `If you are searching for ${keyword}, this page helps you compare the right option with clear pricing and Mercatrip support.`;
   const nextFaqs =
     content.faqs.length > 0
       ? [
@@ -841,10 +841,10 @@ const buildRentCarCandidates = async (limit: number, offset: number): Promise<Ge
 };
 
 const buildPrompt = (candidate: GeminiSeoFactoryCandidate) => `
-You are Funjet SEO Factory, a senior travel SEO strategist and conversion copywriter.
+You are Mercatrip SEO Factory, a senior travel SEO strategist and conversion copywriter.
 Use Google Search grounding to understand current search intent, language, competitor angles, and traveler questions.
 
-Create one high-converting ProDiscovery landing page for the real Funjet product below.
+Create one high-converting ProDiscovery landing page for the real Mercatrip product below.
 Return strict JSON only. Do not wrap in markdown.
 
 Product:
@@ -856,7 +856,7 @@ ${JSON.stringify(candidate.intent, null, 2)}
 Rules:
 - Produce content in Spanish, English, and French.
 - Do not invent prices, ratings, availability, discounts, or guarantees that are not in Product.
-- You may compare market expectations, but the page must sell Funjet.
+- You may compare market expectations, but the page must sell Mercatrip.
 - Every locale must be unique and natural, not a literal translation.
 - Write professional commercial copy, not admin language.
 - The page must answer: what this is, why trust it, what happens next.
@@ -869,7 +869,7 @@ Rules:
 - Put the primary keyword or closest natural variant in the H1, intro, one section heading, and at least one FAQ answer.
 - Do not keyword-stuff: the keyword must read like normal travel/rental copy.
 - If this is rent_car, sell the need first (airport car rental, SUV rental, luxury rental, daily car rental), then mention the vehicle model as the featured class or confirmed/similar model.
-- Rent_car pages must feel transactional: clear pickup area, daily price, passenger/luggage fit, model 2024/2025 angle, reserve-now CTA, and Funjet VIP Support before pickup.
+- Rent_car pages must feel transactional: clear pickup area, daily price, passenger/luggage fit, model 2024/2025 angle, reserve-now CTA, and Mercatrip VIP Support before pickup.
 - Rent_car titles should not always start with the vehicle model; sometimes travelers search by service/category, not by model.
 - Rent_car location integrity is mandatory: never mention or optimize for a destination that is not in Product.location.
 - If Product.location is Puerto Plata / Cabarete, do not use Punta Cana, Cap Cana, Bavaro, Santo Domingo, Samana, or La Romana as search targets.
@@ -878,7 +878,7 @@ Rules:
 - Schema must include image and thumbnailUrl using the product image.
 - Include one @graph with Organization, WebSite, WebPage, FAQPage, BreadcrumbList, and either TouristTrip for tours, Service for transfers, or Product/Car for rent car.
 - Connect schema nodes with stable @id values, mainEntity, isPartOf, provider, publisher, primaryImageOfPage, and the canonical page URL.
-- For rent_car pages, write as a rental vehicle landing page with clear daily price, pickup zone, model guarantee, and Funjet VIP Support.
+- For rent_car pages, write as a rental vehicle landing page with clear daily price, pickup zone, model guarantee, and Mercatrip VIP Support.
 - Avoid fake aggregateRating or review if not provided.
 - Keep schema safe for Google.
 - Use short sections and strong CTAs.
@@ -976,7 +976,7 @@ const buildFallbackLocale = (
   const title = safeString(parsedLocale?.title, baseTitle).slice(0, 78);
   const metaDescription = safeString(
     parsedLocale?.metaDescription,
-    `${candidate.product.title} with Funjet. Clear details, local support, and secure booking.`
+    `${candidate.product.title} with Mercatrip. Clear details, local support, and secure booking.`
   ).slice(0, 170);
   const sections = safeSections(parsedLocale?.sections);
   const faqs = safeFaqs(parsedLocale?.faqs);
@@ -988,7 +988,7 @@ const buildFallbackLocale = (
     h1: safeString(parsedLocale?.h1, title),
     intro: safeString(
       parsedLocale?.intro,
-      `${candidate.product.title} coordinated by Funjet with clear information before booking.`
+      `${candidate.product.title} coordinated by Mercatrip with clear information before booking.`
     ),
     sections:
       sections.length > 0
@@ -1008,10 +1008,10 @@ const buildFallbackLocale = (
               question: locale === "es" ? "Como reservo?" : locale === "fr" ? "Comment reserver?" : "How do I book?",
               answer:
                 locale === "es"
-                  ? "Elige la opcion disponible y continua al checkout seguro de Funjet."
+                  ? "Elige la opcion disponible y continua al checkout seguro de Mercatrip."
                   : locale === "fr"
-                    ? "Choisissez l option disponible et continuez vers le checkout securise de Funjet."
-                    : "Choose the available option and continue to Funjet secure checkout."
+                    ? "Choisissez l option disponible et continuez vers le checkout securise de Mercatrip."
+                    : "Choose the available option and continue to Mercatrip secure checkout."
             }
           ],
     ctaLabel: safeString(
@@ -1119,7 +1119,7 @@ const buildSafeSchema = ({
       {
         "@type": "Organization",
         "@id": `${BASE_URL}#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: BASE_URL,
         logo: `${BASE_URL}/icon.png`
       },
@@ -1127,7 +1127,7 @@ const buildSafeSchema = ({
         "@type": "WebSite",
         "@id": `${BASE_URL}#website`,
         url: BASE_URL,
-        name: "Funjet",
+        name: "Mercatrip",
         publisher: { "@id": `${BASE_URL}#organization` },
         inLanguage: locale,
         potentialAction: {
@@ -1179,7 +1179,7 @@ const buildSafeSchema = ({
           {
             "@type": "ListItem",
             position: 1,
-            name: "Funjet",
+            name: "Mercatrip",
             item: BASE_URL
           },
           {

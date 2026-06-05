@@ -11,7 +11,7 @@ export default function LandingIndexPage() {
       <div className="mx-auto max-w-6xl space-y-6 px-6">
         <header className="rounded-[32px] bg-white p-8 shadow-card">
           <h1 className="text-3xl font-semibold text-slate-900">Landings</h1>
-          <p className="mt-2 text-slate-500">Mini-sites para campanas, hoteles y servicios operados por Funjet.</p>
+          <p className="mt-2 text-slate-500">Mini-sites para campanas, hoteles y servicios operados por Mercatrip.</p>
         </header>
         <div className="grid gap-6 md:grid-cols-2">
           {landingPages.map((landing) => (

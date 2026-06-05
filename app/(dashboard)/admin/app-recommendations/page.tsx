@@ -53,7 +53,7 @@ export default async function AdminAppRecommendationsPage({ searchParams }: Prop
       <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-700">App Funjet</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-700">App Mercatrip</p>
             <h1 className="mt-2 text-2xl font-semibold text-slate-950">Recomendados de la app</h1>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
               Elige los tours que deben salir primero en la seccion de recomendados del inicio de la app. La app muestra los primeros 5 tours publicados marcados aqui.

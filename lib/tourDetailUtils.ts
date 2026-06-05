@@ -5,6 +5,13 @@ import { prisma } from "@/lib/prisma";
 import { FUNJET_URL } from "@/lib/seo";
 import { HIDDEN_TRANSFER_SLUG } from "@/lib/hiddenTours";
 import { ensureLeadingCapital } from "@/lib/text-format";
+import {
+  findStaticTourBySlug,
+  getStaticTourDescription,
+  getStaticTourShortDescription,
+  getStaticTourTitle
+} from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const DEFAULT_TOUR_IMAGE = "/fototours/fotosimple.jpg";
 
@@ -34,7 +41,7 @@ const getImageMimeType = (url: string) => {
 
 const MAX_TITLE_LENGTH = 60;
 const MAX_DESCRIPTION_LENGTH = 160;
-const BRAND_SUFFIX = " | Funjet";
+const BRAND_SUFFIX = " | Mercatrip";
 const PUNTA_CANA_MARKERS = [
   "punta cana",
   "punta-cana",
@@ -392,7 +399,7 @@ const META_DESCRIPTION_OVERRIDES: Record<string, Partial<Record<Locale, string>>
 
 const buildSeoTitle = (baseTitle: string) => {
   const trimmed = ensureLeadingCapital(baseTitle.trim());
-  if (!trimmed) return `Funjet`;
+  if (!trimmed) return `Mercatrip`;
   if (trimmed.length + BRAND_SUFFIX.length <= MAX_TITLE_LENGTH) {
     return `${trimmed}${BRAND_SUFFIX}`;
   }
@@ -486,6 +493,62 @@ export async function generateTourMetadata(
     };
   }
 
+  const staticTour = findStaticTourBySlug(slug);
+  if (USE_PUBLIC_STATIC_CATALOG && staticTour) {
+    const resolvedTitle = getStaticTourTitle(staticTour, locale);
+    const resolvedDescription =
+      getStaticTourShortDescription(staticTour, locale) || getStaticTourDescription(staticTour, locale);
+    const title = buildSeoTitle(resolvedTitle);
+    const description = trimDescription(resolvedDescription);
+    const heroImage = toAbsoluteUrl(staticTour.heroImage);
+    const galleryImages = staticTour.gallery
+      .map((image) => toAbsoluteUrl(image))
+      .filter((image) => image && image !== heroImage);
+    const ogImages = [heroImage, ...galleryImages].slice(0, 5);
+    const canonicalSlug = buildLanguageAlternates(slug)[locale];
+    const canonicalUrl = `${FUNJET_URL}${canonicalSlug}`;
+    return {
+      title,
+      description,
+      keywords: buildTourKeywords({
+        slug,
+        title: resolvedTitle,
+        destination: staticTour.destinationName,
+        departure: staticTour.location,
+        locale
+      }),
+      alternates: {
+        canonical: canonicalUrl,
+        languages: {
+          es: buildLanguageAlternates(slug).es,
+          en: buildLanguageAlternates(slug).en,
+          fr: buildLanguageAlternates(slug).fr,
+          "x-default": buildLanguageAlternates(slug).es
+        }
+      },
+      openGraph: {
+        title,
+        description,
+        url: canonicalUrl,
+        images: ogImages.map((url, index) => ({
+          url,
+          width: 1200,
+          height: 630,
+          type: index === 0 ? getImageMimeType(heroImage) : undefined,
+          alt: title
+        })),
+        siteName: "Mercatrip",
+        type: "website"
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [heroImage]
+      }
+    };
+  }
+
   const tour = await prisma.tour.findFirst({
     where: { slug },
     select: {
@@ -506,9 +569,19 @@ export async function generateTourMetadata(
         }
       }
     }
-  });
+  }).catch(() => null);
 
   if (!tour) {
+    if (staticTour) {
+      const resolvedTitle = getStaticTourTitle(staticTour, locale);
+      return {
+        title: buildSeoTitle(resolvedTitle),
+        description: trimDescription(getStaticTourShortDescription(staticTour, locale)),
+        alternates: {
+          canonical: `${FUNJET_URL}${buildLanguageAlternates(slug)[locale]}`
+        }
+      };
+    }
     return {
       title: translate(locale, "tour.metadata.titleFallback"),
       description: translate(locale, "tour.metadata.descriptionFallback")
@@ -581,7 +654,7 @@ export async function generateTourMetadata(
         type: index === 0 ? heroImageType : undefined,
         alt: title
       })),
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website"
     },
     twitter: {

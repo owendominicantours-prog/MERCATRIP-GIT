@@ -2,20 +2,20 @@ import { FUNJET_URL } from "@/lib/seo";
 import type { BuggyLandingContent } from "@/lib/buggyLanding";
 
 const commonSeoTitles = [
-  "Buggy Punta Cana | Tour Off Road con Playa Macao - Funjet",
-  "Punta Cana Buggy Tour | Reserva Tu Aventura Off Road - Funjet",
-  "Excursion Buggy Punta Cana | Playa, Cueva y Barro - Funjet",
-  "Best Buggy Tour in Punta Cana | Macao Beach Adventure - Funjet",
-  "Tours en Buggy en Punta Cana | Reserva Online - Funjet"
+  "Buggy Punta Cana | Tour Off Road con Playa Macao - Mercatrip",
+  "Punta Cana Buggy Tour | Reserva Tu Aventura Off Road - Mercatrip",
+  "Excursion Buggy Punta Cana | Playa, Cueva y Barro - Mercatrip",
+  "Best Buggy Tour in Punta Cana | Macao Beach Adventure - Mercatrip",
+  "Tours en Buggy en Punta Cana | Reserva Online - Mercatrip"
 ];
 
 export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent> = {
   es: {
     locale: "es",
     pageUrl: `${FUNJET_URL}/excursion-buggy-punta-cana`,
-    title: "Tour Buggy Punta Cana | Playa Macao, Cueva y Aventura Off Road - Funjet",
+    title: "Tour Buggy Punta Cana | Playa Macao, Cueva y Aventura Off Road - Mercatrip",
     description:
-      "Reserva un tour buggy en Punta Cana con playa Macao, cueva natural, caminos de barro y aventura off road. Descubre una de las excursiones mas divertidas de Republica Dominicana con Funjet.",
+      "Reserva un tour buggy en Punta Cana con playa Macao, cueva natural, caminos de barro y aventura off road. Descubre una de las excursiones mas divertidas de Republica Dominicana con Mercatrip.",
     ogLocale: "es_DO",
     pageName: "Tour Buggy Punta Cana: Playa Macao, Cueva y Aventura Off Road",
     subheadline:
@@ -172,7 +172,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     bookingHeading: "Reserva, politica y disponibilidad",
     bookingParagraphs: [
       "La forma mas simple de asegurar tu fecha es revisar disponibilidad primero y luego confirmar la reserva.",
-      "Si necesitas detalles operativos sobre pickup, edades, ocupacion del buggy o condiciones concretas, puedes iniciar por la disponibilidad o escribir a Funjet."
+      "Si necesitas detalles operativos sobre pickup, edades, ocupacion del buggy o condiciones concretas, puedes iniciar por la disponibilidad o escribir a Mercatrip."
     ],
     moreToursCta: "Ver mas tours en Punta Cana",
     galleryEyebrow: "Galeria",
@@ -187,7 +187,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     ],
     opinionsHeading: "Opiniones de viajeros",
     opinionsIntro:
-      "Para mantener esta pagina precisa, Funjet no publica resenas inventadas ni un aggregate rating que no pueda sostenerse con datos visibles en esta misma URL.",
+      "Para mantener esta pagina precisa, Mercatrip no publica resenas inventadas ni un aggregate rating que no pueda sostenerse con datos visibles en esta misma URL.",
     opinionCards: [
       {
         title: "Lo que mas se busca",
@@ -242,9 +242,9 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     finalBody:
       "Si tu idea es salir del resort, sentir el terreno, visitar Playa Macao y sumar una actividad de aventura con logica comercial clara, esta es una de las rutas mas solidas que puedes valorar.",
     trustEyebrow: "Confianza y entidad",
-    trustHeading: "Funjet como operador comercial visible",
+    trustHeading: "Mercatrip como operador comercial visible",
     trustParagraphs: [
-      "Esta landing esta publicada por Funjet, la entidad responsable de mostrar la informacion, disponibilidad y puntos de contacto de la experiencia.",
+      "Esta landing esta publicada por Mercatrip, la entidad responsable de mostrar la informacion, disponibilidad y puntos de contacto de la experiencia.",
       "Si mas adelante se integran resenas reales, direccion publica verificable o una politica publica de reservas, la estructura tecnica ya queda preparada."
     ],
     visibleDataEyebrow: "Datos visibles",
@@ -257,10 +257,10 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     allToursLabel: "Todos los tours",
     puntaCanaToursLabel: "Tours en Punta Cana",
     contactLabel: "Contacto",
-    footer: "© 2026 Funjet. Todos los derechos reservados.",
+    footer: "© 2026 Mercatrip. Todos los derechos reservados.",
     seoTestingTitles: commonSeoTitles,
     organizationDescription:
-      "Funjet ofrece tours, actividades y experiencias seleccionadas en Republica Dominicana con enfoque en claridad de reserva y servicio al viajero.",
+      "Mercatrip ofrece tours, actividades y experiencias seleccionadas en Republica Dominicana con enfoque en claridad de reserva y servicio al viajero.",
     breadcrumbHome: "Inicio",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Tour Buggy Punta Cana",
@@ -286,9 +286,9 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
   en: {
     locale: "en",
     pageUrl: `${FUNJET_URL}/en/buggy-tour-punta-cana`,
-    title: "Buggy Tour Punta Cana | Macao Beach, Cave and Off-Road Adventure - Funjet",
+    title: "Buggy Tour Punta Cana | Macao Beach, Cave and Off-Road Adventure - Mercatrip",
     description:
-      "Book a buggy tour in Punta Cana with Macao Beach, a natural cave, muddy trails and off-road adventure. Discover one of the most fun excursions in the Dominican Republic with Funjet.",
+      "Book a buggy tour in Punta Cana with Macao Beach, a natural cave, muddy trails and off-road adventure. Discover one of the most fun excursions in the Dominican Republic with Mercatrip.",
     ogLocale: "en_US",
     pageName: "Buggy Tour Punta Cana: Macao Beach, Cave and Off-Road Adventure",
     subheadline:
@@ -445,7 +445,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     bookingHeading: "Booking, policy and availability",
     bookingParagraphs: [
       "The easiest way to secure your date is to check availability first and then confirm the booking.",
-      "If you need operational details about pickup, ages, buggy occupancy or booking terms, start with availability or contact Funjet directly."
+      "If you need operational details about pickup, ages, buggy occupancy or booking terms, start with availability or contact Mercatrip directly."
     ],
     moreToursCta: "See more Punta Cana tours",
     galleryEyebrow: "Gallery",
@@ -460,7 +460,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     ],
     opinionsHeading: "Traveler perspective",
     opinionsIntro:
-      "To keep this page accurate, Funjet does not publish invented reviews or an aggregate rating that is not supported by visible data on this URL.",
+      "To keep this page accurate, Mercatrip does not publish invented reviews or an aggregate rating that is not supported by visible data on this URL.",
     opinionCards: [
       {
         title: "What people are really looking for",
@@ -515,9 +515,9 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     finalBody:
       "If your plan is to leave the resort, feel the terrain, visit Macao Beach and add a true adventure activity to your trip, this is one of the strongest options to consider.",
     trustEyebrow: "Trust and entity",
-    trustHeading: "Funjet as the visible commercial entity",
+    trustHeading: "Mercatrip as the visible commercial entity",
     trustParagraphs: [
-      "This landing is published by Funjet, the entity responsible for availability, contact points and commercial clarity around the experience.",
+      "This landing is published by Mercatrip, the entity responsible for availability, contact points and commercial clarity around the experience.",
       "If real reviews, a public address or a public booking policy are added later, the technical structure is already ready to support them."
     ],
     visibleDataEyebrow: "Visible data",
@@ -530,10 +530,10 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     allToursLabel: "All tours",
     puntaCanaToursLabel: "Punta Cana tours",
     contactLabel: "Contact",
-    footer: "© 2026 Funjet. All rights reserved.",
+    footer: "© 2026 Mercatrip. All rights reserved.",
     seoTestingTitles: commonSeoTitles,
     organizationDescription:
-      "Funjet curates tours, activities and travel experiences in the Dominican Republic with a focus on booking clarity and traveler support.",
+      "Mercatrip curates tours, activities and travel experiences in the Dominican Republic with a focus on booking clarity and traveler support.",
     breadcrumbHome: "Home",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Buggy Tour Punta Cana",
@@ -559,9 +559,9 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
   fr: {
     locale: "fr",
     pageUrl: `${FUNJET_URL}/fr/tour-buggy-punta-cana`,
-    title: "Tour Buggy Punta Cana | Plage Macao, Grotte et Aventure Off Road - Funjet",
+    title: "Tour Buggy Punta Cana | Plage Macao, Grotte et Aventure Off Road - Mercatrip",
     description:
-      "Reservez un tour buggy a Punta Cana avec plage Macao, grotte naturelle, pistes boueuses et aventure off road. Decouvrez l'une des excursions les plus amusantes de Republique dominicaine avec Funjet.",
+      "Reservez un tour buggy a Punta Cana avec plage Macao, grotte naturelle, pistes boueuses et aventure off road. Decouvrez l'une des excursions les plus amusantes de Republique dominicaine avec Mercatrip.",
     ogLocale: "fr_FR",
     pageName: "Tour Buggy Punta Cana: Plage Macao, Grotte et Aventure Off Road",
     subheadline:
@@ -718,7 +718,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     bookingHeading: "Reservation, politique et disponibilite",
     bookingParagraphs: [
       "Le moyen le plus simple de bloquer votre date est de verifier la disponibilite puis de confirmer la reservation.",
-      "Si vous avez besoin de details operationnels sur le pickup, les ages, l'occupation du buggy ou les conditions, commencez par la disponibilite ou contactez Funjet."
+      "Si vous avez besoin de details operationnels sur le pickup, les ages, l'occupation du buggy ou les conditions, commencez par la disponibilite ou contactez Mercatrip."
     ],
     moreToursCta: "Voir plus de tours a Punta Cana",
     galleryEyebrow: "Galerie",
@@ -733,7 +733,7 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     ],
     opinionsHeading: "Perspective voyageur",
     opinionsIntro:
-      "Pour garder cette page precise, Funjet ne publie pas de faux avis ni d'aggregate rating non soutenu par des donnees visibles sur cette URL.",
+      "Pour garder cette page precise, Mercatrip ne publie pas de faux avis ni d'aggregate rating non soutenu par des donnees visibles sur cette URL.",
     opinionCards: [
       {
         title: "Ce que les voyageurs cherchent vraiment",
@@ -788,9 +788,9 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     finalBody:
       "Si votre objectif est de sortir du resort, sentir le terrain, visiter la plage Macao et ajouter une vraie activite d'aventure a votre voyage, c'est une option tres solide.",
     trustEyebrow: "Confiance et entite",
-    trustHeading: "Funjet comme entite commerciale visible",
+    trustHeading: "Mercatrip comme entite commerciale visible",
     trustParagraphs: [
-      "Cette landing est publiee par Funjet, l'entite responsable de la disponibilite, des points de contact et de la clarte commerciale autour de l'experience.",
+      "Cette landing est publiee par Mercatrip, l'entite responsable de la disponibilite, des points de contact et de la clarte commerciale autour de l'experience.",
       "Si de vrais avis, une adresse publique ou une politique de reservation publique sont ajoutes plus tard, la structure technique est deja prete."
     ],
     visibleDataEyebrow: "Donnees visibles",
@@ -803,10 +803,10 @@ export const buggyLandingContent: Record<"es" | "en" | "fr", BuggyLandingContent
     allToursLabel: "Tous les tours",
     puntaCanaToursLabel: "Tours a Punta Cana",
     contactLabel: "Contact",
-    footer: "© 2026 Funjet. Tous droits reserves.",
+    footer: "© 2026 Mercatrip. Tous droits reserves.",
     seoTestingTitles: commonSeoTitles,
     organizationDescription:
-      "Funjet propose des tours, activites et experiences selectionnees en Republique dominicaine avec un accent sur la clarte de reservation et l'assistance voyageur.",
+      "Mercatrip propose des tours, activites et experiences selectionnees en Republique dominicaine avec un accent sur la clarte de reservation et l'assistance voyageur.",
     breadcrumbHome: "Accueil",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Tour Buggy Punta Cana",

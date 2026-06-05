@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 const sampleTours = [
-  { title: "Safari Funjet en Punta Cana", location: "Punta Cana, RD", price: 140, slug: "safari-punta-cana" },
+  { title: "Safari Mercatrip en Punta Cana", location: "Punta Cana, RD", price: 140, slug: "safari-punta-cana" },
   { title: "Adrenalina urban trail", location: "Santo Domingo, RD", price: 95, slug: "urban-trail" },
   { title: "Catamarán y snorkel", location: "Cancún, MX", price: 210, slug: "catamaran-snorkel" }
 ];
@@ -53,13 +53,13 @@ const EmailPreview = () => {
             </div>
           </div>
           <div style="display:flex;align-items:center;">
-            <img src="http://localhost:3000/_next/image?url=%2Flogo.png&w=128&q=75" alt="Funjet" width="320" height="120" style="object-fit:contain;filter:brightness(0) invert(1);" />
+            <img src="http://localhost:3000/_next/image?url=%2Flogo.png&w=128&q=75" alt="Mercatrip" width="320" height="120" style="object-fit:contain;filter:brightness(0) invert(1);" />
           </div>
         </div>
         <div style="padding:40px 44px 32px;line-height:1.7;">
           <p style="margin:0;font-size:16px;">Hola viajero,</p>
           <h1 style="font-size:26px;margin:8px 0 16px;font-weight:600;color:#0f172a;">
-            Gracias por unirte a Funjet.
+            Gracias por unirte a Mercatrip.
           </h1>
           <p style="margin:0;font-size:16px;color:#475569;">
             Desde hoy tienes acceso a experiencias auténticas, seguras y verificadas, con confirmación instantánea y atención 24/7 en tu idioma.
@@ -87,7 +87,7 @@ const EmailPreview = () => {
           </a>
         </div>
         <div style="padding:24px 44px 32px;font-size:12px;color:#94a3b8;background:#f8fafc;text-align:center;">
-          <p style="margin:0 0 6px;">Funjet LLC · Miami, FL · support@funjet.tours</p>
+          <p style="margin:0 0 6px;">Mercatrip LLC · Miami, FL · support@funjet.tours</p>
           <p style="margin:0;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;">
             Gestión de privacidad · Cancelar notificaciones
           </p>

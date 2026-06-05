@@ -5,7 +5,7 @@ import { TourDetailShell, type TourWithSupplier } from "@/components/tours/TourD
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Vista previa · Funjet Tours",
+  title: "Vista previa · Mercatrip Tours",
   robots: { index: false, follow: false }
 };
 

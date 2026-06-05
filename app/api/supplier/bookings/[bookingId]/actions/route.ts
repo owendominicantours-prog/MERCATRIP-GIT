@@ -42,7 +42,7 @@ const buildConfirmTimeHtml = ({
     baseUrl: APP_BASE_URL,
     tone: "success",
     disclaimer:
-      "Este correo fue enviado por Funjet para informarte una actualización operacional relacionada con tu reserva.",
+      "Este correo fue enviado por Mercatrip para informarte una actualización operacional relacionada con tu reserva.",
     footerNote: "Si necesitas cambiar un detalle antes del servicio, responde por los canales oficiales de soporte o WhatsApp.",
     contentHtml: `
       <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">
@@ -68,7 +68,7 @@ const buildRequestInfoHtml = ({
     baseUrl: APP_BASE_URL,
     tone: "warning",
     disclaimer:
-      "Este correo fue enviado por Funjet para solicitar información adicional necesaria para operar tu reserva correctamente.",
+      "Este correo fue enviado por Mercatrip para solicitar información adicional necesaria para operar tu reserva correctamente.",
     footerNote: "Responder cuanto antes ayuda a evitar retrasos o cambios de última hora en el servicio.",
     contentHtml: `
       <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">

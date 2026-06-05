@@ -7,9 +7,7 @@ const connectionInfo = () => {
   }
   try {
     const parsed = new URL(process.env.DATABASE_URL);
-    console.log(
-      `[Prisma] DATABASE_URL ok → host=${parsed.hostname}, port=${parsed.port || "default"}, db=${parsed.pathname}`
-    );
+    console.log(`[Prisma] DATABASE_URL ok -> host=${parsed.hostname}, port=${parsed.port || "default"}`);
   } catch {
     console.warn("[Prisma] DATABASE_URL is invalid");
   }

@@ -39,7 +39,7 @@ const UI = {
     leadReport: "Reporte principal",
     latestReports: "Últimos reportes",
     intelligenceFilters: "Filtros de inteligencia",
-    verified: "Verificado por Funjet",
+    verified: "Verificado por Mercatrip",
     marketTrends: "Tendencias de mercado",
     logisticsAlerts: "Alertas de logística",
     dataSignals: "Señales de datos",
@@ -48,7 +48,7 @@ const UI = {
     operatingCopy: "Fact-checking, clasificación de intención y actualización de sitemaps para cada publicación.",
     topSignals: "Señales principales",
     reportType: "Market Intelligence",
-    sourceLine: "Fuente: Funjet Data Desk",
+    sourceLine: "Fuente: Mercatrip Data Desk",
     operationsTitle: "Tablero operativo editorial",
     operationsSubtitle: "Cada reporte entra en un flujo de verificación, clasificación y distribución técnica.",
     distributionStatus: "Distribución SEO activa",
@@ -73,7 +73,7 @@ const UI = {
     leadReport: "Lead report",
     latestReports: "Latest reports",
     intelligenceFilters: "Intelligence filters",
-    verified: "Verified by Funjet",
+    verified: "Verified by Mercatrip",
     marketTrends: "Market trends",
     logisticsAlerts: "Logistics alerts",
     dataSignals: "Data signals",
@@ -82,7 +82,7 @@ const UI = {
     operatingCopy: "Fact-checking, intent classification, and sitemap refreshes for every publication.",
     topSignals: "Top signals",
     reportType: "Market Intelligence",
-    sourceLine: "Source: Funjet Data Desk",
+    sourceLine: "Source: Mercatrip Data Desk",
     operationsTitle: "Editorial operations board",
     operationsSubtitle: "Every report enters a verification, classification, and technical distribution workflow.",
     distributionStatus: "Active SEO distribution",
@@ -107,7 +107,7 @@ const UI = {
     leadReport: "Rapport principal",
     latestReports: "Derniers rapports",
     intelligenceFilters: "Filtres d'intelligence",
-    verified: "Verifie par Funjet",
+    verified: "Verifie par Mercatrip",
     marketTrends: "Tendances du marche",
     logisticsAlerts: "Alertes logistiques",
     dataSignals: "Signaux de donnees",
@@ -116,7 +116,7 @@ const UI = {
     operatingCopy: "Fact-checking, classification d'intention et actualisation des sitemaps pour chaque publication.",
     topSignals: "Signaux principaux",
     reportType: "Market Intelligence",
-    sourceLine: "Source : Funjet Data Desk",
+    sourceLine: "Source : Mercatrip Data Desk",
     operationsTitle: "Tableau operationnel editorial",
     operationsSubtitle: "Chaque rapport entre dans un flux de verification, classification et distribution technique.",
     distributionStatus: "Distribution SEO active",
@@ -143,7 +143,7 @@ const inferTags = (text: string) => {
 };
 
 const formatDate = (date: string | null, locale: Locale) => {
-  if (!date) return "Funjet";
+  if (!date) return "Mercatrip";
   const localeCode = locale === "es" ? "es-DO" : locale === "fr" ? "fr-FR" : "en-US";
   return new Date(date).toLocaleDateString(localeCode, { day: "2-digit", month: "short", year: "numeric" });
 };
@@ -259,7 +259,7 @@ export default function BlogLibraryClient({ locale, posts }: Props) {
                     {leadStory.title}
                   </h2>
                   <p className="mt-4 line-clamp-3 max-w-3xl text-base leading-8 text-slate-200">
-                    {leadStory.excerpt ?? "Insights and practical travel guidance from Funjet."}
+                    {leadStory.excerpt ?? "Insights and practical travel guidance from Mercatrip."}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {leadTags.map((tag) => (
@@ -433,7 +433,7 @@ export default function BlogLibraryClient({ locale, posts }: Props) {
                 </div>
                 <h2 className="line-clamp-2 font-serif text-xl font-black leading-tight text-slate-950">{post.title}</h2>
                 <p className="line-clamp-3 text-sm text-slate-600">
-                  {post.excerpt ?? "Insights and practical travel guidance from Funjet."}
+                  {post.excerpt ?? "Insights and practical travel guidance from Mercatrip."}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {post.tags.slice(0, 2).map((tag) => (

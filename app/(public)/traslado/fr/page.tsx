@@ -2,7 +2,7 @@ import { permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Redirection transferts | Funjet",
+  title: "Redirection transferts | Mercatrip",
   description: "Redirection vers la page canonique des transferts en francais.",
   robots: { index: false, follow: true }
 };

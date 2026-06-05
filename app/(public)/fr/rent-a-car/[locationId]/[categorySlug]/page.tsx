@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const settings = await getRentCarFleetSettings();
   const option = getRentCarOption(locationId, categorySlug, settings);
   if (!option) return {};
-  const title = `${buildRentCarH1(option, "fr")} | Funjet`;
+  const title = `${buildRentCarH1(option, "fr")} | Mercatrip`;
   const description = buildRentCarDescription(option, "fr");
   const path = getRentCarOptionPath(option.locationId, option.categorySlug, "fr");
   return {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       url: `https://funjet.tours${path}`,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       images: [{ url: `https://funjet.tours${option.image}` }]
     },

@@ -181,7 +181,7 @@ const UI_COPY: Record<
     bookingValue: "Confirmacion rapida",
     map: "Ver en Mapa",
     highlights: "Lo mas destacado",
-    whyBook: "Por que reservar con Funjet",
+    whyBook: "Por que reservar con Mercatrip",
     roomTypes: "Tipos de Habitaciones",
     roomLabel: "Habitacion",
     roomFallback: "Junior Suite - Master Suite - Family Suite. Tarifas desde temporada disponible.",
@@ -215,7 +215,7 @@ const UI_COPY: Record<
     bookingValue: "Fast confirmation",
     map: "View on Map",
     highlights: "Highlights",
-    whyBook: "Why book with Funjet",
+    whyBook: "Why book with Mercatrip",
     roomTypes: "Room Types",
     roomLabel: "Room",
     roomFallback: "Junior Suite - Master Suite - Family Suite. Seasonal rates available.",
@@ -249,7 +249,7 @@ const UI_COPY: Record<
     bookingValue: "Confirmation rapide",
     map: "Voir sur la carte",
     highlights: "Points forts",
-    whyBook: "Pourquoi reserver avec Funjet",
+    whyBook: "Pourquoi reserver avec Mercatrip",
     roomTypes: "Types de chambres",
     roomLabel: "Chambre",
     roomFallback: "Junior Suite - Master Suite - Family Suite. Tarifs saisonniers disponibles.",
@@ -341,7 +341,7 @@ const buildKeywords = (hotelName: string, locale: Locale) => {
         ? ["hotel a Punta Cana", "tout compris", "meilleur prix"]
         : ["hotel in Punta Cana", "all inclusive", "best rate"];
 
-  return Array.from(new Set([hotelName, `${hotelName} Punta Cana`, "Punta Cana", ...base, "Funjet"]));
+  return Array.from(new Set([hotelName, `${hotelName} Punta Cana`, "Punta Cana", ...base, "Mercatrip"]));
 };
 
 const buildStars = (value?: string) => {
@@ -522,7 +522,7 @@ export async function buildThingsToDoMetadata(
   const imageUrl = toAbsoluteUrl(overrides.heroImage?.trim() || hotel.heroImage || tourImage);
 
   return {
-    title: ensureLeadingCapital(`${seoTitle} | Funjet`),
+    title: ensureLeadingCapital(`${seoTitle} | Mercatrip`),
     description: seoDescription,
     keywords: buildKeywords(hotel.name, locale),
     alternates: {
@@ -537,7 +537,7 @@ export async function buildThingsToDoMetadata(
       title: ensureLeadingCapital(seoTitle),
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       images: [{ url: imageUrl }]
     },
@@ -1004,10 +1004,10 @@ export async function ThingsToDoHotelPage({
           </h3>
           <p className="mt-2 text-sm leading-6 text-slate-700">
             {locale === "es"
-              ? `${hotel.name} funciona como base practica para combinar playa, descanso, traslados privados y experiencias cercanas. Funjet ayuda a unir alojamiento, llegada al aeropuerto y actividades para que el viaje no dependa de reservas separadas.`
+              ? `${hotel.name} funciona como base practica para combinar playa, descanso, traslados privados y experiencias cercanas. Mercatrip ayuda a unir alojamiento, llegada al aeropuerto y actividades para que el viaje no dependa de reservas separadas.`
               : locale === "fr"
-                ? `${hotel.name} sert de base pratique pour combiner plage, repos, transferts prives et experiences proches. Funjet relie hebergement, arrivee aeroport et activites pour eviter des reservations dispersees.`
-                : `${hotel.name} works as a practical base for beach time, private transfers, and nearby experiences. Funjet connects the stay, airport arrival, and activities so the trip is not split across disconnected bookings.`}
+                ? `${hotel.name} sert de base pratique pour combiner plage, repos, transferts prives et experiences proches. Mercatrip relie hebergement, arrivee aeroport et activites pour eviter des reservations dispersees.`
+                : `${hotel.name} works as a practical base for beach time, private transfers, and nearby experiences. Mercatrip connects the stay, airport arrival, and activities so the trip is not split across disconnected bookings.`}
           </p>
         </div>
       </section>

@@ -45,9 +45,9 @@ const TRANSFER_NOT_FOUND_TITLE: Record<Locale, string> = {
 };
 
 const TOUR_DESCRIPTION_FALLBACK: Record<Locale, string> = {
-  es: "Compara este tour en ProDiscovery con opiniones verificadas, contexto real y acceso directo a la reserva en Funjet.",
-  en: "Compare this tour on ProDiscovery with verified reviews, real context and direct booking access on Funjet.",
-  fr: "Comparez cette excursion sur ProDiscovery avec avis verifies, contexte reel et acces direct a la reservation sur Funjet."
+  es: "Compara este tour en ProDiscovery con opiniones verificadas, contexto real y acceso directo a la reserva en Mercatrip.",
+  en: "Compare this tour on ProDiscovery with verified reviews, real context and direct booking access on Mercatrip.",
+  fr: "Comparez cette excursion sur ProDiscovery avec avis verifies, contexte reel et acces direct a la reservation sur Mercatrip."
 };
 
 const TOUR_DESCRIPTION_SUFFIX: Record<Locale, string> = {
@@ -57,9 +57,9 @@ const TOUR_DESCRIPTION_SUFFIX: Record<Locale, string> = {
 };
 
 const TRANSFER_DESCRIPTION_FALLBACK: Record<Locale, string> = {
-  es: "Compara este traslado en ProDiscovery y reserva con precio claro, reseñas verificadas y soporte real en Funjet.",
-  en: "Compare this transfer on ProDiscovery and book with clear pricing, verified reviews and real support on Funjet.",
-  fr: "Comparez ce transfert sur ProDiscovery et reservez avec prix clair, avis verifies et assistance reelle sur Funjet."
+  es: "Compara este traslado en ProDiscovery y reserva con precio claro, reseñas verificadas y soporte real en Mercatrip.",
+  en: "Compare this transfer on ProDiscovery and book with clear pricing, verified reviews and real support on Mercatrip.",
+  fr: "Comparez ce transfert sur ProDiscovery et reservez avec prix clair, avis verifies et assistance reelle sur Mercatrip."
 };
 
 const TRANSFER_DESCRIPTION_SUFFIX: Record<Locale, string> = {

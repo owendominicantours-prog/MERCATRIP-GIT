@@ -115,7 +115,7 @@ const welcomeTitles: Record<string, string> = {
 
 async function sendPartnerWelcome(user: { id: string; email: string | null; name?: string | null }, role: string) {
   if (!user.email) return;
-  const subject = welcomeTitles[role] ?? "Tu cuenta en Funjet esta activa";
+  const subject = welcomeTitles[role] ?? "Tu cuenta en Mercatrip esta activa";
   const portalPath = role === "SUPPLIER" ? "/supplier" : "/agency";
   const html = buildEmailShell({
     eyebrow: "Cuenta aprobada",
@@ -124,7 +124,7 @@ async function sendPartnerWelcome(user: { id: string; email: string | null; name
     baseUrl: APP_BASE_URL,
     tone: "success",
     disclaimer:
-      "Este correo confirma la activacion de una cuenta comercial dentro de Funjet. Guardalo como referencia de aprobacion.",
+      "Este correo confirma la activacion de una cuenta comercial dentro de Mercatrip. Guardalo como referencia de aprobacion.",
     footerNote: `ID de cuenta: ${user.id}. Usa este identificador cuando hables con soporte o necesites validar tu perfil.`,
     contentHtml: `
       <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">

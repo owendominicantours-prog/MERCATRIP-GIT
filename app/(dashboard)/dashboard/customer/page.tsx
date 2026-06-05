@@ -476,7 +476,7 @@ function ReservationCard({ booking, compact }: { booking: any; compact?: boolean
   const totalPax = (booking.paxAdults ?? 0) + (booking.paxChildren ?? 0);
   const image = booking.Tour?.heroImage ?? "/fototours/fototour.jpeg";
   const orderCode = booking.bookingCode ?? booking.id.slice(0, 8).toUpperCase();
-  const supplier = booking.Tour?.SupplierProfile?.company ?? "Funjet";
+  const supplier = booking.Tour?.SupplierProfile?.company ?? "Mercatrip";
 
   return (
     <article className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm ring-1 ring-slate-100 transition hover:border-slate-300">
@@ -490,7 +490,7 @@ function ReservationCard({ booking, compact }: { booking: any; compact?: boolean
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{orderCode}</p>
-              <h3 className="mt-1 text-lg font-semibold text-slate-950">{booking.Tour?.title ?? "Servicio Funjet"}</h3>
+              <h3 className="mt-1 text-lg font-semibold text-slate-950">{booking.Tour?.title ?? "Servicio Mercatrip"}</h3>
               <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
                 <CalendarDays className="h-4 w-4" />
                 {formatDate(booking.travelDate)} - {formatTime(booking.travelDate, booking.startTime)}

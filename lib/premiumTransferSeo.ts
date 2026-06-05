@@ -15,11 +15,11 @@ export function buildPremiumTransferLanguageAlternates(path: string) {
 export function buildPremiumTransferSeoTitle(locale: Locale, sourceTitle?: string): string {
   const normalized = sourceTitle?.trim();
   if (locale !== "en") {
-    return normalized || "Punta Cana Premium Transfer Services | Funjet";
+    return normalized || "Punta Cana Premium Transfer Services | Mercatrip";
   }
 
   if (!normalized) {
-    return "Punta Cana Luxury Airport Pickup & Private SUV Transfer | Funjet";
+    return "Punta Cana Luxury Airport Pickup & Private SUV Transfer | Mercatrip";
   }
 
   const lower = normalized.toLowerCase();

@@ -5,7 +5,7 @@ import PublicTransferPage from "@/components/public/PublicTransferPage";
 const canonicalUrl = "https://funjet.tours/fr/traslado";
 
 export const metadata: Metadata = {
-  title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Funjet",
+  title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Mercatrip",
   description:
     "Reservez un transfert prive depuis PUJ vers les hotels et resorts de Punta Cana avec tarif fixe, suivi de vol et support 24/7.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Funjet",
+    title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Mercatrip",
     description:
       "Reservez un transfert prive depuis PUJ vers les hotels de Punta Cana avec tarif fixe et suivi de vol.",
     url: canonicalUrl,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Funjet",
+    title: "Transfert Aeroport Punta Cana (PUJ) vers Hotels et Resorts | Mercatrip",
     description: "Reservez un transfert prive a Punta Cana avec tarif fixe et support local."
   },
   robots: {

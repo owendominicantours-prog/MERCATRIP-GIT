@@ -42,8 +42,8 @@ export async function POST(
   }
 
   const roomSlug = `escalacion-asistencia-${conversation.id}`;
-  const senderName = supportContext.user.name || supportContext.user.email || "Equipo Funjet";
-  const senderDepartment = supportContext.employee?.department?.name ?? (supportContext.isAdmin ? "Administracion Funjet" : "Asistencia");
+  const senderName = supportContext.user.name || supportContext.user.email || "Equipo Mercatrip";
+  const senderDepartment = supportContext.employee?.department?.name ?? (supportContext.isAdmin ? "Administracion Mercatrip" : "Asistencia");
   const senderPosition = supportContext.employee?.jobTitle ?? (supportContext.isAdmin ? "Super Admin" : "Agente de asistencia");
   const senderAvatarUrl = supportContext.employee?.avatarUrl ?? null;
   const service = conversation.Booking?.Tour?.title ?? "Soporte publico";

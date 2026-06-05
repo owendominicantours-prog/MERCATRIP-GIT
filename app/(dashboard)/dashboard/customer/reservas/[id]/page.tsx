@@ -218,7 +218,7 @@ export default async function CustomerBookingDetailPage({ params }: Props) {
             <div className="grid gap-3 md:grid-cols-4">
               <DetailMini label={due ? "Total pendiente" : "Total"} value={formatMoney(booking.totalAmount)} />
               <DetailMini label="Pasajeros" value={`${totalGuests} pax`} />
-              <DetailMini label="Proveedor" value={booking.Tour.SupplierProfile?.company ?? "Funjet"} />
+              <DetailMini label="Proveedor" value={booking.Tour.SupplierProfile?.company ?? "Mercatrip"} />
               <DetailMini label="Pago" value={booking.paymentStatus ?? (due ? "Pendiente" : "Confirmado")} />
             </div>
 
@@ -442,7 +442,7 @@ export default async function CustomerBookingDetailPage({ params }: Props) {
               duration: booking.Tour.duration,
               language: booking.Tour.language
             }}
-            supplierName={booking.Tour.SupplierProfile?.company ?? "Funjet"}
+            supplierName={booking.Tour.SupplierProfile?.company ?? "Mercatrip"}
             orderCode={orderCode}
           />
         </section>

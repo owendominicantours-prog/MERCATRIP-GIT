@@ -25,7 +25,7 @@ export default async function NotFound() {
     {
       href: "/en/rent-a-car",
       title: "Rent a car por zona",
-      body: "Vehiculos disponibles con precio final Funjet y soporte VIP.",
+      body: "Vehiculos disponibles con precio final Mercatrip y soporte VIP.",
       image: "/transfer/suv.png"
     }
   ];
@@ -78,7 +78,7 @@ export default async function NotFound() {
                 />
               </div>
               <div className="flex flex-1 flex-col gap-2 p-4">
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Funjet</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Mercatrip</p>
                 <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
                 <p className="text-sm text-slate-600">{item.body}</p>
                 <span className="mt-auto text-xs font-semibold uppercase tracking-[0.3em] text-slate-700">

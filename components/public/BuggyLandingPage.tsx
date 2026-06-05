@@ -43,7 +43,7 @@ export default async function BuggyLandingPage({ content }: BuggyLandingPageProp
         <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col px-5 pb-16 pt-7 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             <Link href={content.localeLinks.home} className="text-sm font-black uppercase tracking-[0.34em] text-white">
-              Funjet
+              Mercatrip
             </Link>
             <div className="flex items-center gap-3">
               <Link
@@ -375,7 +375,7 @@ export default async function BuggyLandingPage({ content }: BuggyLandingPageProp
                 <p className="text-xs font-black uppercase tracking-[0.34em] text-[#ffb362]">{content.visibleDataEyebrow}</p>
                 <div className="mt-5 space-y-4 text-base text-white/82">
                   <p>
-                    <span className="font-black text-white">{content.brandLabel}:</span> Funjet
+                    <span className="font-black text-white">{content.brandLabel}:</span> Mercatrip
                   </p>
                   <p>
                     <span className="font-black text-white">{content.emailLabel}:</span> {sharedBuggyContact.email}
@@ -411,7 +411,7 @@ export default async function BuggyLandingPage({ content }: BuggyLandingPageProp
       </main>
 
       <footer className="border-t border-white/10 bg-black/35 px-5 py-10 text-center sm:px-6 lg:px-8">
-        <p className="text-lg font-black uppercase tracking-[0.24em] text-white">Funjet</p>
+        <p className="text-lg font-black uppercase tracking-[0.24em] text-white">Mercatrip</p>
         <p className="mt-3 text-sm text-white/60">{content.footer}</p>
       </footer>
 

@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Contacto | Funjet",
-  description: "Contacta a Funjet para coordinar ventas, grupos y experiencias turisticas."
+  title: "Contacto | Mercatrip",
+  description: "Contacta a Mercatrip para coordinar ventas, grupos y experiencias turisticas."
 };
 
 export default function AgencyPartnershipPage() {

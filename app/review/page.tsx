@@ -28,8 +28,8 @@ const dict: Record<
   }
 > = {
   es: {
-    title: "Dejar resena | Funjet",
-    description: "Comparte tu experiencia de tour o transfer en Funjet.",
+    title: "Dejar resena | Mercatrip",
+    description: "Comparte tu experiencia de tour o transfer en Mercatrip.",
     heading: "Comparte tu experiencia",
     subheading: "Si iniciaste sesion, detectamos automaticamente tus tours y traslados.",
     backHome: "Volver al inicio",
@@ -39,8 +39,8 @@ const dict: Record<
     localeName: "Espanol"
   },
   en: {
-    title: "Leave a review | Funjet",
-    description: "Share your tour or transfer experience with Funjet.",
+    title: "Leave a review | Mercatrip",
+    description: "Share your tour or transfer experience with Mercatrip.",
     heading: "Share your experience",
     subheading: "If you are logged in, we auto-detect your completed tours and transfers.",
     backHome: "Back to home",
@@ -50,8 +50,8 @@ const dict: Record<
     localeName: "English"
   },
   fr: {
-    title: "Laisser un avis | Funjet",
-    description: "Partagez votre experience tour ou transfert avec Funjet.",
+    title: "Laisser un avis | Mercatrip",
+    description: "Partagez votre experience tour ou transfert avec Mercatrip.",
     heading: "Partagez votre experience",
     subheading: "Si vous etes connecte, nous detectons automatiquement vos tours et transferts.",
     backHome: "Retour a l'accueil",
@@ -63,8 +63,8 @@ const dict: Record<
 };
 
 export const metadata = {
-  title: "Dejar resena | Funjet",
-  description: "Comparte tu experiencia de tour o transfer en Funjet."
+  title: "Dejar resena | Mercatrip",
+  description: "Comparte tu experiencia de tour o transfer en Mercatrip."
 };
 
 const formatDate = (value: Date) =>
@@ -161,7 +161,7 @@ export default async function PublicReviewPage({
     if (!transferMap.has(item.slug)) transferMap.set(item.slug, item.label);
   });
   if (!transferMap.size) {
-    transferMap.set("transfer-general", "Traslado privado Funjet");
+    transferMap.set("transfer-general", "Traslado privado Mercatrip");
   }
   const transferOptions = Array.from(transferMap.entries())
     .map(([slug, label]) => ({ slug, label }))
@@ -190,9 +190,9 @@ export default async function PublicReviewPage({
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Image src="/logo.png" alt="Funjet" width={170} height={48} className="h-10 w-auto" />
+              <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={170} height={48} className="h-10 w-auto" />
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Funjet Reviews</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Mercatrip Reviews</p>
                 <h1 className="text-2xl font-semibold text-slate-900">{t.heading}</h1>
               </div>
             </div>

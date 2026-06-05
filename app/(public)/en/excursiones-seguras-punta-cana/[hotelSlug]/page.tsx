@@ -28,7 +28,7 @@ const buildKeywords = (hotel: string) => [
   "safe excursions Punta Cana",
   "Punta Cana tours",
   "hotel pickup Punta Cana",
-  "Funjet"
+  "Mercatrip"
 ];
 
 type Params = {
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const title = translate(en, "safetyGuide.meta.title", { hotel: hotel.name });
   const description = translate(en, "safetyGuide.meta.description", { hotel: hotel.name }).trim();
-  const seoTitle = `${title} | Funjet`;
+  const seoTitle = `${title} | Mercatrip`;
   const seoDescription = description.endsWith(".") ? description : `${description}.`;
   const canonical = buildSafetyGuideUrl(en, baseSlug);
   const languages = {
@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: "en_US",
       images: [{ url: imageUrl }]

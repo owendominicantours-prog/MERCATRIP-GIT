@@ -47,7 +47,7 @@ export async function buildGoldenTransferPageMetadata(goldSlug: string, locale: 
     : `${BASE_URL}${landing.heroImage.startsWith("/") ? landing.heroImage : `/${landing.heroImage}`}`;
 
   return {
-    title: `${title} | Funjet`,
+    title: `${title} | Mercatrip`,
     description,
     keywords: [keyword, "punta cana airport transfer", landing.hotelName, "PUJ transfer"],
     alternates: {

@@ -20,6 +20,15 @@ import { FUNJET_URL } from "@/lib/seo";
 import { ensureLeadingCapital } from "@/lib/text-format";
 import { getActiveOfferPriceMapForTours } from "@/lib/offerPricing";
 import { localizedCountryName, localizedDestinationName, localizedLocationText } from "@/lib/localizedPlaces";
+import {
+  STATIC_COUNTRIES,
+  STATIC_DESTINATIONS,
+  getStaticTours,
+  getStaticTourShortDescription,
+  getStaticTourTitle,
+  type StaticTour
+} from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const parseDurationMeta = (value?: string | null) => {
   if (!value) return null;
@@ -244,24 +253,24 @@ const buildScopedToursCopy = ({
       title: destinationName ? `Tours and activities in ${destinationName}` : `${countryName} tours and activities`,
       description: destinationName
         ? `Compare curated experiences in ${destinationName} with clear prices, verified operators, and support before you book.`
-        : `Explore tours across ${countryName} with clear pricing, practical details, and Funjet support from planning to confirmation.`,
+        : `Explore tours across ${countryName} with clear pricing, practical details, and Mercatrip support from planning to confirmation.`,
       seoTitle: destinationName ? `Book verified tours in ${destinationName}` : `Verified tours and excursions in ${countryName}`,
       seoBody1: `Compare real activities in ${placeName} with prices, duration, languages, pickup details, and booking conditions in one place.`,
       seoBody2: "Each experience is reviewed so travelers can understand what is included, where it starts, and what happens after booking.",
       seoBody3: `Use filters to find adventure, culture, food, private options, family-friendly plans, or short activities in ${placeName}.`,
-      seoBody4: "Funjet keeps the booking flow clear: visible prices, useful logistics, and support if plans change.",
+      seoBody4: "Mercatrip keeps the booking flow clear: visible prices, useful logistics, and support if plans change.",
       seoBody5: `This page is focused on ${placeName}, so results and destination suggestions stay aligned with the trip you are planning.`,
       listItem2: `${placeName} activities with clear pricing`,
       longformTitle: `Plan tours in ${placeName} with less friction`,
       longformBody1: `Travelers looking at ${placeName} need more than a catalog. They need to know which tour fits their schedule, who operates it, what is included, and how the reservation is confirmed.`,
-      longformBody2: "That is why Funjet keeps every product structured with price, duration, pickup, meeting point, cancellation policy, and support details.",
+      longformBody2: "That is why Mercatrip keeps every product structured with price, duration, pickup, meeting point, cancellation policy, and support details.",
       longformBody3: `You can compare options, save time, and choose experiences in ${placeName} without jumping between unrelated destinations.`,
       guideTitle: `How to choose an experience in ${placeName}`,
       guideBody1: "Start with the time you have available, then compare duration, pickup, and physical level before choosing the lowest price.",
       guideBody2: "For families or groups, check language, capacity, and whether the activity is private or shared.",
       guideBody3: `For a better trip in ${placeName}, combine one signature attraction with one relaxed local experience.`,
       destinationsHeading: destinationName ? `More zones near ${countryName}` : `Popular zones in ${countryName}`,
-      destinationsFooter: `These destinations are connected to active Funjet tour pages for ${countryName}. Choose a zone to narrow your results.`
+      destinationsFooter: `These destinations are connected to active Mercatrip tour pages for ${countryName}. Choose a zone to narrow your results.`
     };
   }
 
@@ -271,24 +280,24 @@ const buildScopedToursCopy = ({
       title: destinationName ? `Tours et activites a ${destinationName}` : `Tours et activites en ${countryName}`,
       description: destinationName
         ? `Comparez des experiences selectionnees a ${destinationName} avec prix clairs, operateurs verifies et support avant reservation.`
-        : `Explorez des tours en ${countryName} avec prix clairs, details pratiques et support Funjet jusqu'a la confirmation.`,
+        : `Explorez des tours en ${countryName} avec prix clairs, details pratiques et support Mercatrip jusqu'a la confirmation.`,
       seoTitle: destinationName ? `Reserver des tours verifies a ${destinationName}` : `Tours et excursions verifies en ${countryName}`,
       seoBody1: `Comparez des activites reelles a ${placeName} avec prix, duree, langues, prise en charge et conditions de reservation.`,
       seoBody2: "Chaque experience est organisee pour comprendre ce qui est inclus, ou elle commence et ce qui se passe apres la reservation.",
       seoBody3: `Utilisez les filtres pour trouver aventure, culture, gastronomie, options privees, plans famille ou activites courtes a ${placeName}.`,
-      seoBody4: "Funjet garde un parcours clair: prix visibles, logistique utile et support si votre plan change.",
+      seoBody4: "Mercatrip garde un parcours clair: prix visibles, logistique utile et support si votre plan change.",
       seoBody5: `Cette page est centree sur ${placeName}; les resultats et suggestions restent donc alignes avec votre voyage.`,
       listItem2: `Activites a ${placeName} avec prix clairs`,
       longformTitle: `Planifier des tours a ${placeName} sans friction`,
       longformBody1: `Les voyageurs qui recherchent ${placeName} ont besoin de plus qu'un catalogue: horaire, operateur, inclusions et confirmation doivent etre clairs.`,
-      longformBody2: "Funjet structure chaque produit avec prix, duree, prise en charge, point de rencontre, politique d'annulation et support.",
+      longformBody2: "Mercatrip structure chaque produit avec prix, duree, prise en charge, point de rencontre, politique d'annulation et support.",
       longformBody3: `Vous pouvez comparer et choisir des experiences a ${placeName} sans passer par des destinations qui ne concernent pas votre voyage.`,
       guideTitle: `Comment choisir une experience a ${placeName}`,
       guideBody1: "Commencez par le temps disponible, puis comparez duree, prise en charge et niveau d'effort.",
       guideBody2: "Pour familles ou groupes, verifiez langue, capacite et si l'activite est privee ou partagee.",
       guideBody3: `Pour un meilleur voyage a ${placeName}, combinez une attraction principale avec une experience locale plus calme.`,
       destinationsHeading: destinationName ? `Autres zones en ${countryName}` : `Zones populaires en ${countryName}`,
-      destinationsFooter: `Ces destinations sont reliees aux pages de tours actives de Funjet en ${countryName}.`
+      destinationsFooter: `Ces destinations sont reliees aux pages de tours actives de Mercatrip en ${countryName}.`
     };
   }
 
@@ -297,45 +306,94 @@ const buildScopedToursCopy = ({
     title: destinationName ? `Tours y actividades en ${destinationName}` : `Tours y actividades en ${countryName}`,
     description: destinationName
       ? `Compara experiencias seleccionadas en ${destinationName} con precios claros, operadores verificados y soporte antes de reservar.`
-      : `Explora tours en ${countryName} con precios claros, detalles utiles y soporte Funjet desde la planificacion hasta la confirmacion.`,
+      : `Explora tours en ${countryName} con precios claros, detalles utiles y soporte Mercatrip desde la planificacion hasta la confirmacion.`,
     seoTitle: destinationName ? `Reserva tours verificados en ${destinationName}` : `Tours y excursiones verificadas en ${countryName}`,
     seoBody1: `Compara actividades reales en ${placeName} con precio, duracion, idiomas, recogida y condiciones de reserva en un solo lugar.`,
     seoBody2: "Cada experiencia esta organizada para que entiendas que incluye, donde inicia y que pasa despues de reservar.",
     seoBody3: `Usa los filtros para encontrar aventura, cultura, gastronomia, opciones privadas, planes familiares o actividades cortas en ${placeName}.`,
-    seoBody4: "Funjet mantiene el proceso claro: precios visibles, logistica util y soporte si tus planes cambian.",
+    seoBody4: "Mercatrip mantiene el proceso claro: precios visibles, logistica util y soporte si tus planes cambian.",
     seoBody5: `Esta pagina esta enfocada en ${placeName}, por eso los resultados y sugerencias se mantienen alineados con tu viaje.`,
     listItem2: `Actividades en ${placeName} con precios claros`,
     longformTitle: `Planifica tours en ${placeName} sin perder tiempo`,
     longformBody1: `Cuando un viajero busca ${placeName}, necesita mas que una lista de tours. Necesita saber cual encaja con su horario, quien lo opera, que incluye y como se confirma la reserva.`,
-    longformBody2: "Por eso Funjet organiza cada producto con precio, duracion, recogida, punto de encuentro, politica de cancelacion y soporte.",
+    longformBody2: "Por eso Mercatrip organiza cada producto con precio, duracion, recogida, punto de encuentro, politica de cancelacion y soporte.",
     longformBody3: `Asi puedes comparar opciones y elegir experiencias en ${placeName} sin mezclar resultados de destinos que no forman parte de tu viaje.`,
     guideTitle: `Como elegir una experiencia en ${placeName}`,
     guideBody1: "Empieza por el tiempo disponible, luego compara duracion, recogida y nivel fisico antes de elegir solo por precio.",
     guideBody2: "Para familias o grupos, revisa idioma, capacidad y si la actividad es privada o compartida.",
     guideBody3: `Para un viaje mas completo en ${placeName}, combina una atraccion principal con una experiencia local relajada.`,
     destinationsHeading: destinationName ? `Mas zonas en ${countryName}` : `Zonas populares en ${countryName}`,
-    destinationsFooter: `Estos destinos estan conectados a paginas activas de tours de Funjet en ${countryName}. Elige una zona para ajustar tus resultados.`
+    destinationsFooter: `Estos destinos estan conectados a paginas activas de tours de Mercatrip en ${countryName}. Elige una zona para ajustar tus resultados.`
   };
 };
 
-type TourWithDeparture = Prisma.TourGetPayload<{
-  include: {
-    departureDestination: {
-      include: { country: true };
-    };
-    country: true;
-    destination: true;
-    microZone: true;
-    translations: {
-      select: {
-        locale: true;
-        title: true;
-        shortDescription: true;
-        description: true;
-      };
-    };
-  };
-}>;
+type TourWithDeparture = {
+  id: string;
+  slug: string;
+  title: string;
+  price: number;
+  shortDescription?: string | null;
+  heroImage?: string | null;
+  gallery?: string | null;
+  location?: string | null;
+  language?: string | null;
+  duration?: string | null;
+  capacity?: number | null;
+  category?: string | null;
+  departureDestination?: {
+    name: string;
+    slug: string;
+    country: { name: string; slug: string };
+  } | null;
+  country?: { name: string; slug: string } | null;
+  destination?: { name: string; slug: string } | null;
+  microZone?: { name: string; slug: string } | null;
+  translations?: {
+    locale?: string;
+    title?: string | null;
+    shortDescription?: string | null;
+    description?: string | null;
+  }[];
+};
+
+const staticCountryOptions = (locale: Locale): CountryOption[] =>
+  STATIC_COUNTRIES.map((country) => normalizeCountryOption({ name: country.name, slug: country.slug }, locale));
+
+const staticDestinationOptions = (locale: Locale): DestinationOption[] =>
+  STATIC_DESTINATIONS.map((destination) =>
+    normalizeDestinationOption(
+      {
+        name: destination.name,
+        slug: destination.slug,
+        country: { name: destination.countryName, slug: destination.countrySlug }
+      },
+      locale
+    )
+  );
+
+const mapStaticTourToListItem = (tour: StaticTour, locale: Locale): TourWithDeparture => ({
+  id: tour.id,
+  slug: tour.slug,
+  title: getStaticTourTitle(tour, locale),
+  price: tour.price,
+  shortDescription: getStaticTourShortDescription(tour, locale),
+  heroImage: tour.heroImage,
+  gallery: JSON.stringify(tour.gallery),
+  location: tour.location,
+  language: tour.language,
+  duration: tour.duration,
+  capacity: tour.capacity ?? null,
+  category: tour.category,
+  departureDestination: {
+    name: tour.destinationName,
+    slug: tour.destinationSlug,
+    country: { name: tour.countryName, slug: tour.countrySlug }
+  },
+  country: { name: tour.countryName, slug: tour.countrySlug },
+  destination: { name: tour.destinationName, slug: tour.destinationSlug },
+  microZone: null,
+  translations: []
+});
 
 export default async function PublicToursPage({ searchParams, locale }: Props) {
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
@@ -354,63 +412,75 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
   const sosuaPartyBoatHref = tourHref("party-boat-sosua");
 
   let countries: CountryOption[] = [];
-  try {
-    countries = await prisma.country.findMany({
-      where: {
-        OR: [
-          { tours: { some: PUBLIC_TOUR_OPTION_WHERE } },
-          { destinations: { some: { departureTours: { some: PUBLIC_TOUR_OPTION_WHERE } } } }
-        ]
-      },
-      select: { name: true, slug: true }
-    });
-  } catch (error) {
-    logPrismaError("loading countries", error);
+  if (!USE_PUBLIC_STATIC_CATALOG) {
+    try {
+      countries = await prisma.country.findMany({
+        where: {
+          OR: [
+            { tours: { some: PUBLIC_TOUR_OPTION_WHERE } },
+            { destinations: { some: { departureTours: { some: PUBLIC_TOUR_OPTION_WHERE } } } }
+          ]
+        },
+        select: { name: true, slug: true }
+      });
+    } catch (error) {
+      logPrismaError("loading countries", error);
+    }
   }
+  if (!countries.length) countries = staticCountryOptions(locale);
   countries = dedupeBySlug(countries.map((country) => normalizeCountryOption(country, locale))).sort((a, b) =>
     a.name.localeCompare(b.name)
   );
 
   let destinations: DestinationOption[] = [];
-  try {
-    destinations = await prisma.destination.findMany({
-      where: {
-        departureTours: {
-          some: PUBLIC_TOUR_OPTION_WHERE
+  if (!USE_PUBLIC_STATIC_CATALOG) {
+    try {
+      destinations = await prisma.destination.findMany({
+        where: {
+          departureTours: {
+            some: PUBLIC_TOUR_OPTION_WHERE
+          }
+        },
+        select: {
+          name: true,
+          slug: true,
+          country: { select: { slug: true, name: true } }
         }
-      },
-      select: {
-        name: true,
-        slug: true,
-        country: { select: { slug: true, name: true } }
-      }
-    });
-  } catch (error) {
-    logPrismaError("loading destinations", error);
+      });
+    } catch (error) {
+      logPrismaError("loading destinations", error);
+    }
   }
+  if (!destinations.length) destinations = staticDestinationOptions(locale);
   destinations = dedupeDestinations(destinations.map((destination) => normalizeDestinationOption(destination, locale))).sort(
     (a, b) => a.name.localeCompare(b.name)
   );
 
   let languagesRaw: TourLanguageRow[] = [];
-  try {
-    languagesRaw = await prisma.tour.findMany({
-      where: PUBLIC_TOUR_OPTION_WHERE,
-      select: { language: true }
-    });
-  } catch (error) {
-    logPrismaError("loading languages", error);
+  if (!USE_PUBLIC_STATIC_CATALOG) {
+    try {
+      languagesRaw = await prisma.tour.findMany({
+        where: PUBLIC_TOUR_OPTION_WHERE,
+        select: { language: true }
+      });
+    } catch (error) {
+      logPrismaError("loading languages", error);
+    }
   }
+  if (!languagesRaw.length) languagesRaw = getStaticTours().map((tour) => ({ language: tour.language }));
 
   let durationsRaw: TourDurationRow[] = [];
-  try {
-    durationsRaw = await prisma.tour.findMany({
-      where: PUBLIC_TOUR_OPTION_WHERE,
-      select: { duration: true }
-    });
-  } catch (error) {
-    logPrismaError("loading durations", error);
+  if (!USE_PUBLIC_STATIC_CATALOG) {
+    try {
+      durationsRaw = await prisma.tour.findMany({
+        where: PUBLIC_TOUR_OPTION_WHERE,
+        select: { duration: true }
+      });
+    } catch (error) {
+      logPrismaError("loading durations", error);
+    }
   }
+  if (!durationsRaw.length) durationsRaw = getStaticTours().map((tour) => ({ duration: tour.duration }));
 
   const uniqueLanguages = Array.from(new Set(languagesRaw.map((entry) => entry.language).filter(Boolean)));
   const t = (key: TranslationKey, replacements?: Parameters<typeof translate>[2]) =>
@@ -418,9 +488,9 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
   const durationOptions = buildDurationOptions(durationsRaw.map((entry) => entry.duration), locale, t);
   const durationLabelLookup = new Map(durationOptions.map((option) => [option.value, option.label]));
 
-  const session = await getServerSession(authOptions);
+  const session = USE_PUBLIC_STATIC_CATALOG ? null : await getServerSession(authOptions).catch(() => null);
   const userId = (session?.user as { id?: string } | null)?.id ?? null;
-  const preference = userId
+  const preference = !USE_PUBLIC_STATIC_CATALOG && userId
     ? await prisma.customerPreference.findUnique({
         where: { userId },
         select: {
@@ -461,32 +531,46 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
   }
 
   let tours: TourWithDeparture[] = [];
-  try {
-    tours = await prisma.tour.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      include: {
-        departureDestination: {
-          include: { country: true }
-        },
-        country: true,
-        destination: true,
-        microZone: true,
-        translations: {
-          where: { locale },
-          select: {
-            locale: true,
-            title: true,
-            shortDescription: true,
-            description: true
+  if (!USE_PUBLIC_STATIC_CATALOG) {
+    try {
+      tours = (await prisma.tour.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        include: {
+          departureDestination: {
+            include: { country: true }
+          },
+          country: true,
+          destination: true,
+          microZone: true,
+          translations: {
+            where: { locale },
+            select: {
+              locale: true,
+              title: true,
+              shortDescription: true,
+              description: true
+            }
           }
-        }
-      },
-      take: 24
-    });
-  } catch (error) {
-    logPrismaError("loading tours", error);
-    console.error("Tour query failed", { where, error });
+        },
+        take: 24
+      })) as TourWithDeparture[];
+    } catch (error) {
+      logPrismaError("loading tours", error);
+      console.error("Tour query failed", { where, error });
+    }
+  }
+  if (!tours.length) {
+    tours = getStaticTours({
+      country: params.country,
+      destination: params.destination,
+      language: params.language,
+      duration: params.duration,
+      minPrice: params.minPrice,
+      maxPrice: params.maxPrice
+    })
+      .slice(0, 24)
+      .map((tour) => mapStaticTourToListItem(tour, locale));
   }
 
   const activeCountrySlug = params.country ? canonicalizeCountrySlug(params.country) : null;
@@ -545,10 +629,14 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
 
   const pluralSuffix = tours.length === 1 ? "" : "s";
   const resultsLabel = t("tours.results.count", { count: tours.length, plural: pluralSuffix });
-  const reviewSummary = await getTourReviewSummaryForTours(tours.map((tour) => tour.id));
-  const offerPriceMap = await getActiveOfferPriceMapForTours(
-    tours.map((tour) => ({ id: tour.id, price: tour.price }))
-  );
+  const reviewSummary = USE_PUBLIC_STATIC_CATALOG
+    ? {}
+    : await getTourReviewSummaryForTours(tours.map((tour) => tour.id)).catch(() => ({}));
+  const offerPriceMap = USE_PUBLIC_STATIC_CATALOG
+    ? new Map()
+    : await getActiveOfferPriceMapForTours(
+        tours.map((tour) => ({ id: tour.id, price: tour.price }))
+      ).catch(() => new Map());
   const toursSorted = tours
     .map((tour, index) => ({ tour, index }))
     .sort((a, b) => {
@@ -600,20 +688,23 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
     <div className="travel-surface pb-16">
       <StructuredData data={itemListSchema} />
       <StructuredData data={breadcrumbSchema} />
-      <section className="border-b border-slate-200 bg-gradient-to-br from-white via-slate-50 to-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-slate-500">
+      <section className="relative overflow-hidden bg-[#eefafa]">
+        <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" aria-hidden />
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-stretch">
+          <div className="relative overflow-hidden rounded-[30px] bg-brand p-7 text-white shadow-[0_24px_70px_rgba(0,61,82,0.22)] md:p-9">
+            <p className="text-xs font-black uppercase tracking-[0.34em] text-brand-soft">
               {scopedCopy?.tagline ?? t("tours.header.tagline")}
             </p>
-            <h1 className="text-3xl font-semibold text-slate-900 md:text-4xl">
+            <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight md:text-5xl">
               {scopedCopy?.title ?? t("tours.header.title")}
             </h1>
-            <p className="text-base text-slate-600">{scopedCopy?.description ?? t("tours.header.description")}</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-white/80">
+              {scopedCopy?.description ?? t("tours.header.description")}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={showPuntaCanaLinks ? puntaCanaHubHref : toursHubPath}
-                className="rounded-full bg-brand px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-sm shadow-brand/30"
+                className="rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-brand shadow-sm transition hover:bg-[#eefafa]"
               >
                 {showPuntaCanaLinks
                   ? t("tours.puntaCanaHub.cta")
@@ -625,32 +716,60 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
               </Link>
               <Link
                 href={transfersHubHref}
-                className="rounded-full border border-slate-300 px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 transition hover:border-slate-400"
+                className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white transition hover:bg-white/20"
               >
                 {locale === "es" ? "Traslados" : locale === "en" ? "Transfers" : "Transferts"}
               </Link>
               <Link
                 href={hotelsHubHref}
-                className="rounded-full border border-slate-300 px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700 transition hover:border-slate-400"
+                className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white transition hover:bg-white/20"
               >
                 {locale === "es" ? "Hoteles" : "Hotels"}
               </Link>
               {showPuntaCanaLinks ? (
                 <Link
                   href={premiumTransferHref}
-                  className="rounded-full border border-amber-300 bg-amber-50 px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 transition hover:bg-amber-100"
+                  className="rounded-full bg-[#f4a51c] px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-[#1f2937] transition hover:bg-[#ffbd45]"
                 >
                   {locale === "es" ? "Transfer VIP" : locale === "en" ? "VIP Transfer" : "Transfert VIP"}
                 </Link>
               ) : null}
               <Link
                 href={proDiscoveryToursHref}
-                className="rounded-full border border-sky-300 bg-sky-50 px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-800 transition hover:bg-sky-100"
+                className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white transition hover:bg-white/20"
               >
-                {locale === "es" ? "Comparar en ProDiscovery" : locale === "fr" ? "Comparer dans ProDiscovery" : "Compare on ProDiscovery"}
+                {locale === "es" ? "Planificador Mercatrip" : locale === "fr" ? "Planificateur Mercatrip" : "Mercatrip planner"}
               </Link>
             </div>
-            <TrustBadges locale={locale} compact className="pt-2" />
+            <TrustBadges locale={locale} compact className="pt-5 [&_a]:bg-white/95" />
+          </div>
+
+          <div className="relative min-h-[320px] overflow-hidden rounded-[30px] bg-brand shadow-[0_24px_70px_rgba(0,61,82,0.18)]">
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: "url('/mercatrip/hero-catamaran.webp')" }}
+              aria-hidden
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,43,58,0.08),rgba(0,61,82,0.88))]" aria-hidden />
+            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+              <p className="text-xs font-black uppercase tracking-[0.28em] text-brand-soft">
+                {locale === "es" ? "Experiencias reales" : locale === "fr" ? "Experiences reelles" : "Real experiences"}
+              </p>
+              <h2 className="mt-3 text-2xl font-black leading-tight">
+                {locale === "es"
+                  ? "Tours de playa, aventura y cultura con salida coordinada"
+                  : locale === "fr"
+                    ? "Excursions plage, aventure et culture avec depart coordonne"
+                    : "Beach, adventure, and culture tours with coordinated pickup"}
+              </h2>
+              <div className="mt-5 grid grid-cols-3 gap-2 text-center">
+                {["Saona", "Buggy", "Catamaran"].map((item) => (
+                  <span key={item} className="rounded-2xl border border-white/20 bg-white/10 px-2 py-3 text-xs font-black uppercase tracking-[0.12em] backdrop-blur">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -685,7 +804,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
               <div className="flex flex-wrap items-center justify-between gap-2 text-slate-600">
                 {featureKeys.map((key) => (
                   <span key={key} className="flex items-center gap-2">
-                    <span className="text-emerald-500">✅</span>
+                    <span className="text-brand">✓</span>
                     {t(key)}
                   </span>
                 ))}
@@ -731,7 +850,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                   <select
                     name="sort"
                     defaultValue={sort}
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-sky-400 focus:bg-white"
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-soft focus:bg-white"
                   >
                     <option value="popular">{locale === "es" ? "Más reservados" : locale === "fr" ? "Plus reserves" : "Most booked"}</option>
                     <option value="price-low">{locale === "es" ? "Precio más bajo" : locale === "fr" ? "Prix le plus bas" : "Lowest price"}</option>
@@ -794,7 +913,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                             ? localizedDestinationName(tour.departureDestination, locale)
                             : localizedLocationText(tour.location, locale)}
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-600">
+                        <span className="rounded-full bg-[#e8fbfb] px-2 py-0.5 text-brand">
                           {verifiedText}
                         </span>
                       </div>
@@ -802,11 +921,11 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-sm font-semibold text-slate-900">
                           {fromLabel}{" "}
-                          <span className={`text-base font-black ${hasDiscount ? "text-emerald-600" : "text-indigo-600"}`}>
+                          <span className="text-base font-black text-brand">
                             ${effectivePrice.toFixed(0)}
                           </span>
                           {hasDiscount && (
-                            <span className="ml-2 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
+                            <span className="ml-2 rounded-full border border-[#bdecef] bg-[#e8fbfb] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand">
                               {discountLabel}
                             </span>
                           )}
@@ -889,8 +1008,8 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                     </ul>
                   </div>
                   {showPuntaCanaLinks ? (
-                    <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-700">
+                    <div className="mt-4 rounded-xl border border-[#bdecef] bg-[#e8fbfb] p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand">
                       {locale === "es"
                         ? "Recomendado en costa norte"
                         : locale === "en"
@@ -899,7 +1018,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                     </p>
                     <Link
                       href={sosuaPartyBoatHref}
-                      className="mt-2 inline-block text-sm font-semibold text-emerald-800 underline underline-offset-2"
+                      className="mt-2 inline-block text-sm font-semibold text-brand underline underline-offset-2"
                     >
                       {locale === "es"
                         ? "Sosua Party Boat: precios, open bar y opcion privada"
@@ -971,7 +1090,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
               <Link
                 key={dest.slug}
                 href={`${locale === "es" ? "" : `/${locale}`}/destinations/${dest.country.slug}/${dest.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-sky-500 hover:bg-white"
+                className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:border-brand-soft hover:bg-white"
               >
                 <div className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
                   {locale === "es" ? "Desde" : locale === "fr" ? "Depuis" : "From"} {dest.country.name}
@@ -984,7 +1103,7 @@ export default async function PublicToursPage({ searchParams, locale }: Props) {
                       ? "Explorez les excursions et experiences liees a cette zone."
                       : "Explore tours and experiences connected to this area."}
                 </p>
-                <span className="mt-4 inline-flex items-center text-sm font-semibold text-sky-600">
+                <span className="mt-4 inline-flex items-center text-sm font-semibold text-brand">
                   {locale === "es" ? "Ver tours" : locale === "fr" ? "Voir les excursions" : "See tours"}
                 </span>
               </Link>

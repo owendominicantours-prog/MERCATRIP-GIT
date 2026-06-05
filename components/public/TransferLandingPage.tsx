@@ -26,14 +26,15 @@ import { getPriceValidUntil, FUNJET_LOCALBUSINESS, FUNJET_URL, SAME_AS_URLS } fr
 import { isIndexableTransferVariant } from "@/lib/seo-index-policy";
 import { applyTransferSchemaOverride, getTransferSchemaOverride } from "@/lib/schemaManager";
 import { getApprovedTransferReviewsForLanding, getTransferReviewSummaryForLanding } from "@/lib/transferReviews";
+import { getStaticTours, getStaticTourShortDescription, getStaticTourTitle } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const DEFAULT_AIRPORT_SLUG = "puj-airport";
 const DEFAULT_AIRPORT_NAME = "Punta Cana International Airport (PUJ)";
 const BASE_URL = "https://funjet.tours";
 const FALLBACK_PRICE = 44;
 const FALLBACK_HERO_IMAGE = "/transfer/mini van.png";
-const TRANSFER_HEADER_BANNER =
-  "https://cfplxlfjp1i96vih.public.blob.vercel-storage.com/transfer/banner%20%20%20%20transfer.jpeg";
+const TRANSFER_HEADER_BANNER = "/mercatrip/hero-transfer.webp";
 const DEFAULT_ORIGIN_LABELS: Record<Locale, string> = {
   es: "Aeropuerto de Punta Cana (PUJ)",
   en: "Punta Cana Airport (PUJ)",
@@ -110,6 +111,16 @@ export const resolveLocationByAlias = async (
   rawSlug: string,
   expectedType?: TransferLocationType
 ): Promise<TransferLocationLite | null> => {
+  if (USE_PUBLIC_STATIC_CATALOG) {
+    return {
+      id: `static-transfer-location-${normalizeLoose(rawSlug)}`,
+      slug: normalizeLoose(rawSlug),
+      name: rawSlug === DEFAULT_AIRPORT_SLUG || looksLikeAirportSlug(rawSlug) ? DEFAULT_AIRPORT_NAME : humanizeSlug(rawSlug),
+      type: expectedType ?? (looksLikeAirportSlug(rawSlug) ? TransferLocationType.AIRPORT : TransferLocationType.HOTEL),
+      zoneId: `static-zone-${normalizeLoose(rawSlug)}`
+    };
+  }
+
   const aliases = buildSlugAliases(rawSlug);
   for (const alias of aliases) {
     const exact = await prisma.transferLocation.findUnique({
@@ -192,7 +203,7 @@ const buildFallbackLanding = ({
         answer: "Mantenemos comunicacion continua por WhatsApp y confirmamos el pickup antes de tu llegada."
       }
     ],
-    seoTitle: `Transfer privado ${originName} a ${destinationName} | Funjet`,
+    seoTitle: `Transfer privado ${originName} a ${destinationName} | Mercatrip`,
     metaDescription: `Servicio premium desde ${originName} hasta ${destinationName} con chofer bilingue y confirmacion inmediata.`,
     keywords: [
       `${originName} ${destinationName} transfer`,
@@ -690,7 +701,7 @@ export async function buildTransferMetadata(landingSlug: string, locale: Locale)
         title: seoTitle,
         description: seoDescription,
         url: canonical,
-        siteName: "Funjet",
+        siteName: "Mercatrip",
         type: "website",
         locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
         images: [
@@ -716,7 +727,7 @@ export async function buildTransferMetadata(landingSlug: string, locale: Locale)
   const canonicalTargetSlug = canIndexVariant ? landing.landingSlug : parsedSlug.baseSlug;
   const canonical = buildCanonical(canonicalTargetSlug, locale);
   const marketTitles = buildMarketTransferTitles(locale, landing.hotelName);
-  const seoTitle = ensureLeadingCapital(`${marketTitles.seoTitle} | Funjet`);
+  const seoTitle = ensureLeadingCapital(`${marketTitles.seoTitle} | Mercatrip`);
   const rawDescription = ensureMetaDescription(localized.metaDescription, locale, landing.hotelName);
   const seoDescription = rawDescription.endsWith(".") ? rawDescription : `${rawDescription}.`;
   const imageUrl = encodeURI(`${BASE_URL}${localized.heroImage}`);
@@ -740,7 +751,7 @@ export async function buildTransferMetadata(landingSlug: string, locale: Locale)
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
       images: [
@@ -999,7 +1010,7 @@ export async function TransferLandingPage({
       },
       provider: {
         "@type": "TravelAgency",
-        name: "Funjet",
+        name: "Mercatrip",
         url: BASE_URL,
         logo: `${BASE_URL}/icon.png`
       },
@@ -1085,7 +1096,7 @@ export async function TransferLandingPage({
         "@type": "WebSite",
         "@id": `${BASE_URL}/#website`,
         url: BASE_URL,
-        name: "Funjet"
+        name: "Mercatrip"
       },
       about: {
         "@id": `${genericCanonical}#service`
@@ -1311,56 +1322,75 @@ export async function TransferLandingPage({
   );
 
   const priceValidUntil = getPriceValidUntil();
-  const hotelLocation = await prisma.location.findUnique({
-    where: { slug: landing.hotelSlug },
-    select: {
-      countryId: true,
-      destinationId: true,
-      microZoneId: true
-    }
-  });
+  const hotelLocation = USE_PUBLIC_STATIC_CATALOG
+    ? null
+    : await prisma.location.findUnique({
+        where: { slug: landing.hotelSlug },
+        select: {
+          countryId: true,
+          destinationId: true,
+          microZoneId: true
+        }
+      }).catch(() => null);
 
   const countryId = hotelLocation?.countryId ?? "RD";
-  const recommendedTours = await prisma.tour.findMany({
-    where: {
-      status: "published",
-      slug: { not: "transfer-privado-funjet" },
-      OR: [
-        ...(hotelLocation?.microZoneId ? [{ countryId, microZoneId: hotelLocation.microZoneId }] : []),
-        ...(hotelLocation?.destinationId ? [{ countryId, destinationId: hotelLocation.destinationId }] : []),
-        { countryId }
-      ]
-    },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      shortDescription: true,
-      duration: true,
-      price: true,
-      heroImage: true,
-      gallery: true,
-      featured: true,
-      translations: {
-        where: { locale },
+  const recommendedTours = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticTours({ country: "dominican-republic" })
+        .slice(0, 6)
+        .map((tour) => ({
+          id: tour.id,
+          slug: tour.slug,
+          title: getStaticTourTitle(tour, locale),
+          shortDescription: getStaticTourShortDescription(tour, locale),
+          duration: tour.duration,
+          price: tour.price,
+          heroImage: tour.heroImage,
+          gallery: JSON.stringify(tour.gallery),
+          featured: tour.featured ?? false,
+          translations: []
+        }))
+    : await prisma.tour.findMany({
+        where: {
+          status: "published",
+          slug: { not: "transfer-privado-funjet" },
+          OR: [
+            ...(hotelLocation?.microZoneId ? [{ countryId, microZoneId: hotelLocation.microZoneId }] : []),
+            ...(hotelLocation?.destinationId ? [{ countryId, destinationId: hotelLocation.destinationId }] : []),
+            { countryId }
+          ]
+        },
         select: {
+          id: true,
+          slug: true,
           title: true,
-          shortDescription: true
-        }
-      }
-    },
-    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
-    take: 6
-  });
-  const [approvedTransferReviews, transferReviewSummary] = await Promise.all([
-    getApprovedTransferReviewsForLanding(landing.landingSlug, 28),
-    getTransferReviewSummaryForLanding(landing.landingSlug)
-  ]);
+          shortDescription: true,
+          duration: true,
+          price: true,
+          heroImage: true,
+          gallery: true,
+          featured: true,
+          translations: {
+            where: { locale },
+            select: {
+              title: true,
+              shortDescription: true
+            }
+          }
+        },
+        orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+        take: 6
+      }).catch(() => []);
+  const [approvedTransferReviews, transferReviewSummary] = USE_PUBLIC_STATIC_CATALOG
+    ? [[], { count: 0, average: 0 }] as const
+    : await Promise.all([
+        getApprovedTransferReviewsForLanding(landing.landingSlug, 28),
+        getTransferReviewSummaryForLanding(landing.landingSlug)
+      ]).catch(() => [[], { count: 0, average: 0 }] as const);
   const totalApprovedTransferReviews = transferReviewSummary.count;
   const initialVisibleTransferReviews = 7;
   const transferReviewAverage = Math.round(transferReviewSummary.average * 10) / 10;
   const canonicalUrl = buildCanonical(landing.landingSlug, locale);
-  const primaryImageUrl = TRANSFER_HEADER_BANNER;
+  const primaryImageUrl = toAbsoluteImageUrl(TRANSFER_HEADER_BANNER);
   const transferArea = detectTransferArea(landing.hotelSlug, localizedLanding.hotelName, locale);
   const travelerProfile = detectTransferProfile(landing.hotelSlug, localizedLanding.hotelName);
   const marketAlternateNames = buildMarketTransferAlternateNames(locale, localizedLanding.hotelName, originLabel, marketTitles.heroTitle);
@@ -1400,7 +1430,7 @@ export async function TransferLandingPage({
     provider: {
       "@type": "TravelAgency",
       "@id": `${FUNJET_URL}#organization`,
-      name: "Funjet",
+      name: "Mercatrip",
       url: BASE_URL,
       logo: `${BASE_URL}/icon.png`,
       sameAs: SAME_AS_URLS
@@ -1496,7 +1526,7 @@ export async function TransferLandingPage({
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     "@id": `${FUNJET_URL}#organization`,
-    name: "Funjet",
+    name: "Mercatrip",
     url: BASE_URL,
     logo: `${BASE_URL}/icon.png`,
     image: [toAbsoluteImageUrl(localizedLanding.heroImage)],
@@ -1513,7 +1543,7 @@ export async function TransferLandingPage({
     "@type": "WebPage",
     "@id": `${canonicalUrl}#webpage`,
     url: canonicalUrl,
-    name: ensureLeadingCapital(`${marketTitles.seoTitle} | Funjet`),
+    name: ensureLeadingCapital(`${marketTitles.seoTitle} | Mercatrip`),
     alternateName: marketAlternateNames,
     description: localizedLanding.metaDescription,
     inLanguage: locale,
@@ -1521,7 +1551,7 @@ export async function TransferLandingPage({
       "@type": "WebSite",
       "@id": `${FUNJET_URL}#website`,
       url: BASE_URL,
-      name: "Funjet"
+      name: "Mercatrip"
     },
     about: { "@id": `${canonicalUrl}#service` },
     primaryImageOfPage: { "@id": `${canonicalUrl}#image` },
@@ -1601,14 +1631,14 @@ export async function TransferLandingPage({
   });
 
   return (
-    <main className="bg-white">
+    <main className="bg-[#eefafa]">
       <LandingViewTracker landingSlug={landing.landingSlug} />
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#ecfdf5_0%,#ffffff_42%,#f0fdf4_100%)]">
-        <div className="absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),transparent_60%)]" />
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#eefafa_0%,#ffffff_44%,#f7fbfb_100%)]">
+        <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1.05fr,0.95fr] lg:py-16">
           <div className="space-y-6">
             <div className="space-y-4">
-              <p className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.34em] text-emerald-700">
+              <p className="inline-flex rounded-full border border-[#bdecef] bg-[#e8fbfb] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.34em] text-brand">
                 {t("transferLanding.hero.label")}
               </p>
               <h1 className="max-w-3xl text-4xl font-black leading-[1.02] text-slate-950 md:text-5xl">
@@ -1619,13 +1649,13 @@ export async function TransferLandingPage({
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-[24px] border border-emerald-100 bg-white/90 p-4 shadow-sm">
+              <div className="rounded-[24px] border border-[#d6ecee] bg-white/90 p-4 shadow-sm">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-700">
                   {locale === "es" ? "Precio desde" : locale === "fr" ? "Prix des" : "Price from"}
                 </p>
                 <p className="mt-2 text-2xl font-black text-slate-950">USD {Math.round(localizedLanding.priceFrom)}</p>
               </div>
-              <div className="rounded-[24px] border border-emerald-100 bg-white/90 p-4 shadow-sm">
+              <div className="rounded-[24px] border border-[#d6ecee] bg-white/90 p-4 shadow-sm">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-700">
                   {locale === "es" ? "Ruta" : locale === "fr" ? "Trajet" : "Route"}
                 </p>
@@ -1633,7 +1663,7 @@ export async function TransferLandingPage({
                   {originLabel} {"->"} {destinationLabel}
                 </p>
               </div>
-              <div className="rounded-[24px] border border-emerald-100 bg-white/90 p-4 shadow-sm">
+              <div className="rounded-[24px] border border-[#d6ecee] bg-white/90 p-4 shadow-sm">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-700">
                   {locale === "es" ? "Servicio" : locale === "fr" ? "Service" : "Service"}
                 </p>
@@ -1650,13 +1680,13 @@ export async function TransferLandingPage({
             <div className="flex flex-wrap gap-3">
               <a
                 href="#transfer-quote-cards"
-                className="rounded-full bg-emerald-600 px-6 py-3 text-xs font-black uppercase tracking-[0.28em] text-white transition hover:bg-emerald-500"
+                className="rounded-full bg-brand px-6 py-3 text-xs font-black uppercase tracking-[0.28em] text-white transition hover:bg-[#087987]"
               >
                 {locale === "es" ? "Cotizar ahora" : locale === "fr" ? "Demander un devis" : "Get a quote"}
               </a>
               <Link
                 href={hotelThingsToDoHref}
-                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.28em] text-slate-900 transition hover:border-emerald-400 hover:text-emerald-700"
+                className="rounded-full border border-slate-300 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.28em] text-slate-900 transition hover:border-brand-soft hover:text-brand"
               >
                 {locale === "es" ? "Ver tours del hotel" : locale === "fr" ? "Voir tours hotel" : "See hotel tours"}
               </Link>
@@ -2027,7 +2057,9 @@ export async function TransferLandingPage({
 }
 
 export async function generateTransferStaticParams() {
-  const combos = await getDynamicTransferLandingCombos();
+  const combos = USE_PUBLIC_STATIC_CATALOG
+    ? []
+    : await getDynamicTransferLandingCombos().catch(() => []);
   const slugs = new Set<string>();
   const dynamicParams: { landingSlug: string }[] = [];
   combos.forEach((combo) => {

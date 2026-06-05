@@ -65,7 +65,7 @@ export default async function SupplierPanel() {
       <section className="rounded-[30px] border border-slate-200 bg-[linear-gradient(135deg,#0f172a,#1e293b)] px-6 py-6 text-white shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-sky-200">Operacion Funjet</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-sky-200">Operacion Mercatrip</p>
             <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{metrics.company || "Panel operador"}</h1>
             <p className="mt-3 text-sm leading-7 text-slate-200">
               Controla reservas, experiencias, ingresos y proximos servicios desde una vista util para operacion diaria.
@@ -89,7 +89,7 @@ export default async function SupplierPanel() {
         <MetricCard label="Proximas salidas" value={String(metrics.upcomingBookings)} helper="Reservas futuras activas" />
         <MetricCard label="Pax hoy" value={String(metrics.paxToday)} helper="Pasajeros programados para hoy" />
         <MetricCard label="Tours publicados" value={String(metrics.publishedTours)} helper="Experiencias visibles al publico" />
-        <MetricCard label="Ingresos del mes" value={formatCurrency(metrics.supplierRevenueThisMonth)} helper="Estimado confirmado para Funjet" />
+        <MetricCard label="Ingresos del mes" value={formatCurrency(metrics.supplierRevenueThisMonth)} helper="Estimado confirmado para Mercatrip" />
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.2fr,0.8fr]">

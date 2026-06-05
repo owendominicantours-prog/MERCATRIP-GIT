@@ -22,7 +22,7 @@ const agencyNav = [
 ];
 
 export const metadata = {
-  title: "AgencyPro Workspace | Funjet"
+  title: "AgencyPro Workspace | Mercatrip"
 };
 
 export default async function AgencyDashboardLayout({ children }: { children: ReactNode }) {

@@ -40,7 +40,7 @@ export async function generateMetadata({
       title: seoTitle,
       description: entry.seoDescription.fr,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: "fr_FR",
       images: [image]

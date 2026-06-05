@@ -242,7 +242,7 @@ export async function buildGeminiSeoLandingMetadata(slug: string, locale: Locale
       title: content.ogTitle || content.title,
       description: content.ogDescription || content.metaDescription,
       url: pageUrl,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
       images: [
@@ -460,10 +460,10 @@ export default async function GeminiSeoLandingPage({
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
                   {locale === "es"
-                    ? "La disponibilidad y el resumen pasan directo al checkout seguro de Funjet sin mandar al viajero a otra ficha."
+                    ? "La disponibilidad y el resumen pasan directo al checkout seguro de Mercatrip sin mandar al viajero a otra ficha."
                     : locale === "fr"
-                      ? "La disponibilite et le resume passent au checkout securise Funjet sans autre fiche."
-                      : "Availability and summary go straight to Funjet secure checkout without sending the traveler to another product page."}
+                      ? "La disponibilite et le resume passent au checkout securise Mercatrip sans autre fiche."
+                      : "Availability and summary go straight to Mercatrip secure checkout without sending the traveler to another product page."}
                 </p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-3">
                   {[

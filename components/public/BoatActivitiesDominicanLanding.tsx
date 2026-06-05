@@ -151,10 +151,10 @@ export async function buildBoatActivitiesMetadata(locale: Locale): Promise<Metad
   return {
     title:
       locale === "en"
-        ? "Boat Tours Dominican Republic | Saona, Samana & Party Boat | Funjet"
+        ? "Boat Tours Dominican Republic | Saona, Samana & Party Boat | Mercatrip"
         : locale === "fr"
-          ? "Excursions Bateau Republique Dominicaine | Saona, Samana & Party Boat | Funjet"
-          : "Tours en Barco Republica Dominicana | Saona, Samana y Party Boat | Funjet",
+          ? "Excursions Bateau Republique Dominicaine | Saona, Samana & Party Boat | Mercatrip"
+          : "Tours en Barco Republica Dominicana | Saona, Samana y Party Boat | Mercatrip",
     description: copy.subtitle,
     alternates: {
       canonical: canonicalUrl,
@@ -177,7 +177,7 @@ export async function buildBoatActivitiesMetadata(locale: Locale): Promise<Metad
           alt: copy.title
         }
       ],
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website"
     },
     twitter: {

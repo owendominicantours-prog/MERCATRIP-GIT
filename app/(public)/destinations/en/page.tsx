@@ -5,10 +5,10 @@ import PublicDestinationsPage from "@/components/public/PublicDestinationsPage";
 const canonicalUrl = "https://funjet.tours/en/destinos";
 
 export const metadata: Metadata = {
-  title: "Verified destinations | Tours and transfers with Funjet",
+  title: "Verified destinations | Tours and transfers with Mercatrip",
   description:
-    "Explore destinations with tours, excursions, and private transfers. Compare zones, activities, and clear prices with 24/7 support from Funjet.",
-  keywords: ["destinations", "tours", "excursions", "transfers", "activities", "Funjet"],
+    "Explore destinations with tours, excursions, and private transfers. Compare zones, activities, and clear prices with 24/7 support from Mercatrip.",
+  keywords: ["destinations", "tours", "excursions", "transfers", "activities", "Mercatrip"],
   alternates: {
     canonical: canonicalUrl,
     languages: {

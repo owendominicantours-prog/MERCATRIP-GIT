@@ -194,7 +194,7 @@ export default async function GoldenTransferLandingPage({ locale, landing, inten
         description: intent.promise[locale],
         provider: {
           "@type": "Organization",
-          name: "Funjet",
+          name: "Mercatrip",
           url: BASE_URL
         },
         areaServed: "Punta Cana",
@@ -223,7 +223,7 @@ export default async function GoldenTransferLandingPage({ locale, landing, inten
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumbs`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Funjet", item: BASE_URL },
+          { "@type": "ListItem", position: 1, name: "Mercatrip", item: BASE_URL },
           { "@type": "ListItem", position: 2, name: "Punta Cana Transfer", item: `${BASE_URL}${prefix}/transfer` },
           { "@type": "ListItem", position: 3, name: headline, item: pageUrl }
         ]
@@ -378,7 +378,7 @@ export default async function GoldenTransferLandingPage({ locale, landing, inten
       <section className="mx-auto max-w-6xl px-4 pb-12">
         <div className="rounded-[28px] bg-sky-500 p-6 text-slate-950 sm:flex sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.28em]">Funjet Transfer</p>
+            <p className="text-xs font-black uppercase tracking-[0.28em]">Mercatrip Transfer</p>
             <h2 className="mt-2 text-3xl font-black">{headline}</h2>
           </div>
           <Link

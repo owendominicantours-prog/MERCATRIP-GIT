@@ -19,7 +19,7 @@ export const MobileHeader = () => {
     <div className="sticky top-0 z-40 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-xl md:hidden">
       <div className="flex items-center justify-between">
         <Link href="/" className="text-lg font-semibold text-slate-900">
-          Funjet
+          Mercatrip
         </Link>
         <button
           onClick={() => setOpen((prev) => !prev)}

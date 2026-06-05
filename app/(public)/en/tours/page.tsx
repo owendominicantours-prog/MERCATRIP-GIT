@@ -19,17 +19,17 @@ export async function generateMetadata({
     ? `${canonicalUrl}?country=${encodeURIComponent(params.country)}${params.destination ? `&destination=${encodeURIComponent(params.destination)}` : ""}`
     : canonicalUrl;
   const title = placeName
-    ? `${placeName} tours and activities | Funjet`
-    : "Punta Cana Tours: Saona, Buggy, Catamaran and Party Boat | Funjet";
+    ? `${placeName} tours and activities | Mercatrip`
+    : "Punta Cana Tours: Saona, Buggy, Catamaran and Party Boat | Mercatrip";
   const description = placeName
-    ? `Book tours and activities in ${placeName} with clear pricing, useful details, and Funjet support before and after booking.`
+    ? `Book tours and activities in ${placeName} with clear pricing, useful details, and Mercatrip support before and after booking.`
     : "Book Punta Cana tours and excursions with hotel pickup, clear pricing, and local support. Saona Island, buggy, catamaran, party boat, and more.";
 
   return {
     title,
     description,
     keywords: placeName
-      ? [`${placeName} tours`, `${placeName} activities`, `${placeName} excursions`, "Funjet"]
+      ? [`${placeName} tours`, `${placeName} activities`, `${placeName} excursions`, "Mercatrip"]
       : ["best punta cana tours", "punta cana excursions", "saona island tour", "buggy tour punta cana", "punta cana party boat"],
     alternates: {
       canonical: scopedCanonical,

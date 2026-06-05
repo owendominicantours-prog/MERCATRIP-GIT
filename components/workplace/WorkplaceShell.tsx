@@ -91,7 +91,7 @@ export default async function WorkplaceShell({ children, active, employeeName, d
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-white/10 bg-[#081324] p-5 lg:block">
         <Link href="/workplace" className="block">
           <span className="inline-flex rounded-[22px] border border-white/10 bg-white px-4 py-3 shadow-lg shadow-cyan-950/30">
-            <Image src="/logo.png" alt="Funjet" width={180} height={54} className="h-10 w-auto object-contain" priority />
+            <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={180} height={54} className="h-10 w-auto object-contain" priority />
           </span>
           <span className="mt-3 block text-[10px] font-bold uppercase tracking-[0.35em] text-cyan-300">Workplace</span>
         </Link>
@@ -177,14 +177,14 @@ export default async function WorkplaceShell({ children, active, employeeName, d
           <div className="flex items-center justify-between gap-4">
             <div className="lg:hidden">
               <Link href="/workplace" className="inline-flex rounded-2xl bg-white px-3 py-2">
-                <Image src="/logo.png" alt="Funjet" width={138} height={42} className="h-7 w-auto object-contain" />
+                <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={138} height={42} className="h-7 w-auto object-contain" />
               </Link>
             </div>
             <div className="ml-auto flex items-center gap-3">
               <WorkplaceHeaderNotifications initial={notifications} />
             <div className="text-right">
               <Link href="/workplace/profile" className="block rounded-2xl px-3 py-2 transition hover:bg-white/5">
-                <p className="font-black">{employeeName ?? "Equipo Funjet"}</p>
+                <p className="font-black">{employeeName ?? "Equipo Mercatrip"}</p>
                 <p className="text-xs text-slate-400">{department ?? "Workplace"}</p>
               </Link>
             </div>

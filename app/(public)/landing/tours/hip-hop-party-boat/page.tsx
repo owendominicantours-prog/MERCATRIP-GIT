@@ -32,7 +32,7 @@ const buildKeywords = () => [
   ...TAXONOMY.amenities,
   ...TAXONOMY.niches,
   ...TAXONOMY.locations,
-  "Funjet"
+  "Mercatrip"
 ];
 
 const parseGallery = (gallery?: string | null) => {
@@ -70,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
     select: { heroImage: true, gallery: true }
   });
   const imageUrl = toAbsoluteUrl(resolveTourImage(tour?.heroImage ?? null, tour?.gallery ?? null));
-  const seoTitle = `${SEO_TITLE} | Funjet`;
+  const seoTitle = `${SEO_TITLE} | Mercatrip`;
   const seoDescription = SEO_DESCRIPTION.endsWith(".") ? SEO_DESCRIPTION : `${SEO_DESCRIPTION}.`;
 
   return {
@@ -90,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: "es_DO",
       images: imageUrl ? [{ url: imageUrl }] : undefined
@@ -421,7 +421,7 @@ export default async function HipHopLandingPage() {
             </div>
             <CountdownUrgency spots={22} />
             <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-              <span>Operado por Funjet</span>
+              <span>Operado por Mercatrip</span>
               <span>{tour.SupplierProfile?.company ?? "Local Crew"}</span>
             </div>
           </div>

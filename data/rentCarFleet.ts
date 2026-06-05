@@ -746,7 +746,7 @@ const toVehicleSetting = (slug: string): RentCarVehicleSetting => {
     basePrice: template?.base_price ?? 0,
     label: meta?.label ?? "Vehicle",
     displayName: meta?.displayName ?? "Rent a Car",
-    tag: meta?.tag ?? "Funjet",
+    tag: meta?.tag ?? "Mercatrip",
     seats: specs?.passengers ?? meta?.seats ?? 4,
     luggage: specs?.bags ?? meta?.luggage ?? 1,
     doors: specs?.doors ?? 4,
@@ -1122,11 +1122,11 @@ export const rentCarCopy = {
   en: {
     rootTitle: "Rent a car by travel zone",
     rootDescription:
-      "Reserve rent-a-car options by exact travel zone with final Funjet prices, 2024/2025 model guarantee and VIP Support.",
-    eyebrow: "Funjet rent a car",
+      "Reserve rent-a-car options by exact travel zone with final Mercatrip prices, 2024/2025 model guarantee and VIP Support.",
+    eyebrow: "Mercatrip rent a car",
     heroTitle: "Choose your car and reserve in minutes",
     heroBody:
-      "Search by airport, city or beach area. Pick a vehicle class, add pickup and return details, and Funjet support confirms the rental.",
+      "Search by airport, city or beach area. Pick a vehicle class, add pickup and return details, and Mercatrip support confirms the rental.",
     searchPlaceholder: "Search PUJ, Cap Cana, Santo Domingo, SUV...",
     searchTitle: "What are you looking for?",
     zonesTitle: "Choose pickup zone",
@@ -1145,12 +1145,12 @@ export const rentCarCopy = {
     breadcrumb: "Rent a car",
     rating: "5.0 rating",
     requests: "100 verified rental requests",
-    operated: "Operated by Original Funjet",
+    operated: "Operated by Original Mercatrip",
     facts: ["Vehicle", "Seats", "Luggage", "Airport"],
     passengers: "passengers",
     bags: "bags",
     expectEyebrow: "What to expect",
-    expectTitle: "A rental flow built like a Funjet experience",
+    expectTitle: "A rental flow built like a Mercatrip experience",
     expectBody:
       "Choose the vehicle, set pickup and return details, and send the request with the information ready. Support confirms the class, delivery instructions and next steps.",
     included: "Included",
@@ -1160,17 +1160,17 @@ export const rentCarCopy = {
     fleetEditorTitle: "Rent car fleet",
     fleetEditorBody: "Static fleet source used by the public catalog, hotel widgets and sitemap.",
     notFoundTitle: "Vehicle zone not available",
-    notFoundBody: "This exact car rental page is not active yet. Choose one of the available Funjet zones.",
+    notFoundBody: "This exact car rental page is not active yet. Choose one of the available Mercatrip zones.",
     notFoundCta: "View available fleet"
   },
   es: {
     rootTitle: "Rent a car por zona",
     rootDescription:
-      "Reserva vehiculos por zona real con precios finales Funjet, garantia de modelo 2024/2025 y soporte VIP.",
-    eyebrow: "Funjet rent a car",
+      "Reserva vehiculos por zona real con precios finales Mercatrip, garantia de modelo 2024/2025 y soporte VIP.",
+    eyebrow: "Mercatrip rent a car",
     heroTitle: "Elige tu vehiculo y reserva en minutos",
     heroBody:
-      "Busca por aeropuerto, ciudad o zona de playa. Elige la categoria, agrega recogida y devolucion, y soporte Funjet confirma la renta.",
+      "Busca por aeropuerto, ciudad o zona de playa. Elige la categoria, agrega recogida y devolucion, y soporte Mercatrip confirma la renta.",
     searchPlaceholder: "Busca PUJ, Cap Cana, Santo Domingo, SUV...",
     searchTitle: "Que estas buscando?",
     zonesTitle: "Elige zona de recogida",
@@ -1189,12 +1189,12 @@ export const rentCarCopy = {
     breadcrumb: "Rent a car",
     rating: "5.0 puntuacion",
     requests: "100 solicitudes verificadas",
-    operated: "Operado por Original Funjet",
+    operated: "Operado por Original Mercatrip",
     facts: ["Vehiculo", "Asientos", "Equipaje", "Aeropuerto"],
     passengers: "pasajeros",
     bags: "maletas",
     expectEyebrow: "Que esperar",
-    expectTitle: "Una renta organizada como experiencia Funjet",
+    expectTitle: "Una renta organizada como experiencia Mercatrip",
     expectBody:
       "Elige el vehiculo, define recogida y devolucion, y envia la solicitud con la informacion lista. Soporte confirma la categoria, instrucciones y proximos pasos.",
     included: "Incluye",
@@ -1210,11 +1210,11 @@ export const rentCarCopy = {
   fr: {
     rootTitle: "Location de voiture par zone",
     rootDescription:
-      "Reservez des voitures par zone reelle avec prix finaux Funjet, modele 2024/2025 garanti et support VIP.",
-    eyebrow: "Funjet location de voiture",
+      "Reservez des voitures par zone reelle avec prix finaux Mercatrip, modele 2024/2025 garanti et support VIP.",
+    eyebrow: "Mercatrip location de voiture",
     heroTitle: "Choisissez votre voiture et reservez en quelques minutes",
     heroBody:
-      "Recherchez par aeroport, ville ou zone de plage. Choisissez la categorie, ajoutez la prise en charge et le retour, puis Funjet confirme la location.",
+      "Recherchez par aeroport, ville ou zone de plage. Choisissez la categorie, ajoutez la prise en charge et le retour, puis Mercatrip confirme la location.",
     searchPlaceholder: "Cherchez PUJ, Cap Cana, Saint-Domingue, SUV...",
     searchTitle: "Que recherchez-vous?",
     zonesTitle: "Choisissez la zone de prise en charge",
@@ -1233,12 +1233,12 @@ export const rentCarCopy = {
     breadcrumb: "Location de voiture",
     rating: "Note 5.0",
     requests: "100 demandes verifiees",
-    operated: "Operé par Original Funjet",
+    operated: "Operé par Original Mercatrip",
     facts: ["Vehicule", "Sieges", "Bagages", "Aeroport"],
     passengers: "passagers",
     bags: "bagages",
     expectEyebrow: "A quoi s'attendre",
-    expectTitle: "Une location organisee comme une experience Funjet",
+    expectTitle: "Une location organisee comme une experience Mercatrip",
     expectBody:
       "Choisissez le vehicule, indiquez la prise en charge et le retour, puis envoyez une demande complete. Le support confirme la categorie, les instructions et les prochaines etapes.",
     included: "Inclus",
@@ -1270,13 +1270,13 @@ export const buildRentCarDescription = (option: RentCarOption, locale: RentCarLo
         : "built for travelers who want a clean, simple, and predictable rental without wasting time at arrival";
 
   if (locale === "es") {
-    return `${option.model} o similar en ${option.locationName}. Una opcion pensada para moverte con control, recogida organizada y soporte VIP Funjet durante la renta.`;
+    return `${option.model} o similar en ${option.locationName}. Una opcion pensada para moverte con control, recogida organizada y soporte VIP Mercatrip durante la renta.`;
   }
   if (locale === "fr") {
-    return `${option.model} ou similaire a ${option.locationName}. Une option concue pour voyager avec controle, prise en charge organisee et support VIP Funjet.`;
+    return `${option.model} ou similaire a ${option.locationName}. Une option concue pour voyager avec controle, prise en charge organisee et support VIP Mercatrip.`;
   }
 
-  return `${option.model} or similar in ${option.locationName}, ${tone}. Funjet VIP Support helps coordinate pickup details, local questions, and trip changes so the rental feels managed, not improvised.`;
+  return `${option.model} or similar in ${option.locationName}, ${tone}. Mercatrip VIP Support helps coordinate pickup details, local questions, and trip changes so the rental feels managed, not improvised.`;
 };
 
 export const buildRentCarGeminiPrompt = (option: RentCarOption) =>
@@ -1286,7 +1286,7 @@ export const buildRentCarGeminiPrompt = (option: RentCarOption) =>
     `Vehicle tag: ${option.tag}`,
     `Location: ${option.locationName}`,
     `Model: ${option.model}`,
-    "Mention Funjet VIP Support naturally.",
+    "Mention Mercatrip VIP Support naturally.",
     "Do not expose supplier cost, margin, or internal pricing logic.",
     "Return clean JSON with h1, metaTitle, metaDescription, benefits, faq."
   ].join("\n");
@@ -1330,7 +1330,7 @@ export const getRentCarJsonLd = (option: RentCarOption, locale: RentCarLocale = 
     {
       "@type": "LocalBusiness",
       "@id": `https://funjet.tours${getRentCarOptionPath(option.locationId, option.categorySlug, locale)}#provider`,
-      name: "Funjet Rent a Car",
+      name: "Mercatrip Rent a Car",
       areaServed: option.locationName,
       url: `https://funjet.tours${getRentCarOptionPath(option.locationId, option.categorySlug, locale)}`
     }

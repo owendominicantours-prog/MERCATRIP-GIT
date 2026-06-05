@@ -18,7 +18,7 @@ import WorkplaceShell from "@/components/workplace/WorkplaceShell";
 import { getWorkplaceContext, workplacePermissions } from "@/lib/workplace";
 
 export const metadata = {
-  title: "Workplace | Funjet"
+  title: "Workplace | Mercatrip"
 };
 
 const modules: Array<{ key: string; permissions?: string[]; label: string; href: string; helper: string; icon: LucideIcon; accent: string }> = [
@@ -73,7 +73,7 @@ export default async function WorkplaceHomePage() {
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-300/15 text-cyan-100">
             <Sparkles className="h-6 w-6" aria-hidden />
           </div>
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.34em] text-cyan-200">Funjet Workplace</p>
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.34em] text-cyan-200">Mercatrip Workplace</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-tight">Centro interno de trabajo.</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
             Solo veras los modulos, zonas, proveedores y acciones que tu rol permite. Las acciones sensibles quedan

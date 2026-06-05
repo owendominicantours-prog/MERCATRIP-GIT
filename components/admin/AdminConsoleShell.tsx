@@ -87,7 +87,7 @@ export function AdminConsoleShell({
                   {activeItem?.label ?? title}
                 </p>
                 <h1 className="mt-1 truncate text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
-                  {activeItem?.description ?? "Centro operativo Funjet"}
+                  {activeItem?.description ?? "Centro operativo Mercatrip"}
                 </h1>
               </div>
             </div>
@@ -180,7 +180,7 @@ function AdminSidebar({
       <div className="border-b border-white/10 px-6 py-6">
         <Link href="/admin" onClick={onNavigate} className="block">
           <span className="inline-flex rounded-[22px] border border-white/10 bg-white px-4 py-3 shadow-lg shadow-cyan-950/30">
-            <Image src="/logo.png" alt="Funjet" width={180} height={54} className="h-10 w-auto object-contain" priority />
+            <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={180} height={54} className="h-10 w-auto object-contain" priority />
           </span>
           <span className="mt-3 block text-[10px] font-black uppercase tracking-[0.34em] text-cyan-300">
             Panel admin

@@ -105,10 +105,10 @@ export default async function Eticket({ booking, tour, supplierName, variant = "
     <section id={variant === "full" ? "eticket" : `eticket-${booking.id}`} className={containerClass}>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
-          <Image src="/logo.png" alt="Funjet" width={45} height={45} className="rounded-full" priority />
+          <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={45} height={45} className="rounded-full" priority />
           <div>
             <p className="text-[10px] uppercase tracking-[0.4em] text-slate-500">Voucher digital</p>
-            <p className="text-base font-black uppercase tracking-[0.2em] text-slate-900">Funjet</p>
+            <p className="text-base font-black uppercase tracking-[0.2em] text-slate-900">Mercatrip</p>
           </div>
         </div>
         <div className="text-right">
@@ -241,11 +241,11 @@ export default async function Eticket({ booking, tour, supplierName, variant = "
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.4em] text-slate-500">Titular</p>
-              <p className="text-sm font-semibold text-slate-900">{booking.customerName ?? "Viajero Funjet"}</p>
+              <p className="text-sm font-semibold text-slate-900">{booking.customerName ?? "Viajero Mercatrip"}</p>
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-[0.4em] text-slate-500">Proveedor</p>
-              <p className="text-sm font-semibold text-slate-900">{supplierName ?? "Funjet"}</p>
+              <p className="text-sm font-semibold text-slate-900">{supplierName ?? "Mercatrip"}</p>
             </div>
           </div>
         </div>

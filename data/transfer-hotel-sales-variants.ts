@@ -148,7 +148,7 @@ export const applyTransferHotelSalesVariant = (
           "Claro. Puedes reservar llegada y salida con tarifa clara, conductor profesional y asistencia durante todo el proceso."
       }
     ],
-    seoTitle: `${hotel} ${variant.marketKeyword} | Transfer + Tours Funjet`,
+    seoTitle: `${hotel} ${variant.marketKeyword} | Transfer + Tours Mercatrip`,
     metaDescription: `Reserva ${variant.marketKeyword} para ${hotel}. Incluye traslado privado desde PUJ y opcion de tours con recogida en hotel para vender una experiencia completa.`,
     keywords: [
       ...landing.keywords,

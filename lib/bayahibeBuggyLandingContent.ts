@@ -125,11 +125,11 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     finalHeading: "Reserva hoy tu aventura en buggy desde Bayahibe",
     finalEyebrow: "Disponibilidad limitada en temporada alta",
     finalBody:
-      "Si quieres un tour en buggy desde Bayahibe o La Romana que se sienta mas autentico, menos masivo y mas conectado con el paisaje, esta es una opcion muy solida para reservar directamente con Funjet.",
-    trustEyebrow: "Funjet",
+      "Si quieres un tour en buggy desde Bayahibe o La Romana que se sienta mas autentico, menos masivo y mas conectado con el paisaje, esta es una opcion muy solida para reservar directamente con Mercatrip.",
+    trustEyebrow: "Mercatrip",
     trustHeading: "Informacion de viaje con claridad de reserva",
     trustParagraphs: [
-      "Esta pagina esta publicada por Funjet y pensada para ayudar a viajeros internacionales a comparar excursiones en Bayahibe con informacion clara, contenido estructurado y acceso directo a la reserva.",
+      "Esta pagina esta publicada por Mercatrip y pensada para ayudar a viajeros internacionales a comparar excursiones en Bayahibe con informacion clara, contenido estructurado y acceso directo a la reserva.",
       "El schema de reviews no se ha incluido porque esta pagina no muestra un conjunto publico y verificable de resenas reales."
     ],
     visibleDataHeading: "Datos visibles del negocio",
@@ -141,9 +141,9 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     directContactLabel: "Contacto directo",
     allToursLabel: "Todos los tours",
     contactLabel: "Contacto",
-    footer: "Copyright 2026 Funjet. Todos los derechos reservados.",
+    footer: "Copyright 2026 Mercatrip. Todos los derechos reservados.",
     organizationDescription:
-      "Funjet selecciona tours y experiencias en Republica Dominicana con informacion clara, rutas de reserva directas y contenido practico para viajeros internacionales.",
+      "Mercatrip selecciona tours y experiencias en Republica Dominicana con informacion clara, rutas de reserva directas y contenido practico para viajeros internacionales.",
     breadcrumbHome: "Inicio",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Tour Buggy Bayahibe La Romana",
@@ -284,11 +284,11 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     finalHeading: "Book your buggy adventure from Bayahibe today",
     finalEyebrow: "Limited availability during high season",
     finalBody:
-      "If you want a buggy tour from Bayahibe or La Romana that feels more authentic, less crowded and more connected to the landscape, this is a strong option to book directly with Funjet.",
-    trustEyebrow: "Funjet",
+      "If you want a buggy tour from Bayahibe or La Romana that feels more authentic, less crowded and more connected to the landscape, this is a strong option to book directly with Mercatrip.",
+    trustEyebrow: "Mercatrip",
     trustHeading: "Travel information with booking clarity",
     trustParagraphs: [
-      "This page is published by Funjet and built to help international travelers compare Bayahibe excursions with clear information, structured content and direct booking access.",
+      "This page is published by Mercatrip and built to help international travelers compare Bayahibe excursions with clear information, structured content and direct booking access.",
       "Review schema has intentionally been omitted because no real public review dataset is displayed on this page."
     ],
     visibleDataHeading: "Visible business data",
@@ -300,9 +300,9 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     directContactLabel: "Direct contact",
     allToursLabel: "All tours",
     contactLabel: "Contact",
-    footer: "Copyright 2026 Funjet. All rights reserved.",
+    footer: "Copyright 2026 Mercatrip. All rights reserved.",
     organizationDescription:
-      "Funjet curates tours and travel experiences across the Dominican Republic with clear booking paths and practical information for international travelers.",
+      "Mercatrip curates tours and travel experiences across the Dominican Republic with clear booking paths and practical information for international travelers.",
     breadcrumbHome: "Home",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Buggy Tour Bayahibe La Romana",
@@ -443,11 +443,11 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     finalHeading: "Reservez aujourd'hui votre aventure buggy depuis Bayahibe",
     finalEyebrow: "Disponibilite limitee en haute saison",
     finalBody:
-      "Si vous voulez un tour buggy depuis Bayahibe ou La Romana plus authentique, moins charge et plus connecte au paysage, c'est une option tres solide a reserver directement avec Funjet.",
-    trustEyebrow: "Funjet",
+      "Si vous voulez un tour buggy depuis Bayahibe ou La Romana plus authentique, moins charge et plus connecte au paysage, c'est une option tres solide a reserver directement avec Mercatrip.",
+    trustEyebrow: "Mercatrip",
     trustHeading: "Information de voyage avec clarte de reservation",
     trustParagraphs: [
-      "Cette page est publiee par Funjet et concue pour aider les voyageurs internationaux a comparer les excursions a Bayahibe avec une information claire, structuree et un acces direct a la reservation.",
+      "Cette page est publiee par Mercatrip et concue pour aider les voyageurs internationaux a comparer les excursions a Bayahibe avec une information claire, structuree et un acces direct a la reservation.",
       "Le schema de reviews n'a pas ete ajoute car cette page n'affiche pas un ensemble public et verifiable d'avis reels."
     ],
     visibleDataHeading: "Donnees visibles du business",
@@ -459,9 +459,9 @@ export const bayahibeBuggyLandingContent: Record<"es" | "en" | "fr", BayahibeBug
     directContactLabel: "Contact direct",
     allToursLabel: "Tous les tours",
     contactLabel: "Contact",
-    footer: "Copyright 2026 Funjet. Tous droits reserves.",
+    footer: "Copyright 2026 Mercatrip. Tous droits reserves.",
     organizationDescription:
-      "Funjet selectionne des tours et experiences en Republique dominicaine avec des informations claires, des chemins de reservation directs et un contenu utile pour les voyageurs internationaux.",
+      "Mercatrip selectionne des tours et experiences en Republique dominicaine avec des informations claires, des chemins de reservation directs et un contenu utile pour les voyageurs internationaux.",
     breadcrumbHome: "Accueil",
     breadcrumbTours: "Tours",
     breadcrumbCurrent: "Tour Buggy Bayahibe La Romana",

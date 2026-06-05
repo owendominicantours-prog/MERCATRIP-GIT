@@ -22,7 +22,7 @@ const supplierNav = [
 ];
 
 export const metadata = {
-  title: "Operacion | Funjet"
+  title: "Operacion | Mercatrip"
 };
 
 export default async function SupplierDashboardLayout({ children }: { children: ReactNode }) {
@@ -45,7 +45,7 @@ export default async function SupplierDashboardLayout({ children }: { children: 
     <>
       <PanelShell
         roleLabel="Operador"
-        title="Operacion Funjet"
+        title="Operacion Mercatrip"
         navItems={supplierNav}
         navDisplay="dropdown"
         notifications={notifications}

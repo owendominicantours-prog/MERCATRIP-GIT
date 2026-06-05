@@ -5,7 +5,7 @@ import PuntaCanaTransferHub from "@/components/public/PuntaCanaTransferHub";
 const canonicalUrl = "https://funjet.tours/punta-cana/traslado";
 
 export const metadata: Metadata = {
-  title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Funjet",
+  title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Mercatrip",
   description:
     "Reserva traslado en Punta Cana desde PUJ a Bavaro, Cap Cana, Uvero Alto y hoteles con tarifa fija, chofer profesional y soporte 24/7.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Funjet",
+    title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Mercatrip",
     description:
       "Reserva traslado en Punta Cana desde PUJ a hoteles y zonas turisticas con tarifa fija y confirmacion rapida.",
     url: canonicalUrl,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Funjet",
+    title: "Traslado Punta Cana: Aeropuerto PUJ, Bavaro, Cap Cana y Hoteles | Mercatrip",
     description: "Traslados privados en Punta Cana con tarifa fija y chofer profesional."
   },
   robots: {

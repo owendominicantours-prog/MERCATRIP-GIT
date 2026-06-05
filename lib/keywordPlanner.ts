@@ -230,7 +230,7 @@ const getSuggestedAction = (intent: KeywordPlannerIntent, keyword: string) => {
   if (intent === "catamaran") return "Crear landing de catamaran con galeria, precio desde y disponibilidad.";
   if (intent === "buggy_atv") return "Crear landing de buggy/ATV con urgencia, recogida y reseñas.";
   if (intent === "island") return "Crear landing de isla/playa con itinerario, fotos y oferta principal.";
-  if (intent === "competitor") return "Crear contenido comparativo o alternativa Funjet sin usar marca en exceso.";
+  if (intent === "competitor") return "Crear contenido comparativo o alternativa Mercatrip sin usar marca en exceso.";
   if (intent === "informational") return "Crear pagina guia que empuje a tours o transfer relacionados.";
   return "Revisar manualmente y decidir si conviene tour, transfer o contenido.";
 };

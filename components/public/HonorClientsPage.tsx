@@ -23,7 +23,7 @@ type HonorClientsPageProps = {
 
 const copyByLocale = {
   es: {
-    seoName: "Cliente de Honor Funjet",
+    seoName: "Cliente de Honor Mercatrip",
     eyebrow: "Miembros Elite",
     title: "Cliente De Honor",
     subtitle: "Reconociendo a los clientes que creyeron en nosotros desde el principio.",
@@ -31,10 +31,10 @@ const copyByLocale = {
     emptyEyebrow: "Seccion exclusiva en actualizacion",
     emptyBody: "Proximamente publicaremos nuevos clientes de honor.",
     badge: "Insignia VIP",
-    thanks: "Gracias por confiar en Funjet"
+    thanks: "Gracias por confiar en Mercatrip"
   },
   en: {
-    seoName: "Funjet Honor Client",
+    seoName: "Mercatrip Honor Client",
     eyebrow: "Elite Members",
     title: "Honor Client",
     subtitle: "Recognizing the clients who believed in us from the beginning.",
@@ -42,10 +42,10 @@ const copyByLocale = {
     emptyEyebrow: "Exclusive section updating",
     emptyBody: "We will publish new honor clients soon.",
     badge: "VIP Badge",
-    thanks: "Thank you for trusting Funjet"
+    thanks: "Thank you for trusting Mercatrip"
   },
   fr: {
-    seoName: "Client d'Honneur Funjet",
+    seoName: "Client d'Honneur Mercatrip",
     eyebrow: "Membres Elite",
     title: "Client D'Honneur",
     subtitle: "Nous reconnaissons les clients qui ont cru en nous des le debut.",
@@ -53,7 +53,7 @@ const copyByLocale = {
     emptyEyebrow: "Section exclusive en mise a jour",
     emptyBody: "Nous publierons bientot de nouveaux clients d'honneur.",
     badge: "Badge VIP",
-    thanks: "Merci de faire confiance a Funjet"
+    thanks: "Merci de faire confiance a Mercatrip"
   }
 } as const;
 

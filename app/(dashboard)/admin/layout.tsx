@@ -21,9 +21,9 @@ const adminNavSections: AdminNavSection[] = [
   {
     label: "Productos",
     items: [
-      { label: "Operacion", href: "/supplier", description: "Vista diaria del operador Funjet" },
+      { label: "Operacion", href: "/supplier", description: "Vista diaria del operador Mercatrip" },
       { label: "Experiencias", href: "/supplier/tours", description: "Catalogo propio del operador" },
-      { label: "Nueva experiencia", href: "/supplier/tours/create", description: "Crear productos nativos Funjet" },
+      { label: "Nueva experiencia", href: "/supplier/tours/create", description: "Crear productos nativos Mercatrip" },
       { label: "Tours", href: "/admin/tours", description: "Revision y catalogo de tours" },
       { label: "Variantes", href: "/admin/tour-variants", description: "Variantes comerciales de tours" },
       { label: "Transfer", href: "/admin/transfers", description: "Rutas, zonas, vehiculos y tarifas" },
@@ -47,9 +47,9 @@ const adminNavSections: AdminNavSection[] = [
   {
     label: "Clientes",
     items: [
-      { label: "Reservas operador", href: "/supplier/bookings", description: "Servicios asignados a Funjet" },
+      { label: "Reservas operador", href: "/supplier/bookings", description: "Servicios asignados a Mercatrip" },
       { label: "Ofertas", href: "/supplier/offers", description: "Promociones del catalogo propio" },
-      { label: "Perfil operador", href: "/supplier/profile", description: "Datos comerciales de Funjet" },
+      { label: "Perfil operador", href: "/supplier/profile", description: "Datos comerciales de Mercatrip" },
       { label: "Clientes de Honor", href: "/admin/honor-clients", description: "Clientes destacados" },
       { label: "Resenas", href: "/admin/reviews", description: "Moderacion de opiniones" },
       { label: "CRM", href: "/admin/crm", description: "Seguimiento comercial" },
@@ -71,7 +71,7 @@ const adminNavSections: AdminNavSection[] = [
 ];
 
 export const metadata = {
-  title: "Admin Funjet"
+  title: "Admin Mercatrip"
 };
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
@@ -85,7 +85,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
   return (
     <AdminConsoleShell
       roleLabel="Administracion"
-      title="Funjet Admin"
+      title="Mercatrip Admin"
       navSections={adminNavSections}
       notifications={notifications}
       unreadCount={unreadCount}

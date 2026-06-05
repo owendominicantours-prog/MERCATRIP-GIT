@@ -69,7 +69,7 @@ export async function updateRentCarVehicleAction(formData: FormData) {
     basePrice: Math.max(0, readNumber(formData, "basePrice", current?.basePrice ?? 0)),
     label: readField(formData, "label") || current?.label || "Vehicle",
     displayName: readField(formData, "displayName") || current?.displayName || "Rent a Car",
-    tag: readField(formData, "tag") || current?.tag || "Funjet",
+    tag: readField(formData, "tag") || current?.tag || "Mercatrip",
     seats: Math.max(1, Math.round(readNumber(formData, "seats", current?.seats ?? 4))),
     luggage: bagCount,
     doors: Math.max(0, Math.round(readNumber(formData, "doors", current?.doors ?? 4))),

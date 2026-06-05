@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
   const supplierProfile = tour.SupplierProfile;
   const supplierUser = supplierProfile?.User;
   const supplierEmail = supplierUser?.email;
-  const supplierName = supplierUser?.name ?? supplierProfile?.company ?? "Funjet";
+  const supplierName = supplierUser?.name ?? supplierProfile?.company ?? "Mercatrip";
 
   const baseUrl =
     process.env.NEXTAUTH_URL ??
@@ -161,7 +161,7 @@ export async function POST(request: NextRequest) {
 
   const orderCode = `#PR-${bookingId.slice(-4).toUpperCase()}`;
   const ticketUrl = `${baseUrl}/booking/confirmed/${bookingId}`;
-  const whatsappLink = process.env.NEXT_PUBLIC_WHATSAPP_LINK ?? "https://wa.me/?text=Hola%20Funjet";
+  const whatsappLink = process.env.NEXT_PUBLIC_WHATSAPP_LINK ?? "https://wa.me/?text=Hola%20Mercatrip";
 
   const tourData = {
     title: tour.title,

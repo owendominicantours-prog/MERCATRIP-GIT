@@ -3,9 +3,9 @@ import Link from "next/link";
 import { requestAccountDeletionAction } from "@/app/(public)/account-deletion/actions";
 
 export const metadata: Metadata = {
-  title: "Delete Funjet App Account | Funjet",
+  title: "Delete Mercatrip App Account | Mercatrip",
   description:
-    "Request deletion of a Funjet app customer account and associated app data from the official Funjet website."
+    "Request deletion of a Mercatrip app customer account and associated app data from the official Mercatrip website."
 };
 
 type Props = {
@@ -24,12 +24,12 @@ export default async function AccountDeletionPage({ searchParams }: Props) {
     <main className="min-h-screen bg-slate-50">
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-5xl px-6 py-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-sky-700">Funjet App</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-sky-700">Mercatrip App</p>
           <h1 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-            Delete your Funjet app account
+            Delete your Mercatrip app account
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
-            This page is the official web path to request deletion of a Funjet customer account created in the mobile app.
+            This page is the official web path to request deletion of a Mercatrip customer account created in the mobile app.
             You can also start deletion inside the app from <strong>Profile &gt; Account and data</strong>.
           </p>
         </div>
@@ -39,7 +39,7 @@ export default async function AccountDeletionPage({ searchParams }: Props) {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-semibold text-slate-950">Request account deletion</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Enter the email used in the Funjet app. For security, we may verify ownership before processing the request.
+            Enter the email used in the Mercatrip app. For security, we may verify ownership before processing the request.
           </p>
 
           {submitted ? (
@@ -96,7 +96,7 @@ export default async function AccountDeletionPage({ searchParams }: Props) {
             <h2 className="text-lg font-semibold text-slate-950">What is deleted</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600">
               <li>App login access and active sessions.</li>
-              <li>Saved payment method references stored in Funjet.</li>
+              <li>Saved payment method references stored in Mercatrip.</li>
               <li>Customer preferences, profile identity, and OAuth links.</li>
               <li>Review account links are anonymized.</li>
             </ul>
@@ -104,7 +104,7 @@ export default async function AccountDeletionPage({ searchParams }: Props) {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-950">Data we may retain</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              Funjet may retain limited reservation, payment, fraud-prevention, tax, security, or dispute records when required to complete a service or meet legal and operational obligations.
+              Mercatrip may retain limited reservation, payment, fraud-prevention, tax, security, or dispute records when required to complete a service or meet legal and operational obligations.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -112,7 +112,7 @@ export default async function AccountDeletionPage({ searchParams }: Props) {
             <div className="mt-3 flex flex-col gap-2 text-sm font-semibold text-sky-700">
               <Link href="/legal/privacy">Privacy policy</Link>
               <Link href="/legal/terms">Terms and conditions</Link>
-              <Link href="/contact">Contact Funjet</Link>
+              <Link href="/contact">Contact Mercatrip</Link>
             </div>
           </div>
         </aside>

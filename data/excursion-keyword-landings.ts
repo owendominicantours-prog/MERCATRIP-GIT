@@ -187,19 +187,19 @@ const buildDescription = (keyword: string, locale: "es" | "en" | "fr") => {
 };
 
 const buildSeoTitle = (keyword: string, locale: "es" | "en" | "fr") => {
-  if (locale === "en") return `${keyword} | Punta Cana Tours | Funjet`;
-  if (locale === "fr") return `${keyword} | Excursions Punta Cana | Funjet`;
-  return `${keyword} | Tours en Punta Cana | Funjet`;
+  if (locale === "en") return `${keyword} | Punta Cana Tours | Mercatrip`;
+  if (locale === "fr") return `${keyword} | Excursions Punta Cana | Mercatrip`;
+  return `${keyword} | Tours en Punta Cana | Mercatrip`;
 };
 
 const buildMetaDescription = (keyword: string, locale: "es" | "en" | "fr") => {
   if (locale === "en") {
-    return `Book ${keyword} with Funjet. Verified guides, transparent pricing, and hotel pickup.`;
+    return `Book ${keyword} with Mercatrip. Verified guides, transparent pricing, and hotel pickup.`;
   }
   if (locale === "fr") {
-    return `Reserve ${keyword} avec Funjet. Guides verifies, prix clairs et prise en charge hotel.`;
+    return `Reserve ${keyword} avec Mercatrip. Guides verifies, prix clairs et prise en charge hotel.`;
   }
-  return `Reserva ${keyword} con Funjet. Guias verificados, precios claros y recogida en hotel.`;
+  return `Reserva ${keyword} con Mercatrip. Guias verificados, precios claros y recogida en hotel.`;
 };
 
 export const excursionKeywordLandings: ExcursionKeywordLanding[] = rawKeywords.map((keyword) => {

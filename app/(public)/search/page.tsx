@@ -13,7 +13,7 @@ export default async function SearchPage() {
       <div className="mx-auto max-w-6xl px-6">
         <h1 className="text-3xl font-semibold text-slate-900">Buscador inteligente</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600">
-          Filtra tours por destino, duracion, idioma o tipo de experiencia. Funjet confirma disponibilidad antes de tu viaje.
+          Filtra tours por destino, duracion, idioma o tipo de experiencia. Mercatrip confirma disponibilidad antes de tu viaje.
         </p>
       </div>
       <div className="mx-auto max-w-6xl space-y-4 px-6">

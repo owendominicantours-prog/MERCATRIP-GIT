@@ -121,15 +121,15 @@ export function SupplierMinisiteWizard({ supplierName, baseSlug, baseUrl, initia
   return (
     <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="space-y-2">
-        <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Landing Funjet</p>
-        <h1 className="text-2xl font-semibold text-slate-900">Minisite Funjet</h1>
+        <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Landing Mercatrip</p>
+        <h1 className="text-2xl font-semibold text-slate-900">Minisite Mercatrip</h1>
         <p className="text-sm text-slate-600">
-          Hospedado en Funjet con tus tours aprobados, WhatsApp directo y marca personalizada.
+          Hospedado en Mercatrip con tus tours aprobados, WhatsApp directo y marca personalizada.
         </p>
         <div className="flex flex-wrap gap-3 text-xs font-semibold uppercase text-slate-500">
           <span className="flex items-center gap-1">
             <Globe className="h-3 w-3" />
-            Dominio Funjet
+            Dominio Mercatrip
           </span>
           <span className="flex items-center gap-1">
             <Sparkles className="h-3 w-3" />

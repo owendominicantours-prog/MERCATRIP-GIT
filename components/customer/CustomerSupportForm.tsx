@@ -28,7 +28,7 @@ export function CustomerSupportForm({
     setFeedback(null);
 
     const formData = new FormData();
-    formData.append("name", name?.trim() || "Cliente Funjet");
+    formData.append("name", name?.trim() || "Cliente Mercatrip");
     formData.append("email", email?.trim() || "");
     formData.append("topic", topic);
     formData.append("bookingCode", bookingCode?.trim() || "");

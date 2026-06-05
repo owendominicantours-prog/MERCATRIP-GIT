@@ -48,7 +48,7 @@ const normalizePickupTimes = (value: unknown): string[] | null => {
 };
 
 const buildKeywords = (title: string, description: string) => {
-  const base = ["Punta Cana", "Republica Dominicana", "tours en Punta Cana", "excursiones Punta Cana", "actividades Punta Cana", "tours con recogida en hotel", "Funjet"];
+  const base = ["Punta Cana", "Republica Dominicana", "tours en Punta Cana", "excursiones Punta Cana", "actividades Punta Cana", "tours con recogida en hotel", "Mercatrip"];
   return Array.from(new Set([title, description, ...base]));
 };
 
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }: { params: Promise<{ variantSl
       };
     }
     const canonical = `https://funjet.tours/thingtodo/tours/${resolved.variantSlug}`;
-    const seoTitle = `${marketVariant.intent.heroPrefix.es}: ${tour.title} en Punta Cana | Funjet`;
+    const seoTitle = `${marketVariant.intent.heroPrefix.es}: ${tour.title} en Punta Cana | Mercatrip`;
     const seoDescription = `${marketVariant.intent.angle.es} Reserva ${tour.title} desde USD ${Math.round(tour.price)} con soporte local.`;
     const imageUrl = toAbsoluteUrl(resolveTourImage(tour.heroImage ?? null, tour.gallery ?? null));
     return {
@@ -122,7 +122,7 @@ export async function generateMetadata({ params }: { params: Promise<{ variantSl
         title: seoTitle,
         description: seoDescription,
         url: canonical,
-        siteName: "Funjet",
+        siteName: "Mercatrip",
         type: "website",
         locale: OG_LOCALE.es,
         images: imageUrl ? [{ url: imageUrl }] : undefined
@@ -145,7 +145,7 @@ export async function generateMetadata({ params }: { params: Promise<{ variantSl
   const title = variant.titles.es;
   const description = variant.metaDescriptions.es.trim();
   const marketTitle = ensureContains(title, "Punta Cana");
-  const seoTitle = `${marketTitle} | Funjet`;
+  const seoTitle = `${marketTitle} | Mercatrip`;
   const seoDescription = description.endsWith(".") ? description : `${description}.`;
   const canonical = `https://funjet.tours/thingtodo/tours/${variant.slug}`;
   const tourSlug = dbVariant?.tourSlug ?? variant.tourSlug ?? PARTY_BOAT_BASE_TOUR.slug;
@@ -169,7 +169,7 @@ export async function generateMetadata({ params }: { params: Promise<{ variantSl
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: OG_LOCALE.es,
       images: imageUrl ? [{ url: imageUrl }] : undefined

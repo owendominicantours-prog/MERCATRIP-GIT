@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Tours | Funjet",
-  description: "Explora tours, traslados y experiencias operadas por Funjet."
+  title: "Tours | Mercatrip",
+  description: "Explora tours, traslados y experiencias operadas por Mercatrip."
 };
 
 export default function SupplierTourOpportunitiesPage() {

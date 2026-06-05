@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { Locale } from "@/lib/translations";
 import type { HotelLandingOverrides } from "@/lib/siteContent";
 import StructuredData from "@/components/schema/StructuredData";
+import { getStaticHotels } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 type DirectorySearchParams = Record<string, string | string[] | undefined>;
 type HotelDirectoryEnrichment = {
@@ -34,6 +36,16 @@ type HotelCardInfo = {
   stars: number;
   badges: string[];
   roomsLeft: number;
+};
+
+type HotelLocationRow = {
+  id: string;
+  slug: string;
+  name: string;
+  heroImage: string | null;
+  description: string | null;
+  zoneId: string;
+  zone: { name: string } | null;
 };
 
 const copy: Record<
@@ -493,18 +505,48 @@ export default async function HotelsDirectoryPage({
   locale: Locale;
   searchParams?: Promise<DirectorySearchParams>;
 }) {
-  const [hotels, hotelLandingSetting, enrichmentSetting] = await Promise.all([
-    prisma.transferLocation.findMany({
-      where: { type: "HOTEL", active: true },
-      select: { id: true, slug: true, name: true, heroImage: true, description: true, zoneId: true, zone: { select: { name: true } } },
-      orderBy: { name: "asc" }
-    }),
-    prisma.siteContentSetting.findUnique({ where: { key: "HOTEL_LANDING" }, select: { content: true } }),
-    prisma.siteContentSetting.findUnique({
-      where: { key: "HOTEL_DIRECTORY_ENRICHMENT" },
-      select: { content: true }
-    })
-  ]);
+  const [dbHotels, hotelLandingSetting, enrichmentSetting] = USE_PUBLIC_STATIC_CATALOG
+    ? [[], null, null] as const
+    : await Promise.all([
+        prisma.transferLocation
+          .findMany({
+            where: { type: "HOTEL", active: true },
+            select: { id: true, slug: true, name: true, heroImage: true, description: true, zoneId: true, zone: { select: { name: true } } },
+            orderBy: { name: "asc" }
+          })
+          .catch((error) => {
+            console.warn("[HotelsDirectoryPage] Falling back without hotel locations", error);
+            return [];
+          }),
+        prisma.siteContentSetting
+          .findUnique({ where: { key: "HOTEL_LANDING" }, select: { content: true } })
+          .catch((error) => {
+            console.warn("[HotelsDirectoryPage] Falling back without hotel landing content", error);
+            return null;
+          }),
+        prisma.siteContentSetting
+          .findUnique({
+            where: { key: "HOTEL_DIRECTORY_ENRICHMENT" },
+            select: { content: true }
+          })
+          .catch((error) => {
+            console.warn("[HotelsDirectoryPage] Falling back without hotel enrichment content", error);
+            return null;
+          })
+      ]);
+  const staticHotels = getStaticHotels();
+  const staticHotelBySlug = new Map(staticHotels.map((hotel) => [hotel.slug, hotel]));
+  const hotels: HotelLocationRow[] = dbHotels.length
+    ? (dbHotels as HotelLocationRow[])
+    : staticHotels.map((hotel) => ({
+        id: hotel.id,
+        slug: hotel.slug,
+        name: hotel.name,
+        heroImage: hotel.heroImage,
+        description: hotel.description,
+        zoneId: hotel.zoneId,
+        zone: { name: hotel.zoneName }
+      }));
 
   const hotelLandingContent =
     (hotelLandingSetting?.content as Record<string, Partial<Record<Locale, HotelLandingOverrides>>> | null) ?? {};
@@ -527,50 +569,68 @@ export default async function HotelsDirectoryPage({
   const pageRaw = Number(firstParamValue(resolvedSearchParams?.page) ?? "1");
   const page = Number.isFinite(pageRaw) && pageRaw > 0 ? Math.floor(pageRaw) : 1;
 
-  const zones = Array.from(new Set(hotels.map((hotel) => hotel.zone?.name).filter(Boolean))).sort();
+  const zones = Array.from(new Set(hotels.map((hotel) => hotel.zone?.name).filter((name): name is string => Boolean(name)))).sort();
   const hotelIds = hotels.map((hotel) => hotel.id);
   const hotelZoneIds = Array.from(new Set(hotels.map((hotel) => hotel.zoneId).filter(Boolean)));
-  const primaryAirport = await prisma.transferLocation.findFirst({
-    where: { type: TransferLocationType.AIRPORT, active: true, slug: "puj-airport" },
-    select: { zoneId: true }
-  });
+  const primaryAirport = USE_PUBLIC_STATIC_CATALOG
+    ? null
+    : await prisma.transferLocation
+        .findFirst({
+          where: { type: TransferLocationType.AIRPORT, active: true, slug: "puj-airport" },
+          select: { zoneId: true }
+        })
+        .catch((error) => {
+          console.warn("[HotelsDirectoryPage] Falling back without primary airport", error);
+          return null;
+        });
   const [routePriceRows, overrideRows] = primaryAirport
     ? await Promise.all([
-        prisma.transferRoutePrice.findMany({
-          where: {
-            route: {
-              active: true,
-              OR: [
-                { zoneAId: primaryAirport.zoneId, zoneBId: { in: hotelZoneIds } },
-                { zoneBId: primaryAirport.zoneId, zoneAId: { in: hotelZoneIds } }
-              ]
+        prisma.transferRoutePrice
+          .findMany({
+            where: {
+              route: {
+                active: true,
+                OR: [
+                  { zoneAId: primaryAirport.zoneId, zoneBId: { in: hotelZoneIds } },
+                  { zoneBId: primaryAirport.zoneId, zoneAId: { in: hotelZoneIds } }
+                ]
+              },
+              vehicle: { active: true }
             },
-            vehicle: { active: true }
-          },
-          select: {
-            price: true,
-            route: { select: { zoneAId: true, zoneBId: true } },
-            vehicle: { select: { maxPax: true, active: true } }
-          }
-        }),
-        prisma.transferRoutePriceOverride.findMany({
-          where: {
-            OR: [{ destinationLocationId: { in: hotelIds } }, { originLocationId: { in: hotelIds } }],
-            vehicle: { active: true }
-          },
-          select: {
-            price: true,
-            originLocationId: true,
-            destinationLocationId: true,
-            vehicle: { select: { maxPax: true, active: true } }
-          }
-        })
+            select: {
+              price: true,
+              route: { select: { zoneAId: true, zoneBId: true } },
+              vehicle: { select: { maxPax: true, active: true } }
+            }
+          })
+          .catch((error) => {
+            console.warn("[HotelsDirectoryPage] Falling back without route prices", error);
+            return [];
+          }),
+        prisma.transferRoutePriceOverride
+          .findMany({
+            where: {
+              OR: [{ destinationLocationId: { in: hotelIds } }, { originLocationId: { in: hotelIds } }],
+              vehicle: { active: true }
+            },
+            select: {
+              price: true,
+              originLocationId: true,
+              destinationLocationId: true,
+              vehicle: { select: { maxPax: true, active: true } }
+            }
+          })
+          .catch((error) => {
+            console.warn("[HotelsDirectoryPage] Falling back without transfer price overrides", error);
+            return [];
+          })
       ])
     : [[], []];
   const { zonePriceMap, hotelPriceMap } = buildTransferPriceMap(primaryAirport?.zoneId ?? null, routePriceRows, overrideRows);
 
   const hotelCards: HotelCardInfo[] = hotels.map((hotel) => {
     const zoneName = hotel.zone?.name ?? "Punta Cana";
+    const staticHotel = staticHotelBySlug.get(hotel.slug);
     const localizedLanding = hotelLandingContent[hotel.slug]?.[locale];
     const fallbackLanding =
       hotelLandingContent[hotel.slug]?.es ??
@@ -592,12 +652,12 @@ export default async function HotelsDirectoryPage({
       localizedDescription ||
       hotel.description ||
       `${hotel.name} in ${zoneName} with all-inclusive options and direct quote support.`;
-    const amenities = (localizedLanding?.amenities ?? fallbackLanding?.amenities ?? []).filter(Boolean);
+    const amenities = (localizedLanding?.amenities ?? fallbackLanding?.amenities ?? staticHotel?.amenities ?? []).filter(Boolean);
     const experienceTags = getExperienceTags(
       [hotel.name, zoneName, descriptionSource, amenities.join(" ")].filter(Boolean).join(" ")
     );
     const routePriceKey = primaryAirport ? getRouteKey(primaryAirport.zoneId, hotel.zoneId) : "";
-    const transferPrice = hotelPriceMap.get(hotel.id) ?? zonePriceMap.get(routePriceKey) ?? null;
+    const transferPrice = hotelPriceMap.get(hotel.id) ?? zonePriceMap.get(routePriceKey) ?? staticHotel?.transferPriceFrom ?? null;
     return {
       slug: hotel.slug,
       name: hotel.name,
@@ -654,6 +714,57 @@ export default async function HotelsDirectoryPage({
   const featuredHotels = [...hotelCards]
     .sort((a, b) => b.rating - a.rating || b.reviews - a.reviews)
     .slice(0, 3);
+  const featuredHotelVisuals =
+    featuredHotels.length > 0
+      ? featuredHotels.map((hotel) => ({
+          slug: hotel.slug,
+          href: getHotelHref(hotel.slug, locale),
+          name: hotel.name,
+          heroImage: hotel.heroImage,
+          propertyTypeLabel: hotel.propertyTypeLabel,
+          zoneName: hotel.zoneName
+        }))
+      : [
+          {
+            slug: "mercatrip-stays",
+            href: "#hotel-search",
+            name:
+              locale === "es"
+                ? "Alojamientos verificados Mercatrip"
+                : locale === "fr"
+                  ? "Sejours verifies Mercatrip"
+                  : "Verified Mercatrip stays",
+            heroImage: "/mercatrip/footer-travelers.webp",
+            propertyTypeLabel: t.propertyHotel,
+            zoneName: "Punta Cana"
+          },
+          {
+            slug: "mercatrip-beach",
+            href: transfersHref,
+            name:
+              locale === "es"
+                ? "Hotel + traslado coordinado"
+                : locale === "fr"
+                  ? "Hotel + transfert coordonne"
+                  : "Hotel + coordinated transfer",
+            heroImage: "/mercatrip/hero-transfer.webp",
+            propertyTypeLabel: t.propertyResort,
+            zoneName: "PUJ"
+          },
+          {
+            slug: "mercatrip-experiences",
+            href: toursHref,
+            name:
+              locale === "es"
+                ? "Estadia con tours cercanos"
+                : locale === "fr"
+                  ? "Sejour avec excursions proches"
+                  : "Stay with nearby tours",
+            heroImage: "/mercatrip/hero-catamaran.webp",
+            propertyTypeLabel: t.experienceBeachfront,
+            zoneName: "Caribe"
+          }
+        ];
   const propertyOptions = [
     { value: "", label: t.propertyAll },
     { value: "hotel", label: t.propertyHotel },
@@ -731,25 +842,26 @@ export default async function HotelsDirectoryPage({
   return (
     <div className="travel-surface mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <StructuredData data={listSchema} />
-      <header className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl">
+      <header className="overflow-hidden rounded-[2rem] border border-[#d8eeee] bg-brand shadow-[0_28px_90px_rgba(0,61,82,0.22)]">
         <div className="grid min-h-[430px] lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
+          <div className="relative flex flex-col justify-between gap-8 p-6 text-white sm:p-8 lg:p-10">
+            <div className="absolute inset-x-0 bottom-0 h-1 bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" aria-hidden />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700">{t.heroEyebrow}</p>
-              <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-slate-950 sm:text-5xl">
+              <p className="text-xs font-black uppercase tracking-[0.35em] text-brand-soft">{t.heroEyebrow}</p>
+              <h1 className="mt-4 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
                 {t.title}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">{t.subtitle}</p>
+              <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-white/80">{t.subtitle}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#hotel-search"
-                  className="rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="rounded-full bg-white px-5 py-3 text-sm font-black text-brand transition hover:bg-[#eefafa]"
                 >
                   {t.heroPrimary}
                 </a>
                 <a
                   href="#hotel-zones"
-                  className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-500"
+                  className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-black text-white transition hover:bg-white/20"
                 >
                   {t.heroSecondary}
                 </a>
@@ -757,20 +869,20 @@ export default async function HotelsDirectoryPage({
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[t.heroTrust1, t.heroTrust2, t.heroTrust3].map((item) => (
-                <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="text-sm font-semibold leading-5 text-slate-900">{item}</p>
+                <div key={item} className="rounded-2xl border border-white/20 bg-white/10 p-4">
+                  <p className="text-sm font-semibold leading-5 text-white/90">{item}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="relative min-h-[340px] bg-slate-100">
+          <div className="relative min-h-[340px] bg-[#003244]">
             <div className="absolute inset-0 grid grid-cols-2 gap-2 p-3">
-              {featuredHotels.map((hotel, index) => (
+              {featuredHotelVisuals.map((hotel, index) => (
                 <Link
                   key={hotel.slug}
-                  href={getHotelHref(hotel.slug, locale)}
-                  className={`group relative overflow-hidden rounded-[1.6rem] bg-slate-200 ${
+                  href={hotel.href}
+                  className={`group relative overflow-hidden rounded-[1.4rem] bg-slate-200 ring-1 ring-white/20 ${
                     index === 0 ? "col-span-2 row-span-2" : ""
                   }`}
                 >
@@ -794,9 +906,9 @@ export default async function HotelsDirectoryPage({
                 </Link>
               ))}
             </div>
-            <div className="absolute right-6 top-6 rounded-2xl border border-white/30 bg-white/90 p-4 shadow-xl backdrop-blur">
-              <p className="text-3xl font-semibold text-slate-950">{hotels.length}+</p>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Stays</p>
+            <div className="absolute right-6 top-6 rounded-2xl border border-white/25 bg-white/90 p-4 shadow-xl backdrop-blur">
+              <p className="text-3xl font-black text-brand">{hotels.length}+</p>
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">Mercatrip stays</p>
             </div>
           </div>
         </div>
@@ -834,7 +946,7 @@ export default async function HotelsDirectoryPage({
           </Link>
           <Link
             href="/contact"
-            className="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800 transition hover:bg-emerald-100"
+            className="rounded-full border border-[#bdecef] bg-[#e8fbfb] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-[#d6f6f7]"
           >
             {locale === "es" ? "Solicitar alojamiento" : locale === "fr" ? "Demander hebergement" : "Request stay"}
           </Link>
@@ -931,7 +1043,7 @@ export default async function HotelsDirectoryPage({
           <span>
             <span className="font-semibold text-slate-900">{sortedHotels.length}</span> {t.resultsLabel}
           </span>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+          <span className="rounded-full border border-[#bdecef] bg-[#e8fbfb] px-3 py-1 text-xs font-semibold text-brand">
             {t.trustedTitle}
           </span>
         </div>
@@ -976,8 +1088,8 @@ export default async function HotelsDirectoryPage({
                 href={href}
                 className={
                   active
-                    ? "shrink-0 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
-                    : "shrink-0 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800 transition hover:border-emerald-300"
+                    ? "shrink-0 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white"
+                    : "shrink-0 rounded-full border border-[#bdecef] bg-[#e8fbfb] px-4 py-2 text-xs font-semibold text-brand transition hover:border-brand-soft"
                 }
               >
                 {option.label}
@@ -1107,7 +1219,7 @@ export default async function HotelsDirectoryPage({
                             {hotel.experienceTags.slice(0, 3).map((tag) => (
                               <span
                                 key={`${hotel.slug}-${tag}`}
-                                className="rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800"
+                                className="rounded-full border border-[#bdecef] bg-[#e8fbfb] px-2.5 py-1 text-[11px] font-semibold text-brand"
                               >
                                 {getExperienceLabel(tag, locale)}
                               </span>
@@ -1124,10 +1236,10 @@ export default async function HotelsDirectoryPage({
                         </div>
 
                         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
                             {t.availableNowLabel}
                           </p>
-                          <p className="mt-1 text-sm font-semibold text-emerald-700">
+                          <p className="mt-1 text-sm font-semibold text-brand">
                             {hotel.roomsLeft} {t.leftLabel}
                           </p>
                           <p className="mt-3 text-sm text-slate-500">
@@ -1150,7 +1262,7 @@ export default async function HotelsDirectoryPage({
                           {hotel.transferPrice ? (
                             <Link
                               href={hotel.transferHref}
-                              className="mt-2 inline-flex w-full items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-center text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                              className="mt-2 inline-flex w-full items-center justify-center rounded-xl border border-[#bdecef] bg-[#e8fbfb] px-3 py-2 text-center text-xs font-semibold text-brand transition hover:bg-[#d6f6f7]"
                             >
                               {locale === "es"
                                 ? `Añadir traslado desde PUJ desde $${hotel.transferPrice}`

@@ -164,8 +164,8 @@ export async function sendWorkplaceChatMessageAction(formData: FormData) {
     }))
   );
 
-  const senderName = context.user.name || context.user.email || "Equipo Funjet";
-  const senderDepartment = context.employee?.department?.name ?? (context.isAdmin ? "Administracion Funjet" : "Workplace");
+  const senderName = context.user.name || context.user.email || "Equipo Mercatrip";
+  const senderDepartment = context.employee?.department?.name ?? (context.isAdmin ? "Administracion Mercatrip" : "Workplace");
   const senderPosition = context.employee?.jobTitle ?? (context.isAdmin ? "Super Admin" : "Equipo interno");
   const senderAvatarUrl = context.employee?.avatarUrl ?? null;
 

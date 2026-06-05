@@ -11,7 +11,7 @@ import {
 } from "./actions";
 
 export const metadata = {
-  title: "Gestor de Clientes de Honor | Funjet"
+  title: "Gestor de Clientes de Honor | Mercatrip"
 };
 
 export default async function AdminHonorClientsPage() {
@@ -62,7 +62,7 @@ export default async function AdminHonorClientsPage() {
               required
               rows={3}
               className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:border-amber-400 focus:outline-none"
-              placeholder="Gracias por confiar en Funjet desde el inicio."
+              placeholder="Gracias por confiar en Mercatrip desde el inicio."
             />
           </div>
           <div className="space-y-2">

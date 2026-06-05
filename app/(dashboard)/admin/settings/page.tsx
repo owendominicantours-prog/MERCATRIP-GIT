@@ -127,7 +127,7 @@ export default async function AdminSettingsPage() {
         cta: homeContent.transferBanner?.cta ?? t("home.transferBanner.cta"),
         backgroundImage:
           homeContent.transferBanner?.backgroundImage ??
-          "https://cfplxlfjp1i96vih.public.blob.vercel-storage.com/transfer/banner%20%20%20%20transfer.jpeg"
+          "/mercatrip/hero-transfer.webp"
       },
       about: {
         label: homeContent.about?.label ?? t("home.section.about.label"),

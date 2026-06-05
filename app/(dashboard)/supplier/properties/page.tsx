@@ -178,7 +178,7 @@ export default async function SupplierPropertiesPage({ searchParams }: SupplierP
             <p className={labelClass}>Nueva propiedad</p>
             <h2 className="mt-2 text-2xl font-semibold text-slate-950">Ficha profesional para revision</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              No se publica automaticamente. La informacion queda lista para que Funjet valide, edite y conecte la
+              No se publica automaticamente. La informacion queda lista para que Mercatrip valide, edite y conecte la
               propiedad con ventas.
             </p>
           </div>
@@ -316,7 +316,7 @@ export default async function SupplierPropertiesPage({ searchParams }: SupplierP
               </label>
               <label className="block">
                 <span className={labelClass}>Notas internas</span>
-                <textarea name="internalNotes" rows={4} className={fieldClass} placeholder="Cualquier detalle que Funjet debe saber antes de publicar." />
+                <textarea name="internalNotes" rows={4} className={fieldClass} placeholder="Cualquier detalle que Mercatrip debe saber antes de publicar." />
               </label>
             </div>
           </FormBlock>

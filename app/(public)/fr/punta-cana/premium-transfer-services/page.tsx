@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = `${FUNJET_URL}/fr${path}`;
   const image = content.heroBackgroundImage || "/transfer/suv.png";
   const seoTitle = ensureLeadingCapital(
-    buildPremiumTransferSeoTitle("fr", content.seoTitle ?? "Punta Cana Premium Transfer Services | Funjet")
+    buildPremiumTransferSeoTitle("fr", content.seoTitle ?? "Punta Cana Premium Transfer Services | Mercatrip")
   );
   const seoDescription = buildPremiumTransferSeoDescription("fr", content.seoDescription);
   return {
@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: "fr_FR",
       images: [image]

@@ -15,7 +15,7 @@ import BlogLibraryClient from "@/components/blog/BlogLibraryClient";
 import type { ReactNode } from "react";
 
 const BASE_URL = "https://funjet.tours";
-const EDITORIAL_AUTHOR_NAME = "Departamento de Inteligencia Editorial Funjet";
+const EDITORIAL_AUTHOR_NAME = "Departamento de Inteligencia Editorial Mercatrip";
 const EDITORIAL_AUTHOR_URL = `${BASE_URL}/en/editorial-team`;
 const EDITORIAL_AUTHOR_SCHEMA = {
   "@type": "Organization",
@@ -917,7 +917,7 @@ const AUTHOR_BOX_COPY = {
     label: "Responsable editorial",
     title: EDITORIAL_AUTHOR_NAME,
     body:
-      "Unidad central de analisis y difusion tecnica de Funjet. El departamento transforma datos de logistica, mercado y tecnologia en informacion accionable para viajeros y agencias aliadas.",
+      "Unidad central de analisis y difusion tecnica de Mercatrip. El departamento transforma datos de logistica, mercado y tecnologia en informacion accionable para viajeros y agencias aliadas.",
     link: "Ver equipo editorial",
     verify: "Verificar datos",
     ethics: "Etica editorial",
@@ -927,7 +927,7 @@ const AUTHOR_BOX_COPY = {
     label: "Editorial responsibility",
     title: EDITORIAL_AUTHOR_NAME,
     body:
-      "Funjet central technical analysis and publishing unit. The department turns logistics, market and technology data into actionable information for travelers and allied agencies.",
+      "Mercatrip central technical analysis and publishing unit. The department turns logistics, market and technology data into actionable information for travelers and allied agencies.",
     link: "View editorial team",
     verify: "Verify data",
     ethics: "Editorial ethics",
@@ -937,7 +937,7 @@ const AUTHOR_BOX_COPY = {
     label: "Responsabilite editoriale",
     title: EDITORIAL_AUTHOR_NAME,
     body:
-      "Unite centrale d'analyse technique et de publication de Funjet. Le departement transforme les donnees de logistique, marche et technologie en informations utiles.",
+      "Unite centrale d'analyse technique et de publication de Mercatrip. Le departement transforme les donnees de logistique, marche et technologie en informations utiles.",
     link: "Voir l'equipe editoriale",
     verify: "Verifier les donnees",
     ethics: "Ethique editoriale",
@@ -952,7 +952,7 @@ const renderEditorialAuthorBox = (locale: BlogLocale) => {
     <aside id="editorial-author" className="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-slate-50 p-6 shadow-sm">
       <div className="flex gap-4">
         <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white bg-white shadow-sm">
-          <Image src="/logo.png" alt="Funjet" fill sizes="56px" className="object-contain p-2" />
+          <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" fill sizes="56px" className="object-contain p-2" />
         </div>
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.35em] text-sky-700">{copy.label}</p>
@@ -980,7 +980,7 @@ const renderEditorialAuthorBox = (locale: BlogLocale) => {
 
 const LABELS = {
   es: {
-    listTitle: "Funjet News & Market Intelligence",
+    listTitle: "Mercatrip News & Market Intelligence",
     listSubtitle: "Analisis de mercado, logistica turistica, precios y senales operativas para viajeros y agencias.",
     newsroomEyebrow: "Newsroom institucional",
     tickerLabel: "Ultima hora",
@@ -1000,12 +1000,12 @@ const LABELS = {
     detailTours: "Tours recomendados",
     detailHotels: "Hoteles recomendados",
     detailHotelsBody: "Seleccionados de nuestro inventario real con fotos cargadas por nuestro equipo.",
-    analyzedBy: "Analizado por el Departamento de Inteligencia Editorial de Funjet",
+    analyzedBy: "Analizado por el Departamento de Inteligencia Editorial de Mercatrip",
     published: "Publicado",
     updated: "Actualizado",
     minutesAgo: "hace 2 horas",
     print: "Imprimir / PDF",
-    caption: "Imagen editorial usada como referencia visual para el analisis turistico y logistico de Funjet.",
+    caption: "Imagen editorial usada como referencia visual para el analisis turistico y logistico de Mercatrip.",
     sidebarTitle: "Inteligencia operativa",
     sidebarItems: ["Precios y disponibilidad", "Rutas y traslados", "Senales de demanda"],
     contextualTitle: "Recursos editoriales relacionados",
@@ -1025,7 +1025,7 @@ const LABELS = {
     newsroomNote: "Este reporte fue preparado para lectores, agencias y sistemas de busqueda que necesitan informacion clara, verificable y accionable."
   },
   en: {
-    listTitle: "Funjet News & Market Intelligence",
+    listTitle: "Mercatrip News & Market Intelligence",
     listSubtitle: "Tourism market analysis, logistics signals, pricing intelligence, and operational updates for travelers and agencies.",
     newsroomEyebrow: "Institutional newsroom",
     tickerLabel: "Breaking",
@@ -1045,12 +1045,12 @@ const LABELS = {
     detailTours: "Recommended tours",
     detailHotels: "Recommended hotels",
     detailHotelsBody: "Selected from our live inventory with images uploaded by our team.",
-    analyzedBy: "Analyzed by the Funjet Editorial Intelligence Department",
+    analyzedBy: "Analyzed by the Mercatrip Editorial Intelligence Department",
     published: "Published",
     updated: "Updated",
     minutesAgo: "2 hours ago",
     print: "Print / PDF",
-    caption: "Editorial image used as visual reference for Funjet tourism and logistics analysis.",
+    caption: "Editorial image used as visual reference for Mercatrip tourism and logistics analysis.",
     sidebarTitle: "Operational intelligence",
     sidebarItems: ["Pricing and availability", "Routes and transfers", "Demand signals"],
     contextualTitle: "Related editorial resources",
@@ -1070,7 +1070,7 @@ const LABELS = {
     newsroomNote: "This report is prepared for readers, agencies, and search systems that need clear, verifiable, and actionable information."
   },
   fr: {
-    listTitle: "Funjet News & Market Intelligence",
+    listTitle: "Mercatrip News & Market Intelligence",
     listSubtitle: "Analyse du marche touristique, signaux logistiques, intelligence tarifaire et mises a jour operationnelles.",
     newsroomEyebrow: "Newsroom institutionnelle",
     tickerLabel: "Derniere minute",
@@ -1090,12 +1090,12 @@ const LABELS = {
     detailTours: "Tours recommandes",
     detailHotels: "Hotels recommandes",
     detailHotelsBody: "Selectionnes depuis notre inventaire reel avec des photos telechargees par notre equipe.",
-    analyzedBy: "Analyse par le Departement d'intelligence editoriale de Funjet",
+    analyzedBy: "Analyse par le Departement d'intelligence editoriale de Mercatrip",
     published: "Publie",
     updated: "Mis a jour",
     minutesAgo: "il y a 2 heures",
     print: "Imprimer / PDF",
-    caption: "Image editoriale utilisee comme reference visuelle pour l'analyse touristique et logistique de Funjet.",
+    caption: "Image editoriale utilisee comme reference visuelle pour l'analyse touristique et logistique de Mercatrip.",
     sidebarTitle: "Intelligence operationnelle",
     sidebarItems: ["Prix et disponibilite", "Routes et transferts", "Signaux de demande"],
     contextualTitle: "Ressources editoriales associees",
@@ -1140,7 +1140,7 @@ const toDate = (value?: Date | string | null) => {
 
 const formatNewsDate = (value: Date | string | null | undefined, locale: BlogLocale) => {
   const date = toDate(value);
-  if (!date) return "Funjet";
+  if (!date) return "Mercatrip";
   const localeCode = locale === "es" ? "es-DO" : locale === "fr" ? "fr-FR" : "en-US";
   return new Intl.DateTimeFormat(localeCode, {
     day: "2-digit",
@@ -1311,7 +1311,7 @@ const renderNewsArticleLayout = ({
 
           <aside className="rounded-[2rem] border border-slate-200 bg-slate-950 p-6 text-white shadow-sm">
             <div className="relative h-14 w-14 overflow-hidden rounded-2xl border border-white/20 bg-white">
-              <Image src="/logo.png" alt="Funjet" fill sizes="56px" className="object-contain p-2" />
+              <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" fill sizes="56px" className="object-contain p-2" />
             </div>
             <p className="mt-5 text-xs font-black uppercase tracking-[0.3em] text-sky-300">{labels.dataDesk}</p>
             <h2 className="mt-3 text-2xl font-black leading-tight">{labels.analyzedBy}</h2>
@@ -1426,14 +1426,14 @@ export async function getBlogList(locale: "es" | "en" | "fr") {
 
 export async function buildBlogMetadata(locale: "es" | "en" | "fr"): Promise<Metadata> {
   const titleMap = {
-    es: "Funjet News & Market Intelligence",
-    en: "Funjet News & Market Intelligence",
-    fr: "Funjet News & Market Intelligence"
+    es: "Mercatrip News & Market Intelligence",
+    en: "Mercatrip News & Market Intelligence",
+    fr: "Mercatrip News & Market Intelligence"
   } as const;
   const descriptionMap = {
-    es: "Newsroom institucional de Funjet con analisis de mercado, logistica turistica y actualizaciones operativas.",
-    en: "Institutional Funjet newsroom for tourism market analysis, logistics intelligence, and operational updates.",
-    fr: "Newsroom institutionnelle Funjet pour analyse marche, logistique touristique et mises a jour operationnelles."
+    es: "Newsroom institucional de Mercatrip con analisis de mercado, logistica turistica y actualizaciones operativas.",
+    en: "Institutional Mercatrip newsroom for tourism market analysis, logistics intelligence, and operational updates.",
+    fr: "Newsroom institutionnelle Mercatrip pour analyse marche, logistique touristique et mises a jour operationnelles."
   } as const;
 
   return {
@@ -1487,7 +1487,7 @@ export async function buildBlogPostMetadata(slug: string, locale: "es" | "en" | 
   });
 
   if (!post) {
-    return { title: "Blog | Funjet" };
+    return { title: "Blog | Mercatrip" };
   }
 
   const translation = post.translations[0];
@@ -1672,7 +1672,7 @@ export async function renderBlogDetail(slug: string, locale: "es" | "en" | "fr")
           author: EDITORIAL_AUTHOR_SCHEMA,
           publisher: {
             "@type": "Organization",
-            name: "Funjet",
+            name: "Mercatrip",
             logo: {
               "@type": "ImageObject",
               url: `${BASE_URL}/logo.png`
@@ -1863,7 +1863,7 @@ export async function renderBlogDetail(slug: string, locale: "es" | "en" | "fr")
         author: EDITORIAL_AUTHOR_SCHEMA,
         publisher: {
           "@type": "Organization",
-          name: "Funjet",
+          name: "Mercatrip",
           logo: {
             "@type": "ImageObject",
             url: `${BASE_URL}/logo.png`

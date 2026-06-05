@@ -167,7 +167,7 @@ const shouldShowCatalog = (searchParams: Record<string, string | string[] | unde
 const COPY: Record<Locale, DiscoveryCopy> = {
   es: {
     title: "ProDiscovery",
-    subtitle: "El espacio de Funjet para comparar experiencias, traslados y hoteles antes de reservar.",
+    subtitle: "El espacio de Mercatrip para comparar experiencias, traslados y hoteles antes de reservar.",
     heroEyebrow: "Reviews, rankings y reserva segura",
     heroTitle: "Descubre que reservar con datos reales, no con promesas vacias",
     heroBody: "Compara tours, traslados y hoteles con resenas verificadas, fotos reales, precios visibles y acceso directo a la reserva.",
@@ -179,7 +179,7 @@ const COPY: Record<Locale, DiscoveryCopy> = {
     categoryTitle: "Explora por intencion",
     categoryBody: "Entra directo al tipo de decision que necesitas resolver.",
     decisionTitle: "Por que usar ProDiscovery",
-    decisionBody: "Te ayuda a comparar sin perderte: opiniones reales, precio visible y reserva conectada a Funjet.",
+    decisionBody: "Te ayuda a comparar sin perderte: opiniones reales, precio visible y reserva conectada a Mercatrip.",
     listTitle: "Compara todas las opciones",
     searchPlaceholder: "Buscar por tour, hotel, traslado o zona",
     transferSearchPlaceholder: "Buscar por hotel, ruta, aeropuerto o zona",
@@ -237,7 +237,7 @@ const COPY: Record<Locale, DiscoveryCopy> = {
   },
   en: {
     title: "ProDiscovery",
-    subtitle: "The Funjet space to compare experiences, transfers, and hotels before booking.",
+    subtitle: "The Mercatrip space to compare experiences, transfers, and hotels before booking.",
     heroEyebrow: "Reviews, rankings and secure booking",
     heroTitle: "Know what to book with real signals, not empty promises",
     heroBody: "Compare tours, transfers, and hotels with verified reviews, real photos, visible prices, and direct booking access.",
@@ -249,7 +249,7 @@ const COPY: Record<Locale, DiscoveryCopy> = {
     categoryTitle: "Explore by intent",
     categoryBody: "Go straight to the decision you need to solve.",
     decisionTitle: "Why use ProDiscovery",
-    decisionBody: "Compare without getting lost: real reviews, visible pricing, and booking connected to Funjet.",
+    decisionBody: "Compare without getting lost: real reviews, visible pricing, and booking connected to Mercatrip.",
     listTitle: "Compare every option",
     searchPlaceholder: "Search by tour, hotel, transfer, or area",
     transferSearchPlaceholder: "Search by hotel, route, airport, or area",
@@ -307,7 +307,7 @@ const COPY: Record<Locale, DiscoveryCopy> = {
   },
   fr: {
     title: "ProDiscovery",
-    subtitle: "L espace Funjet pour comparer excursions, transferts et hotels avant de reserver.",
+    subtitle: "L espace Mercatrip pour comparer excursions, transferts et hotels avant de reserver.",
     heroEyebrow: "Avis, classements et reservation securisee",
     heroTitle: "Decidez quoi reserver avec des signaux reels",
     heroBody: "Comparez excursions, transferts et hotels avec avis verifies, vraies photos, prix visibles et acces direct a la reservation.",
@@ -319,7 +319,7 @@ const COPY: Record<Locale, DiscoveryCopy> = {
     categoryTitle: "Explorer par intention",
     categoryBody: "Allez directement a la decision que vous voulez prendre.",
     decisionTitle: "Pourquoi utiliser ProDiscovery",
-    decisionBody: "Comparez sans vous perdre: avis reels, prix visibles et reservation connectee a Funjet.",
+    decisionBody: "Comparez sans vous perdre: avis reels, prix visibles et reservation connectee a Mercatrip.",
     listTitle: "Comparer toutes les options",
     searchPlaceholder: "Rechercher tour, hotel, transfert ou zone",
     transferSearchPlaceholder: "Rechercher hotel, trajet, aeroport ou zone",
@@ -600,7 +600,7 @@ async function ProDiscoveryCatalogPage({ locale, searchParams = {} }: Props) {
               : "Confirmacion rapida"
       ],
       bookingLabel: locale === "fr" ? "Reservation directe" : locale === "en" ? "Direct booking" : "Reserva directa",
-      trustLabel: locale === "fr" ? "Operado por Funjet" : locale === "en" ? "Operated by Funjet" : "Operado por Funjet",
+      trustLabel: locale === "fr" ? "Operado por Mercatrip" : locale === "en" ? "Operated by Mercatrip" : "Operado por Mercatrip",
       image: firstImage(tour.heroImage, tour.gallery),
       schemaImages: buildSchemaImageCollage([tour.heroImage, ...gallery], ["/fototours/fotosimple.jpg"]),
       rating: round1(ratingData.average || 0),
@@ -694,7 +694,7 @@ async function ProDiscoveryCatalogPage({ locale, searchParams = {} }: Props) {
       decisionHighlights: [
         zoneName || "Punta Cana",
         locale === "fr" ? "Acces aux transferts" : locale === "en" ? "Transfer access" : "Acceso a traslados",
-        locale === "fr" ? "Vendu via Funjet" : locale === "en" ? "Sold via Funjet" : "Vendido por Funjet"
+        locale === "fr" ? "Vendu via Mercatrip" : locale === "en" ? "Sold via Mercatrip" : "Vendido por Mercatrip"
       ],
       bookingLabel: locale === "fr" ? "Voir options" : locale === "en" ? "View options" : "Ver opciones",
       trustLabel: locale === "fr" ? "Cross-sell hotel + transfert" : locale === "en" ? "Hotel + transfer cross-sell" : "Hotel + traslado",
@@ -1016,7 +1016,7 @@ async function ProDiscoveryCatalogPage({ locale, searchParams = {} }: Props) {
       {
         "@type": "Organization",
         "@id": `${FUNJET_URL}#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: FUNJET_URL,
         logo: `${FUNJET_URL}/logo.png`,
         sameAs: SAME_AS_URLS
@@ -1024,7 +1024,7 @@ async function ProDiscoveryCatalogPage({ locale, searchParams = {} }: Props) {
       {
         "@type": "LocalBusiness",
         "@id": `${FUNJET_URL}#localbusiness`,
-        name: "ProDiscovery by Funjet",
+        name: "ProDiscovery by Mercatrip",
         url: pageUrl,
         image: `${FUNJET_URL}/logo.png`,
         description: keywordDescription,

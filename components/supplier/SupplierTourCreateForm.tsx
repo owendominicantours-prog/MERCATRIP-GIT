@@ -1209,7 +1209,7 @@ export function SupplierTourCreateForm({
 
                     className={baseInputClass}
 
-                    placeholder="Safari Funjet en Punta Cana"
+                    placeholder="Safari Mercatrip en Punta Cana"
 
                     required
 
@@ -2759,7 +2759,7 @@ export function SupplierTourCreateForm({
           <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
             <div className="grid gap-5 bg-slate-950 p-6 text-white lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.36em] text-sky-200">Constructor Funjet</p>
+                <p className="text-xs font-black uppercase tracking-[0.36em] text-sky-200">Constructor Mercatrip</p>
                 <h2 className="mt-3 text-3xl font-black tracking-tight">Construye un tour listo para vender</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
                   Crea una ficha clara para revisión humana: contenido comercial, precio, disponibilidad, fotos, pickup y políticas.
@@ -3064,7 +3064,7 @@ export function SupplierTourCreateForm({
           <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg">
             <h3 className="text-lg font-semibold">Acepta las condiciones</h3>
             <p className="mt-3 text-sm text-slate-600">
-              Para enviar tu tour a revisión es necesario que aceptes los términos del ecosistema Funjet. Al hacerlo autorizas que el sistema traduzca automáticamente el contenido antes de publicarlo en otros idiomas.
+              Para enviar tu tour a revisión es necesario que aceptes los términos del ecosistema Mercatrip. Al hacerlo autorizas que el sistema traduzca automáticamente el contenido antes de publicarlo en otros idiomas.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button

@@ -126,7 +126,7 @@ async function buildTransferSchemaPreview(slug: string, locale: Locale): Promise
         : `Private transfer to ${localizedLanding.hotelName}`,
     provider: {
       "@type": "TravelAgency",
-      name: "Funjet",
+      name: "Mercatrip",
       url: "https://funjet.tours",
       logo: "https://funjet.tours/icon.png",
       sameAs: SAME_AS_URLS
@@ -172,7 +172,7 @@ async function buildTransferSchemaPreview(slug: string, locale: Locale): Promise
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     "@id": `${FUNJET_URL}#organization`,
-    name: "Funjet",
+    name: "Mercatrip",
     url: "https://funjet.tours",
     logo: "https://funjet.tours/icon.png",
     image: [toAbsoluteImageUrl(localizedLanding.heroImage)],
@@ -610,7 +610,7 @@ export default async function AdminSchemaManagerPage({ searchParams }: Props) {
                 <div className="grid gap-4 md:grid-cols-2">
                   <label className="text-sm text-slate-600">
                     Provider name
-                    <input name="provider_name" defaultValue={override?.providerName ?? "Funjet"} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2" />
+                    <input name="provider_name" defaultValue={override?.providerName ?? "Mercatrip"} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2" />
                   </label>
                   <label className="text-sm text-slate-600">
                     Provider image/logo

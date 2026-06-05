@@ -109,7 +109,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Barcelo Bavaro Palace"),
     trustBadges: ["Confirmacion inmediata", "Vehiculos certificados sanitariamente", "Soporte 24/7 en espanol e ingles"],
     faq: buildFaq("Barcelo Bavaro Palace"),
-    seoTitle: "PUJ to Barcelo Bavaro Palace private transfer | Funjet",
+    seoTitle: "PUJ to Barcelo Bavaro Palace private transfer | Mercatrip",
     metaDescription: "PUJ to Barcelo Bavaro Palace private ride with spacious vehicle, bilingual driver, and instant confirmation. Fixed rate, no hidden fees.",
     keywords: [
       "transfer PUJ Bavaro Palace",
@@ -139,7 +139,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Republica"),
     trustBadges: ["Grupo privado garantizado", "Soporte en vivo 24/7", "Vehiculos sanitizados"],
     faq: buildFaq("Riu Republica"),
-    seoTitle: "Transfer PUJ to Riu Republica private ride | Funjet",
+    seoTitle: "Transfer PUJ to Riu Republica private ride | Mercatrip",
     metaDescription: "Transfer PUJ to Riu Republica adults-only resort with certified driver, AC vehicle, and meet-and-greet. Reserve round trip in minutes.",
     keywords: [
       "PUJ Riu Republica transfer",
@@ -265,7 +265,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Majestic Elegance Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Majestic Elegance Punta Cana"),
-    seoTitle: "Transportation from Punta Cana airport to Majestic Elegance | Funjet",
+    seoTitle: "Transportation from Punta Cana airport to Majestic Elegance | Mercatrip",
     metaDescription: "Transportation from Punta Cana airport to Majestic Elegance with private driver, flight tracking, and fixed pricing. Door-to-lobby service with 24/7 support.",
     keywords: [
       "PUJ Majestic Elegance transfer",
@@ -299,7 +299,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Majestic Mirage Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Majestic Mirage Punta Cana"),
-    seoTitle: "PUJ to Majestic Mirage private transfer | Funjet",
+    seoTitle: "PUJ to Majestic Mirage private transfer | Mercatrip",
     metaDescription: "Private PUJ transfer to Majestic Mirage with premium SUV/van options, flight tracking, and WhatsApp support. Direct hotel drop-off.",
     keywords: [
       "Majestic Mirage transfer",
@@ -362,7 +362,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Grand Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Grand Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Bahia Principe Grand Punta Cana con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: [
       "PUJ Bahia Principe Grand transfer",
@@ -392,7 +392,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Luxury Ambar"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Luxury Ambar"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Ambar | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Ambar | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Bahia Principe Luxury Ambar con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: ["Bahia Principe Luxury Ambar transfer", "PUJ Bahia Principe Luxury Ambar", "transfer premium Bahia Principe"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-bahia-principe-luxury-ambar"
@@ -416,7 +416,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Luxury Esmeralda"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Luxury Esmeralda"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Esmeralda | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Esmeralda | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Bahia Principe Luxury Esmeralda con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: ["Bahia Principe Luxury Esmeralda transfer", "transfer PUJ Bahia Principe Luxury Esmeralda", "PUJ Bahia Principe Luxury transfer"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-bahia-principe-luxury-esmeralda"
@@ -461,7 +461,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Melia Caribe Beach Resort"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Melia Caribe Beach Resort"),
-    seoTitle: "Punta Cana airport to Melia Beach Resort transfer | Funjet",
+    seoTitle: "Punta Cana airport to Melia Beach Resort transfer | Mercatrip",
     metaDescription: "Punta Cana airport to Melia Beach Resort private transfer with fixed price, luggage assistance, and direct pickup. 24/7 support door to lobby.",
     keywords: [
       "PUJ Melia Caribe transfer",
@@ -493,7 +493,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Paradisus Palma Real Golf & Spa Resort"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Paradisus Palma Real Golf & Spa Resort"),
-    seoTitle: "Transfer privado PUJ a Paradisus Palma Real | Funjet",
+    seoTitle: "Transfer privado PUJ a Paradisus Palma Real | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Paradisus Palma Real Golf & Spa Resort con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: [
       "PUJ Paradisus Palma Real transfer",
@@ -520,7 +520,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Paradisus Grand Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Paradisus Grand Cana"),
-    seoTitle: "Transfer privado PUJ a Paradisus Grand Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Paradisus Grand Cana | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Paradisus Grand Cana con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: [
       "PUJ Paradisus Grand Cana transfer",
@@ -545,7 +545,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Luxury Ambar"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Luxury Ambar"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Ambar | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Ambar | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Bahia Principe Luxury Ambar con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: ["Bahia Principe Luxury Ambar transfer", "PUJ Bahia Principe Luxury Ambar", "transfer premium Bahia Principe"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-bahia-principe-ambar"
@@ -565,7 +565,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Grand Bavaro"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Grand Bavaro"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Bavaro | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Bavaro | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Bahia Principe Grand Bavaro con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: ["PUJ Bahia Principe Grand Bavaro transfer", "transfer privado Bahia Principe Grand", "Bahia Principe Grand Bavaro transfer"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-bahia-principe-grand-bavaro"
@@ -590,7 +590,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Dreams Macao Beach Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Dreams Macao Beach Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Dreams Macao Beach Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Dreams Macao Beach Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado privado desde el aeropuerto de Punta Cana (PUJ) hasta Dreams Macao Beach Punta Cana con precio fijo, seguimiento de vuelo y asistencia con equipaje. Servicio puerta a puerta con soporte 24/7 y confirmacion inmediata.",
     keywords: [
       "PUJ Dreams Macao transfer",
@@ -617,7 +617,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Barcelo Bavaro Beach"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Barcelo Bavaro Beach"),
-    seoTitle: "Transfer privado PUJ a Barcelo Bavaro Beach | Funjet",
+    seoTitle: "Transfer privado PUJ a Barcelo Bavaro Beach | Mercatrip",
     metaDescription: "Reserva tu traslado privado al Barcelo Bavaro Beach. Sin esperas, conductor con cartel, aire acondicionado y seguimiento de vuelo en tiempo real. Llega a tu hotel en 15 min.",
     keywords: ["PUJ Barcelo Bavaro Beach transfer", "Barcelo Bavaro Beach transfer privado", "transfer Barcelo Bavaro Beach"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-barcelo-bavaro-beach"
@@ -637,7 +637,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Live Aqua Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Live Aqua Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Live Aqua Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Live Aqua Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Live Aqua Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Live Aqua Punta Cana transfer", "Live Aqua Punta Cana transfer privado", "transfer Live Aqua Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-live-aqua-punta-cana"
@@ -657,7 +657,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Margaritaville Cap Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Margaritaville Cap Cana"),
-    seoTitle: "Transfer privado PUJ a Margaritaville Cap Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Margaritaville Cap Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Margaritaville Cap Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Margaritaville Cap Cana transfer", "Margaritaville Cap Cana transfer privado", "transfer Margaritaville Cap Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-margaritaville-cap-cana"
@@ -677,7 +677,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Melia Punta Cana Beach"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Melia Punta Cana Beach"),
-    seoTitle: "Transfer privado PUJ a Melia Punta Cana Beach | Funjet",
+    seoTitle: "Transfer privado PUJ a Melia Punta Cana Beach | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Melia Punta Cana Beach con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: [
       "PUJ Melia Punta Cana Beach transfer",
@@ -703,7 +703,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Nickelodeon Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Nickelodeon Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Nickelodeon Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Nickelodeon Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Nickelodeon Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Nickelodeon Punta Cana transfer", "Nickelodeon Punta Cana transfer privado", "transfer Nickelodeon Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-nickelodeon-punta-cana"
@@ -723,7 +723,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Occidental Caribe"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Occidental Caribe"),
-    seoTitle: "Transfer privado PUJ a Occidental Caribe | Funjet",
+    seoTitle: "Transfer privado PUJ a Occidental Caribe | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Occidental Caribe con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Occidental Caribe transfer", "Occidental Caribe transfer privado", "transfer Occidental Caribe"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-occidental-caribe"
@@ -743,7 +743,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Occidental Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Occidental Punta Cana"),
-    seoTitle: "PUJ airport to Occidental Punta Cana shuttle | Funjet",
+    seoTitle: "PUJ airport to Occidental Punta Cana shuttle | Mercatrip",
     metaDescription: "PUJ airport to Occidental Punta Cana private shuttle with fixed price, flight tracking and bilingual driver. Door-to-lobby transportation with 24/7 support.",
     keywords: [
       "PUJ Occidental Punta Cana transfer",
@@ -771,7 +771,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Ocean Blue And Sand"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Ocean Blue And Sand"),
-    seoTitle: "Transfer privado PUJ a Ocean Blue And Sand | Funjet",
+    seoTitle: "Transfer privado PUJ a Ocean Blue And Sand | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Ocean Blue And Sand con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: [
       "PUJ Ocean Blue And Sand transfer",
@@ -797,7 +797,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Punta Cana Princess"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Punta Cana Princess"),
-    seoTitle: "Transfer privado PUJ a Punta Cana Princess | Funjet",
+    seoTitle: "Transfer privado PUJ a Punta Cana Princess | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Punta Cana Princess con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: [
       "PUJ Punta Cana Princess transfer",
@@ -823,7 +823,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Radisson Blu Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Radisson Blu Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Radisson Blu Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Radisson Blu Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Radisson Blu Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Radisson Blu Punta Cana transfer", "Radisson Blu Punta Cana transfer privado", "transfer Radisson Blu Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-radisson-blu-punta-cana"
@@ -843,7 +843,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Bambu"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Riu Bambu"),
-    seoTitle: "Transfer privado PUJ a Riu Bambu | Funjet",
+    seoTitle: "Transfer privado PUJ a Riu Bambu | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Riu Bambu con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: [
       "PUJ Riu Bambu transfer",
@@ -868,7 +868,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Naiboa"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Riu Naiboa"),
-    seoTitle: "Transfer privado PUJ a Riu Naiboa | Funjet",
+    seoTitle: "Transfer privado PUJ a Riu Naiboa | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Riu Naiboa con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Riu Naiboa transfer", "Riu Naiboa transfer privado", "transfer Riu Naiboa"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-riu-naiboa"
@@ -888,7 +888,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Palace Bavaro"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Riu Palace Bavaro"),
-    seoTitle: "Transfer privado PUJ a Riu Palace Bavaro | Funjet",
+    seoTitle: "Transfer privado PUJ a Riu Palace Bavaro | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Riu Palace Bavaro con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Riu Palace Bavaro transfer", "Riu Palace Bavaro transfer privado", "transfer Riu Palace Bavaro"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-riu-palace-bavaro"
@@ -908,7 +908,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Palace Macao"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Riu Palace Macao"),
-    seoTitle: "Transfer privado PUJ a Riu Palace Macao | Funjet",
+    seoTitle: "Transfer privado PUJ a Riu Palace Macao | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Riu Palace Macao con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Riu Palace Macao transfer", "Riu Palace Macao transfer privado", "transfer Riu Palace Macao"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-riu-palace-macao"
@@ -928,7 +928,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Riu Palace Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Riu Palace Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Riu Palace Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Riu Palace Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Riu Palace Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Riu Palace Punta Cana transfer", "Riu Palace Punta Cana transfer privado", "transfer Riu Palace Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-riu-palace-punta-cana"
@@ -948,7 +948,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Royalton Bavaro"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Royalton Bavaro"),
-    seoTitle: "Private PUJ transfer to Royalton Bavaro | Funjet",
+    seoTitle: "Private PUJ transfer to Royalton Bavaro | Mercatrip",
     metaDescription: "Private transfer PUJ to Royalton Bavaro with meet-and-greet, flight tracking, and comfortable SUV. Confirm pick-up fast.",
     keywords: [
       "PUJ Royalton Bavaro transfer",
@@ -975,7 +975,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Royalton Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Royalton Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Royalton Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Royalton Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Royalton Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Royalton Punta Cana transfer", "Royalton Punta Cana transfer privado", "transfer Royalton Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-royalton-punta-cana"
@@ -995,7 +995,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Royalton Splash Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Royalton Splash Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Royalton Splash Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Royalton Splash Punta Cana | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Royalton Splash Punta Cana con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: ["PUJ Royalton Splash Punta Cana transfer", "Royalton Splash Punta Cana transfer privado", "transfer Royalton Splash Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-royalton-splash-punta-cana"
@@ -1015,7 +1015,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Secrets Cap Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Secrets Cap Cana"),
-    seoTitle: "Punta Cana airport to Secrets Cap Cana transfer | Funjet",
+    seoTitle: "Punta Cana airport to Secrets Cap Cana transfer | Mercatrip",
     metaDescription: "Punta Cana airport to Secrets Cap Cana private transfer with fixed rate, bilingual driver, and flight tracking. Estimated transfer time 20-30 minutes.",
     keywords: [
       "PUJ Secrets Cap Cana transfer",
@@ -1042,7 +1042,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Secrets Royal Beach"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Secrets Royal Beach"),
-    seoTitle: "Transfer privado PUJ a Secrets Royal Beach | Funjet",
+    seoTitle: "Transfer privado PUJ a Secrets Royal Beach | Mercatrip",
     metaDescription: "Transporte privado desde PUJ a Secrets Royal Beach con chofer bilingue, espera gratuita y ruta directa. Reserva en minutos con precios claros y confirmacion inmediata.",
     keywords: [
       "PUJ Secrets Royal Beach transfer",
@@ -1067,7 +1067,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Secrets Royal Beach Preferred"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Secrets Royal Beach Preferred"),
-    seoTitle: "Transfer privado PUJ a Secrets Royal Beach Preferred | Funjet",
+    seoTitle: "Transfer privado PUJ a Secrets Royal Beach Preferred | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Secrets Royal Beach Preferred con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Secrets Royal Beach Preferred transfer", "Secrets Royal Beach Preferred transfer privado", "transfer Secrets Royal Beach Preferred"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-secrets-royal-beach-preferred"
@@ -1087,7 +1087,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Secrets Tides Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Secrets Tides Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Secrets Tides Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Secrets Tides Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Secrets Tides Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: [
       "PUJ Secrets Tides Punta Cana transfer",
@@ -1112,7 +1112,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Serenade All Suites Adults Only"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Serenade All Suites Adults Only"),
-    seoTitle: "Transfer privado PUJ a Serenade All Suites Adults Only | Funjet",
+    seoTitle: "Transfer privado PUJ a Serenade All Suites Adults Only | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Serenade All Suites Adults Only con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Serenade All Suites Adults Only transfer", "Serenade All Suites Adults Only transfer privado", "transfer Serenade All Suites Adults Only"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-serenade-all-suites-adults-only"
@@ -1132,7 +1132,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Serenade Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Serenade Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Serenade Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Serenade Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Serenade Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Serenade Punta Cana transfer", "Serenade Punta Cana transfer privado", "transfer Serenade Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-serenade-punta-cana"
@@ -1152,7 +1152,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Tropical Deluxe Princess"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Tropical Deluxe Princess"),
-    seoTitle: "Transfer privado PUJ a Tropical Deluxe Princess | Funjet",
+    seoTitle: "Transfer privado PUJ a Tropical Deluxe Princess | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Tropical Deluxe Princess con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Tropical Deluxe Princess transfer", "Tropical Deluxe Princess transfer privado", "transfer Tropical Deluxe Princess"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-tropical-deluxe-princess"
@@ -1172,7 +1172,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Trs Cap Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Trs Cap Cana"),
-    seoTitle: "Punta Cana airport to Cap Cana transfer time | Funjet",
+    seoTitle: "Punta Cana airport to Cap Cana transfer time | Mercatrip",
     metaDescription: "Punta Cana airport to Cap Cana transfer time is typically 20-30 minutes. Reserva tu traslado privado PUJ - TRS Cap Cana con chofer bilingue y tarifa fija.",
     keywords: [
       "PUJ Trs Cap Cana transfer",
@@ -1197,7 +1197,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Trs Turquesa"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Trs Turquesa"),
-    seoTitle: "TRS Turquesa airport shuttle from PUJ | Funjet",
+    seoTitle: "TRS Turquesa airport shuttle from PUJ | Mercatrip",
     metaDescription: "TRS Turquesa airport shuttle from PUJ with private vehicle, flight tracking, and fixed rate. Door-to-door transfer with 24/7 support.",
     keywords: [
       "PUJ Trs Turquesa transfer",
@@ -1222,7 +1222,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Vista Sol Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Vista Sol Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Vista Sol Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Vista Sol Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Vista Sol Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Vista Sol Punta Cana transfer", "Vista Sol Punta Cana transfer privado", "transfer Vista Sol Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-vista-sol-punta-cana"
@@ -1242,7 +1242,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Westin Puntacana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Westin Puntacana"),
-    seoTitle: "Transfer privado PUJ a Westin Puntacana | Funjet",
+    seoTitle: "Transfer privado PUJ a Westin Puntacana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Westin Puntacana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Westin Puntacana transfer", "Westin Puntacana transfer privado", "transfer Westin Puntacana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-westin-puntacana"
@@ -1262,7 +1262,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Whala Bavaro"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Whala Bavaro"),
-    seoTitle: "Transfer privado PUJ a Whala Bavaro | Funjet",
+    seoTitle: "Transfer privado PUJ a Whala Bavaro | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Whala Bavaro con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Whala Bavaro transfer", "Whala Bavaro transfer privado", "transfer Whala Bavaro"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-whala-bavaro"
@@ -1282,7 +1282,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Zoetry Agua"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Zoetry Agua"),
-    seoTitle: "Zoetry Agua Punta Cana ground transportation | Funjet",
+    seoTitle: "Zoetry Agua Punta Cana ground transportation | Mercatrip",
     metaDescription: "Zoetry Agua Punta Cana ground transportation from PUJ with private vehicle, flight tracking, and fixed price. Door-to-door service with 24/7 support.",
     keywords: [
       "PUJ Zoetry Agua transfer",
@@ -1308,7 +1308,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Grand Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Grand Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Grand Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Bahia Principe Grand Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Bahia Principe Grand Punta Cana transfer", "Bahia Principe Grand Punta Cana transfer privado", "transfer Bahia Principe Grand Punta Cana"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-bahia-principe-grand-punta-cana"
@@ -1329,7 +1329,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Dreams Flora"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Dreams Flora"),
-    seoTitle: "PUJ to Dreams Flora private transfer | Funjet",
+    seoTitle: "PUJ to Dreams Flora private transfer | Mercatrip",
     metaDescription: "PUJ to Dreams Flora private transfer with direct ride, luggage help, and instant confirmation. Book one-way or round trip.",
     keywords: [
       "PUJ Dreams Flora transfer",
@@ -1364,7 +1364,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Bahia Principe Luxury Esmeralda"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Bahia Principe Luxury Esmeralda"),
-    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Esmeralda | Funjet",
+    seoTitle: "Transfer privado PUJ a Bahia Principe Luxury Esmeralda | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Bahia Principe Luxury Esmeralda con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["PUJ Bahia Principe Luxury Esmeralda transfer", "Bahia Principe Luxury Esmeralda transfer privado", "transfer Bahia Principe Luxury Esmeralda"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-puj-to-bahia-principe-luxury-esmeralda"
@@ -1385,7 +1385,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Breathless Punta Cana Resort & Spa"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Breathless Punta Cana Resort & Spa"),
-    seoTitle: "Transportation from Punta Cana airport to Breathless Resort | Funjet",
+    seoTitle: "Transportation from Punta Cana airport to Breathless Resort | Mercatrip",
     metaDescription: "Transportation from Punta Cana airport to Breathless Resort with private driver, flight tracking, and fixed price. Door-to-lobby transfer 24/7.",
     keywords: [
       "breathless punta cana shuttle",
@@ -1413,7 +1413,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Catalonia Bavaro Beach Golf & Casino Resort"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Catalonia Bavaro Beach Golf & Casino Resort"),
-    seoTitle: "Transfer privado PUJ a Catalonia Bavaro | Funjet",
+    seoTitle: "Transfer privado PUJ a Catalonia Bavaro | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Catalonia Bavaro Beach Golf & Casino Resort con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: ["catalonia punta cana airport transfer", "PUJ Catalonia Bavaro transfer", "Catalonia Bavaro shuttle"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-catalonia-bavaro"
@@ -1433,7 +1433,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Dreams Onyx Resort & Spa"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Dreams Onyx Resort & Spa"),
-    seoTitle: "Private PUJ transfer to Dreams Onyx | Funjet",
+    seoTitle: "Private PUJ transfer to Dreams Onyx | Mercatrip",
     metaDescription: "Private PUJ transfer to Dreams Onyx with flight tracking, AC vehicle, and verified driver. Reserve in minutes.",
     keywords: [
       "dreams onyx airport shuttle",
@@ -1464,7 +1464,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Dreams Royal Beach Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Dreams Royal Beach Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Dreams Royal Beach | Funjet",
+    seoTitle: "Transfer privado PUJ a Dreams Royal Beach | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Dreams Royal Beach Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: [
       "dreams royal beach punta cana airport transfer",
@@ -1489,7 +1489,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Excellence Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Excellence Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Excellence Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Excellence Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Excellence Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: [
       "excellence punta cana airport transfer",
@@ -1516,7 +1516,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Finest Punta Cana"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Finest Punta Cana"),
-    seoTitle: "Transfer privado PUJ a Finest Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Finest Punta Cana | Mercatrip",
     metaDescription: "Reserva traslado PUJ - Finest Punta Cana con vehiculo privado, asistencia con maletas y monitoreo de vuelo. Servicio confiable, puerta a puerta, soporte 24/7.",
     keywords: [
       "finest punta cana airport transfer",
@@ -1543,7 +1543,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Grand Bavaro Princess"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Grand Bavaro Princess"),
-    seoTitle: "Transfer privado PUJ a Grand Bavaro Princess | Funjet",
+    seoTitle: "Transfer privado PUJ a Grand Bavaro Princess | Mercatrip",
     metaDescription: "Traslado privado desde Punta Cana (PUJ) hasta Grand Bavaro Princess con chofer certificado, espera incluida y tarifa fija. Reserva rapida, sin intermediarios y con soporte 24/7.",
     keywords: [
       "grand bavaro princess airport shuttle",
@@ -1568,7 +1568,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Grand Sirenis Punta Cana Resort"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Grand Sirenis Punta Cana Resort"),
-    seoTitle: "Transfer privado PUJ a Grand Sirenis Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Grand Sirenis Punta Cana | Mercatrip",
     metaDescription: "Traslado privado desde Punta Cana (PUJ) hasta Grand Sirenis Punta Cana Resort con chofer certificado, espera incluida y tarifa fija. Reserva rapida, sin intermediarios y con soporte 24/7.",
     keywords: [
       "grand sirenis punta cana airport shuttle",
@@ -1629,7 +1629,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Grand Palladium Punta Cana Resort & Spa"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Grand Palladium Punta Cana Resort & Spa"),
-    seoTitle: "Transfer privado PUJ a Grand Palladium Punta Cana | Funjet",
+    seoTitle: "Transfer privado PUJ a Grand Palladium Punta Cana | Mercatrip",
     metaDescription: "Traslado privado desde Punta Cana (PUJ) hasta Grand Palladium Punta Cana Resort & Spa con chofer certificado, espera incluida y tarifa fija. Reserva rapida, sin intermediarios y con soporte 24/7.",
     keywords: [
       "grand palladium punta cana airport transfer",
@@ -1653,7 +1653,7 @@ export const transferLandings: TransferLandingData[] = [
     longCopy: buildLongCopy("Iberostar Selection Bavaro Suites"),
     trustBadges: ["Servicio privado garantizado", "Chofer bilingue | Wi-Fi a bordo", "Cancelacion flexible 24h"],
     faq: buildFaq("Iberostar Selection Bavaro Suites"),
-    seoTitle: "Transfer privado PUJ a Iberostar Bavaro Suites | Funjet",
+    seoTitle: "Transfer privado PUJ a Iberostar Bavaro Suites | Mercatrip",
     metaDescription: "Traslado privado desde Punta Cana (PUJ) hasta Iberostar Selection Bavaro Suites con chofer certificado, espera incluida y tarifa fija. Reserva rapida, sin intermediarios y con soporte 24/7.",
     keywords: ["punta cana airport to iberostar bavaro", "PUJ Iberostar Bavaro transfer", "Iberostar Bavaro shuttle"],
     canonical: "https://funjet.tours/transfer/punta-cana-international-airport-to-iberostar-bavaro-suites"

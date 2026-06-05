@@ -13,7 +13,7 @@ const menu = [
 export const CustomerSidebar = () => (
   <aside className="fixed left-0 top-0 hidden h-screen w-56 flex-col bg-white px-4 py-6 text-sm text-slate-700 shadow-xl lg:flex">
     <Link href="/dashboard/customer" className="mb-8 inline-flex rounded-2xl border border-slate-100 bg-white px-3 py-2 shadow-sm">
-      <Image src="/logo.png" alt="Funjet" width={150} height={45} className="h-8 w-auto object-contain" />
+      <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={150} height={45} className="h-8 w-auto object-contain" />
     </Link>
     <div className="space-y-2">
       {menu.map((item) => (

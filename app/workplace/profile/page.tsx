@@ -31,7 +31,7 @@ export default async function WorkplaceProfilePage() {
           <article className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Cuenta</p>
             <div className="mt-4 space-y-3 text-sm">
-              <p><span className="text-slate-400">Nombre:</span> <strong>{context.user.name ?? "Equipo Funjet"}</strong></p>
+              <p><span className="text-slate-400">Nombre:</span> <strong>{context.user.name ?? "Equipo Mercatrip"}</strong></p>
               <p><span className="text-slate-400">Email:</span> <strong>{context.user.email}</strong></p>
               <p><span className="text-slate-400">Departamento:</span> <strong>{context.employee?.department?.name ?? "Administracion"}</strong></p>
               <p><span className="text-slate-400">Cargo:</span> <strong>{context.employee?.jobTitle ?? (context.isAdmin ? "Super Admin" : "Pendiente")}</strong></p>
@@ -47,7 +47,7 @@ export default async function WorkplaceProfilePage() {
             </form>
           ) : (
             <article className="rounded-[2rem] border border-cyan-300/20 bg-cyan-400/10 p-5 text-sm text-cyan-50">
-              Tu cuenta admin responde como Administracion Funjet. Los empleados operativos pueden subir foto laboral aqui.
+              Tu cuenta admin responde como Administracion Mercatrip. Los empleados operativos pueden subir foto laboral aqui.
             </article>
           )}
         </section>

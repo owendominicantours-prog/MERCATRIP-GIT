@@ -58,7 +58,7 @@ const fetchQuote = async ({
 
 const transferTourId = process.env.NEXT_PUBLIC_TRANSFER_TOUR_ID;
 const transferTourTitle =
-  process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Funjet";
+  process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Mercatrip";
 const transferTourImage =
   process.env.NEXT_PUBLIC_TRANSFER_IMAGE ?? "/transfer/sedan.png";
 

@@ -7,6 +7,8 @@ import { genericTransferLandings } from "@/data/transfer-generic-landings";
 import { prisma } from "@/lib/prisma";
 import { getTransferPointsForCountry, TransferPointOption } from "@/lib/transfers";
 import { Locale, translate } from "@/lib/translations";
+import { getStaticHotels } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const heroStats = [
   { labelKey: "transfer.hero.stat.transfers", value: "5.000+" },
@@ -62,15 +64,22 @@ export default async function PublicTransferPage({
   let options: LocationOption[] = [];
   let originPoints: TransferPointOption[] = [];
   const transferLandingSlugs = PUNTA_CANA_TRANSFER_LINKS.map((item) => item.slug);
-  const transferReviewRows = await prisma.transferReview.groupBy({
-    by: ["transferLandingSlug"],
-    where: {
-      status: "APPROVED",
-      transferLandingSlug: { in: transferLandingSlugs }
-    },
-    _count: { _all: true },
-    _avg: { rating: true }
-  });
+  const transferReviewRows = USE_PUBLIC_STATIC_CATALOG
+    ? []
+    : await prisma.transferReview
+        .groupBy({
+          by: ["transferLandingSlug"],
+          where: {
+            status: "APPROVED",
+            transferLandingSlug: { in: transferLandingSlugs }
+          },
+          _count: { _all: true },
+          _avg: { rating: true }
+        })
+        .catch((error) => {
+          console.warn("[PublicTransferPage] Falling back without transfer reviews", error);
+          return [];
+        });
   const transferReviewSummary = new Map(
     transferReviewRows
       .filter((row) => Boolean(row.transferLandingSlug))
@@ -81,31 +90,50 @@ export default async function PublicTransferPage({
   );
 
   if (!transfersV2Enabled) {
-    const hotels = await prisma.location.findMany({
-      where: {
-        countryId: "RD",
-        authorized: true
-      },
-      orderBy: { name: "asc" },
-      select: {
-        name: true,
-        slug: true,
-        destination: { select: { name: true } },
-        microZone: { select: { name: true, slug: true } }
-      }
-    });
-
-    const transferDestinations = await prisma.transferDestination.findMany({
-      where: {
-        zone: {
-          countryCode: "RD"
+    const hotels = USE_PUBLIC_STATIC_CATALOG
+      ? getStaticHotels().map((hotel) => ({
+          name: hotel.name,
+          slug: hotel.slug,
+          destination: { name: hotel.zoneName },
+          microZone: { name: hotel.zoneName, slug: hotel.zoneId }
+        }))
+      : await prisma.location
+      .findMany({
+        where: {
+          countryId: "RD",
+          authorized: true
+        },
+        orderBy: { name: "asc" },
+        select: {
+          name: true,
+          slug: true,
+          destination: { select: { name: true } },
+          microZone: { select: { name: true, slug: true } }
         }
-      },
-      select: {
-        id: true,
-        slug: true
-      }
-    });
+      })
+      .catch((error) => {
+        console.warn("[PublicTransferPage] Falling back without hotel locations", error);
+        return [];
+      });
+
+    const transferDestinations = USE_PUBLIC_STATIC_CATALOG
+      ? []
+      : await prisma.transferDestination
+      .findMany({
+        where: {
+          zone: {
+            countryCode: "RD"
+          }
+        },
+        select: {
+          id: true,
+          slug: true
+        }
+      })
+      .catch((error) => {
+        console.warn("[PublicTransferPage] Falling back without transfer destinations", error);
+        return [];
+      });
     const destinationMap = new Map(transferDestinations.map((destination) => [destination.slug, destination.id]));
 
     options = hotels.map((hotel) => ({
@@ -117,66 +145,77 @@ export default async function PublicTransferPage({
       transferDestinationId: destinationMap.get(hotel.slug) ?? null
     }));
 
-    originPoints = await getTransferPointsForCountry("RD");
+    originPoints = USE_PUBLIC_STATIC_CATALOG
+      ? []
+      : await getTransferPointsForCountry("RD").catch((error) => {
+          console.warn("[PublicTransferPage] Falling back without origin points", error);
+          return [];
+        });
   }
+  const resolvedHeroImage = heroImageOverride || "/mercatrip/hero-transfer.webp";
 
   return (
     <div className="travel-surface">
       <section
-        className="relative flex min-h-[380px] w-full items-center overflow-hidden md:min-h-[520px]"
+        className="relative flex min-h-[420px] w-full items-center overflow-hidden md:min-h-[560px]"
         style={{
-          backgroundImage: `url('${heroImageOverride || "https://cfplxlfjp1i96vih.public.blob.vercel-storage.com/transfer/banner%20%20%20%20transfer.jpeg"}')`,
+          backgroundImage: `url('${resolvedHeroImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center"
         }}
       >
-        <div className="absolute inset-0 bg-slate-900/55 md:bg-slate-900/65" />
-        <div className="relative z-10 mx-auto w-full max-w-6xl space-y-6 px-4 py-14">
-          <p className="text-xs uppercase tracking-[0.5em] text-white/70">
-            {translate(locale, "transfer.hero.label")}
-          </p>
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2">
-              <h1 className="text-4xl font-black leading-tight text-white md:text-5xl">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,43,58,0.9)_0%,rgba(0,61,82,0.66)_48%,rgba(0,61,82,0.24)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#eefafa] to-transparent" />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-6 px-4 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
+          <div className="space-y-5">
+            <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.32em] text-white/80 backdrop-blur">
+              {translate(locale, "transfer.hero.label")}
+            </p>
+            <div className="space-y-3">
+              <h1 className="max-w-4xl text-4xl font-black leading-tight text-white md:text-6xl">
                 {heroTitleOverride ?? translate(locale, "transfer.hero.title")}
               </h1>
-              <p className="text-base text-white/90">
+              <p className="max-w-2xl text-base font-medium leading-7 text-white/90 md:text-lg">
                 {heroDescriptionOverride ?? translate(locale, "transfer.hero.description")}
               </p>
-              <div className="flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-white">
-                <Link
-                  href={homeHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/70 bg-white/90 px-4 py-2 text-slate-900 shadow-sm transition hover:bg-white"
-                >
-                  {translate(locale, "transfer.link.home")}
-                </Link>
-                <Link
-                  href={toursRootHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/80 bg-transparent px-4 py-2 text-white transition hover:bg-white/10"
-                >
-                  {translate(locale, "transfer.link.tours")}
-                </Link>
-                <Link
-                  href={puntaCanaHubHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/10 px-4 py-2 text-white transition hover:bg-white/20"
-                >
-                  {translate(locale, "transfer.link.puntaCana")}
-                </Link>
-              </div>
-              <TransferHeroNotices locale={locale} />
             </div>
-            <div className="grid w-full max-w-xs grid-cols-1 gap-3 rounded-[28px] border border-white/20 bg-white/10 p-4 text-center text-white shadow-sm backdrop-blur md:max-w-[320px]">
+            <div className="flex flex-wrap gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-white">
+              <Link
+                href={homeHref}
+                className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-brand shadow-sm transition hover:bg-[#eefafa]"
+              >
+                {translate(locale, "transfer.link.home")}
+              </Link>
+              <Link
+                href={toursRootHref}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20"
+              >
+                {translate(locale, "transfer.link.tours")}
+              </Link>
+              <Link
+                href={puntaCanaHubHref}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white transition hover:bg-white/20"
+              >
+                {translate(locale, "transfer.link.puntaCana")}
+              </Link>
+            </div>
+            <TransferHeroNotices locale={locale} />
+          </div>
+          <div className="rounded-[30px] border border-white/25 bg-white/10 p-5 text-white shadow-2xl shadow-black/20 backdrop-blur">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-brand-soft">Mercatrip arrival</p>
+            <div className="mt-5 grid gap-3">
               {heroStats.map((stat) => (
-                <div key={stat.labelKey} className="space-y-1">
-                  <p className="text-xs uppercase tracking-[0.4em] text-white/70">
+                <div key={stat.labelKey} className="rounded-2xl border border-white/20 bg-[#003d52]/60 p-4">
+                  <p className="text-[11px] font-black uppercase tracking-[0.28em] text-white/60">
                     {translate(locale, stat.labelKey)}
                   </p>
-                  <p className="text-lg font-bold text-white">
+                  <p className="mt-1 text-2xl font-black text-white">
                     {"valueKey" in stat ? translate(locale, stat.valueKey) : stat.value}
                   </p>
                 </div>
               ))}
             </div>
+            <div className="mt-5 h-1 rounded-full bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" />
           </div>
         </div>
       </section>
@@ -225,10 +264,10 @@ export default async function PublicTransferPage({
           </p>
           <h2 className="mt-2 text-xl font-bold text-slate-900">
             {locale === "es"
-              ? "Combina traslado + hotel + tours sin salir de Funjet"
+              ? "Combina traslado + hotel + tours sin salir de Mercatrip"
               : locale === "fr"
-                ? "Combinez transfert + hotel + excursions sans quitter Funjet"
-                : "Bundle transfer + hotel + tours without leaving Funjet"}
+                ? "Combinez transfert + hotel + excursions sans quitter Mercatrip"
+                : "Bundle transfer + hotel + tours without leaving Mercatrip"}
           </h2>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
@@ -251,9 +290,9 @@ export default async function PublicTransferPage({
             </Link>
             <Link
               href={proDiscoveryTransfersHref}
-              className="rounded-full border border-sky-300 bg-sky-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-800 transition hover:bg-sky-100"
+              className="rounded-full border border-[#bdecef] bg-[#e8fbfb] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand transition hover:bg-[#d6f6f7]"
             >
-              {locale === "es" ? "Ver en ProDiscovery" : locale === "fr" ? "Voir dans ProDiscovery" : "View in ProDiscovery"}
+              {locale === "es" ? "Planificador Mercatrip" : locale === "fr" ? "Planificateur Mercatrip" : "Mercatrip planner"}
             </Link>
           </div>
         </section>

@@ -1,12 +1,12 @@
 export const SAME_AS_URLS = [
-  "https://www.facebook.com/funjet",
-  "https://www.instagram.com/funjet",
-  "https://www.tiktok.com/@funjet"
+  "https://www.facebook.com/mercatrip",
+  "https://www.instagram.com/mercatrip",
+  "https://www.tiktok.com/@mercatrip"
 ];
 
 const cleanEnv = (value: string | undefined) => value?.trim().replace(/\/+$/, "");
 
-export const FUNJET_NAME = cleanEnv(process.env.NEXT_PUBLIC_BRAND_NAME) || "Funjet";
+export const FUNJET_NAME = cleanEnv(process.env.NEXT_PUBLIC_BRAND_NAME) || "Mercatrip";
 export const FUNJET_URL = cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "https://funjet.tours";
 export const FUNJET_LOGO = `${FUNJET_URL}/logo.png`;
 export const FUNJET_PHONE = cleanEnv(process.env.NEXT_PUBLIC_BRAND_PHONE) || "+1 (829) 475-6298";

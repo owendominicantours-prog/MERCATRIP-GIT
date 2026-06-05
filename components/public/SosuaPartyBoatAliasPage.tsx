@@ -8,13 +8,13 @@ const BASE_URL = "https://funjet.tours";
 const SOSUA_ALIASES: Record<string, { tourSlug: string; title: string; description: string }> = {
   "private-boat-hire-sosua": {
     tourSlug: "barco-privado-para-fiestas-con-todo-incluido-desde-puerto-plata-sosua",
-    title: "Private boat hire Sosua | Funjet",
+    title: "Private boat hire Sosua | Mercatrip",
     description:
-      "Reserva barco privado en Sosua con experiencia personalizada, soporte local y coordinacion directa con Funjet."
+      "Reserva barco privado en Sosua con experiencia personalizada, soporte local y coordinacion directa con Mercatrip."
   },
   "sosua-snorkeling-and-party-boat": {
     tourSlug: "party-boat-sosua",
-    title: "Sosua snorkeling and party boat | Funjet",
+    title: "Sosua snorkeling and party boat | Mercatrip",
     description:
       "Reserva party boat en Sosua con snorkeling, ambiente caribeno, soporte local y detalles claros antes de pagar."
   }

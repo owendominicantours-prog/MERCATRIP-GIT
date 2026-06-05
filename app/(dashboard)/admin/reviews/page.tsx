@@ -10,7 +10,7 @@ import {
 } from "./actions";
 
 export const metadata = {
-  title: "Resenas pendientes | Funjet"
+  title: "Resenas pendientes | Mercatrip"
 };
 
 type SearchParams = {

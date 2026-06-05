@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { ZoneSelector } from "@/components/public/ZoneSelector";
 import { getZoneInfo } from "@/lib/destinationInfo";
 import { localizedCountryName, localizedDestinationName } from "@/lib/localizedPlaces";
+import { STATIC_COUNTRIES, STATIC_DESTINATIONS, getStaticTours } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -13,19 +15,43 @@ type Props = {
   params: Promise<{ countrySlug?: string }>;
 };
 
+const getStaticCountry = (slug: string) => {
+  const country = STATIC_COUNTRIES.find((item) => item.slug === slug);
+  if (!country) return null;
+  const destinations = STATIC_DESTINATIONS.filter((destination) => destination.countrySlug === country.slug).map((destination) => ({
+    id: destination.id ?? `static-destination-${destination.slug}`,
+    name: destination.name,
+    slug: destination.slug,
+    shortDescription: null,
+    heroImage: null,
+    tours: getStaticTours({ country: country.slug, destination: destination.slug }).map((tour) => ({ id: tour.id }))
+  }));
+  return {
+    id: country.code ?? country.slug,
+    name: country.name,
+    slug: country.slug,
+    code: country.code ?? null,
+    shortDescription: null,
+    heroImage: null,
+    destinations
+  };
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
   const slug = resolved?.countrySlug ?? "";
   if (!slug) return {};
 
-  const country = await prisma.country.findUnique({
-    where: { slug },
-    select: { name: true, slug: true, shortDescription: true }
-  });
+  const country = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticCountry(slug)
+    : await prisma.country.findUnique({
+        where: { slug },
+        select: { name: true, slug: true, shortDescription: true }
+      }).catch(() => null);
   if (!country) return {};
   const countryName = localizedCountryName(country, "es");
 
-  const title = `Destinos en ${countryName} | Tours y traslados Funjet`;
+  const title = `Destinos en ${countryName} | Tours y traslados Mercatrip`;
   const baseDescription =
     country.shortDescription ??
     `Explora zonas y experiencias recomendadas en ${countryName} con operadores verificados.`;
@@ -34,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    keywords: [countryName, "destinos", "tours", "excursiones", "traslados", "Funjet"],
+    keywords: [countryName, "destinos", "tours", "excursiones", "traslados", "Mercatrip"],
     alternates: {
       canonical: `/destinations/${country.slug}`
     }
@@ -48,19 +74,21 @@ export default async function CountryPage({ params }: Props) {
     notFound();
   }
 
-  const country = await prisma.country.findUnique({
-    where: { slug },
-    include: {
-      destinations: {
+  const country = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticCountry(slug)
+    : await prisma.country.findUnique({
+        where: { slug },
         include: {
-          tours: {
-            where: { status: "published" },
-            select: { id: true }
+          destinations: {
+            include: {
+              tours: {
+                where: { status: "published" },
+                select: { id: true }
+              }
+            }
           }
         }
-      }
-    }
-  });
+      }).catch(() => null);
 
   if (!country) {
     notFound();

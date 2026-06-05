@@ -80,7 +80,7 @@ const extractLocs = (xml: string) =>
 async function fetchText(url: string) {
   const response = await fetch(url, {
     headers: {
-      "User-Agent": "AppFunjet SEO Cleanup",
+      "User-Agent": "AppMercatrip SEO Cleanup",
       Accept: "application/xml,text/xml,text/plain,*/*"
     },
     cache: "no-store"
@@ -118,7 +118,7 @@ async function checkUrl(url: string) {
       method: "GET",
       redirect: "manual",
       headers: {
-        "User-Agent": "AppFunjet SEO Cleanup",
+        "User-Agent": "AppMercatrip SEO Cleanup",
         Accept: "text/html,*/*"
       },
       cache: "no-store"

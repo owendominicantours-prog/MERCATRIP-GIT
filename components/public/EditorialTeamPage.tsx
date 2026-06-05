@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const BASE_URL = "https://funjet.tours";
-const EDITORIAL_NAME = "Departamento de Inteligencia Editorial Funjet";
+const EDITORIAL_NAME = "Departamento de Inteligencia Editorial Mercatrip";
 const CONTACT_EMAIL = "prensa@funjet.tours";
 
 type EditorialLocale = "es" | "en" | "fr";
@@ -15,7 +15,7 @@ const COPY = {
       "Unidad central de analisis y difusion de informacion tecnica para el sector turismo global.",
     whoTitle: "Quienes somos",
     whoBody:
-      "El Departamento de Inteligencia Editorial de Funjet es la unidad central de analisis y difusion de informacion tecnica para el sector turismo global. Nuestra mision es transformar datos complejos de logistica, mercado y tecnologia en informacion accionable para el viajero moderno y agencias aliadas.",
+      "El Departamento de Inteligencia Editorial de Mercatrip es la unidad central de analisis y difusion de informacion tecnica para el sector turismo global. Nuestra mision es transformar datos complejos de logistica, mercado y tecnologia en informacion accionable para el viajero moderno y agencias aliadas.",
     approachTitle: "Nuestro Enfoque (E-E-A-T)",
     approachIntro:
       "Operamos bajo un modelo hibrido que combina sistemas avanzados de procesamiento de datos con supervision de especialistas en operaciones turisticas.",
@@ -44,12 +44,12 @@ const COPY = {
   },
   en: {
     eyebrow: "Editorial authority",
-    title: "Funjet Editorial Intelligence Department",
+    title: "Mercatrip Editorial Intelligence Department",
     description:
       "Central analysis and technical publishing unit for the global tourism sector.",
     whoTitle: "Who we are",
     whoBody:
-      "The Funjet Editorial Intelligence Department is the central unit for technical analysis and information distribution across the global tourism sector. Its mission is to turn complex logistics, market and technology data into actionable information for modern travelers and allied agencies.",
+      "The Mercatrip Editorial Intelligence Department is the central unit for technical analysis and information distribution across the global tourism sector. Its mission is to turn complex logistics, market and technology data into actionable information for modern travelers and allied agencies.",
     approachTitle: "Our E-E-A-T approach",
     approachIntro:
       "The department operates through a hybrid model that combines advanced data-processing systems with supervision from tourism operations specialists.",
@@ -78,12 +78,12 @@ const COPY = {
   },
   fr: {
     eyebrow: "Autorite editoriale",
-    title: "Departement d'intelligence editoriale Funjet",
+    title: "Departement d'intelligence editoriale Mercatrip",
     description:
       "Unite centrale d'analyse et de diffusion d'information technique pour le secteur touristique mondial.",
     whoTitle: "Qui sommes-nous ?",
     whoBody:
-      "Le Departement d'intelligence editoriale de Funjet est l'unite centrale d'analyse et de diffusion d'information technique pour le secteur touristique mondial. Sa mission est de transformer des donnees complexes de logistique, de marche et de technologie en informations actionnables pour les voyageurs modernes et les agences partenaires.",
+      "Le Departement d'intelligence editoriale de Mercatrip est l'unite centrale d'analyse et de diffusion d'information technique pour le secteur touristique mondial. Sa mission est de transformer des donnees complexes de logistique, de marche et de technologie en informations actionnables pour les voyageurs modernes et les agences partenaires.",
     approachTitle: "Notre approche E-E-A-T",
     approachIntro:
       "Le departement fonctionne avec un modele hybride qui combine des systemes avances de traitement de donnees et la supervision de specialistes en operations touristiques.",
@@ -116,7 +116,7 @@ export function buildEditorialTeamMetadata(locale: EditorialLocale): Metadata {
   const copy = COPY[locale];
   const path = locale === "es" ? "/es/equipo-editorial" : locale === "fr" ? "/fr/equipe-editoriale" : "/en/editorial-team";
   return {
-    title: `${copy.title} | Funjet`,
+    title: `${copy.title} | Mercatrip`,
     description: copy.description,
     alternates: {
       canonical: `${BASE_URL}${path}`,
@@ -137,12 +137,12 @@ export default function EditorialTeamPage({ locale }: { locale: EditorialLocale 
     "@type": "Organization",
     "@id": `${BASE_URL}/en/editorial-team#editorial-organization`,
     name: EDITORIAL_NAME,
-    alternateName: "Funjet Editorial Intelligence Department",
+    alternateName: "Mercatrip Editorial Intelligence Department",
     url: pageUrl,
     email: CONTACT_EMAIL,
     parentOrganization: {
       "@type": "Organization",
-      name: "Funjet",
+      name: "Mercatrip",
       url: BASE_URL
     },
     address: {

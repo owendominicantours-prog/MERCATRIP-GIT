@@ -131,7 +131,7 @@ export async function buildGoldenTourPageMetadata(goldSlug: string, locale: Loca
   const image = resolveOgImage(tour.heroImage, tour.gallery);
 
   return {
-    title: `${title} | Funjet`,
+    title: `${title} | Mercatrip`,
     description,
     keywords: [keyword, "punta cana tours", localizedTitle, "excursiones punta cana"],
     alternates: {

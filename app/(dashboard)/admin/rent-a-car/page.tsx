@@ -9,7 +9,7 @@ import {
 } from "./actions";
 
 export const metadata = {
-  title: "Rent a car | Admin Funjet"
+  title: "Rent a car | Admin Mercatrip"
 };
 
 const inputClass =

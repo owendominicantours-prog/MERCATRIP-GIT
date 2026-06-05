@@ -9,9 +9,40 @@ import { buildTourFilter, type TourSearchParams } from "@/lib/filterBuilder";
 import { getZoneInfo } from "@/lib/destinationInfo";
 import { formatDurationDisplay } from "@/lib/formatDuration";
 import { localizedCountryName, localizedDestinationName } from "@/lib/localizedPlaces";
+import { STATIC_COUNTRIES, STATIC_DESTINATIONS, getStaticTours, getStaticTourTitle } from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+const getStaticDestination = (countrySlug: string, destinationSlug: string) => {
+  const country = STATIC_COUNTRIES.find((item) => item.slug === countrySlug);
+  const destination = STATIC_DESTINATIONS.find((item) => item.slug === destinationSlug && item.countrySlug === countrySlug);
+  if (!country || !destination) return null;
+  const tours = getStaticTours({ country: country.slug, destination: destination.slug }).map((tour) => ({
+    id: tour.id,
+    slug: tour.slug,
+    title: getStaticTourTitle(tour, "es"),
+    heroImage: tour.heroImage,
+    price: tour.price,
+    duration: tour.duration,
+    language: tour.language
+  }));
+  return {
+    id: destination.id ?? `static-destination-${destination.slug}`,
+    name: destination.name,
+    slug: destination.slug,
+    shortDescription: null,
+    heroImage: null,
+    country: {
+      id: country.code ?? country.slug,
+      name: country.name,
+      slug: country.slug,
+      code: country.code ?? null
+    },
+    tours
+  };
+};
 
 export async function generateMetadata({
   params
@@ -19,19 +50,21 @@ export async function generateMetadata({
   params: Promise<{ countrySlug: string; destinationSlug: string }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const destination = await prisma.destination.findFirst({
-    where: {
-      slug: resolvedParams.destinationSlug,
-      country: { slug: resolvedParams.countrySlug }
-    },
-    include: { country: true }
-  });
+  const destination = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticDestination(resolvedParams.countrySlug, resolvedParams.destinationSlug)
+    : await prisma.destination.findFirst({
+        where: {
+          slug: resolvedParams.destinationSlug,
+          country: { slug: resolvedParams.countrySlug }
+        },
+        include: { country: true }
+      }).catch(() => null);
 
   if (!destination) return {};
   const destinationName = localizedDestinationName(destination, "es");
   const countryName = localizedCountryName(destination.country, "es");
 
-  const title = `Tours y traslados en ${destinationName} | Funjet`;
+  const title = `Tours y traslados en ${destinationName} | Mercatrip`;
   const baseDescription =
     destination.shortDescription ??
     `Explora ${destinationName} en ${countryName} con tours, excursiones y traslados verificados.`;
@@ -40,7 +73,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords: [destinationName, countryName, "tours", "excursiones", "traslados", "actividades", "Funjet"],
+    keywords: [destinationName, countryName, "tours", "excursiones", "traslados", "actividades", "Mercatrip"],
     alternates: {
       canonical: `/destinations/${destination.country.slug}/${destination.slug}`
     }
@@ -57,27 +90,29 @@ export default async function DestinationPage({
   const resolvedParams = await params;
   const resolvedSearchParams = searchParams ? await searchParams : undefined;
 
-  const destination = await prisma.destination.findFirst({
-    where: {
-      slug: resolvedParams.destinationSlug,
-      country: { slug: resolvedParams.countrySlug }
-    },
-    include: {
-      country: true,
-      tours: {
-        where: { status: "published" },
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          heroImage: true,
-          price: true,
-          duration: true,
-          language: true
+  const destination = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticDestination(resolvedParams.countrySlug, resolvedParams.destinationSlug)
+    : await prisma.destination.findFirst({
+        where: {
+          slug: resolvedParams.destinationSlug,
+          country: { slug: resolvedParams.countrySlug }
+        },
+        include: {
+          country: true,
+          tours: {
+            where: { status: "published" },
+            select: {
+              id: true,
+              slug: true,
+              title: true,
+              heroImage: true,
+              price: true,
+              duration: true,
+              language: true
+            }
+          }
         }
-      }
-    }
-  });
+      }).catch(() => null);
 
   if (!destination) {
     notFound();
@@ -92,14 +127,24 @@ export default async function DestinationPage({
   };
   const where = buildTourFilter(filterParams);
 
-  const tours = await prisma.tour.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    include: {
-      departureDestination: { include: { country: true } }
-    },
-    take: 24
-  });
+  const tours = USE_PUBLIC_STATIC_CATALOG
+    ? getStaticTours(filterParams).map((tour) => ({
+        id: tour.id,
+        slug: tour.slug,
+        title: getStaticTourTitle(tour, "es"),
+        heroImage: tour.heroImage,
+        price: tour.price,
+        duration: tour.duration,
+        language: tour.language
+      }))
+    : await prisma.tour.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        include: {
+          departureDestination: { include: { country: true } }
+        },
+        take: 24
+      }).catch(() => destination.tours);
 
   const languages = Array.from(new Set(tours.map((t) => t.language).filter(Boolean))) as string[];
   const durations: DurationOption[] = Array.from(

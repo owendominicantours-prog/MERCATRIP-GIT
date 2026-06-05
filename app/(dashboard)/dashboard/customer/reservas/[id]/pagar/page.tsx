@@ -151,7 +151,7 @@ export default async function CustomerBookingPaymentPage({ params }: Props) {
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Pago pendiente</p>
         <h1 className="mt-2 text-3xl font-semibold text-slate-950">Completar pago</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Reserva {orderCode} - {booking.Tour?.title ?? "Servicio Funjet"}
+          Reserva {orderCode} - {booking.Tour?.title ?? "Servicio Mercatrip"}
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-slate-50 p-4">

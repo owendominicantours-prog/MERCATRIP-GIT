@@ -206,7 +206,7 @@ export const ChatBox = ({ conversationId, enableTourCards = false, quickReplies 
               <div key={message.id} className="rounded-2xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-xs text-cyan-900">
                 <p className="font-semibold uppercase tracking-[0.2em]">Reserva vinculada</p>
                 <p className="mt-1 text-sm font-bold">{bookingLink.bookingCode ?? "Codigo pendiente"}</p>
-                <p>{bookingLink.service ?? "Servicio Funjet"}</p>
+                <p>{bookingLink.service ?? "Servicio Mercatrip"}</p>
               </div>
             );
           }

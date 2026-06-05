@@ -471,7 +471,7 @@ export default function PublicServiceReviewForm({
                   </option>
                 ))
               ) : (
-                <option value={transferSlug}>{selectedTransferLabel || "Transfer privado Funjet"}</option>
+                <option value={transferSlug}>{selectedTransferLabel || "Transfer privado Mercatrip"}</option>
               )}
             </select>
           </label>

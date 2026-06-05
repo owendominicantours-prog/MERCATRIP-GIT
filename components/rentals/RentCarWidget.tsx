@@ -28,10 +28,10 @@ export default async function RentCarWidget({ regionText = "", locationId, title
           : `Car rental options in ${locationName}`,
     body:
       locale === "es"
-        ? "Opciones rapidas con soporte VIP Funjet y garantia de modelo 2024/2025."
+        ? "Opciones rapidas con soporte VIP Mercatrip y garantia de modelo 2024/2025."
         : locale === "fr"
-          ? "Options rapides avec support VIP Funjet et modele 2024/2025 garanti."
-          : "Fast vehicle options with Funjet VIP Support and 2024/2025 model guarantee.",
+          ? "Options rapides avec support VIP Mercatrip et modele 2024/2025 garanti."
+          : "Fast vehicle options with Mercatrip VIP Support and 2024/2025 model guarantee.",
     cta: locale === "es" ? "Ver flota" : locale === "fr" ? "Voir flotte" : "View fleet",
     day: locale === "es" ? "dia" : locale === "fr" ? "jour" : "day"
   };

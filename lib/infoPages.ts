@@ -90,8 +90,8 @@ export const infoPages: InfoPage[] = [
     category: "support",
     path: "/help-center",
     title: "Centro de ayuda",
-    seoTitle: "Centro de ayuda | Funjet",
-    seoDescription: "Encuentra respuestas a preguntas frecuentes sobre reservas, pagos, proveedores y tu cuenta en Funjet.",
+    seoTitle: "Centro de ayuda | Mercatrip",
+    seoDescription: "Encuentra respuestas a preguntas frecuentes sobre reservas, pagos, proveedores y tu cuenta en Mercatrip.",
     hero: {
       eyebrow: "Soporte",
       title: "¿Cómo podemos ayudarte hoy?",
@@ -124,7 +124,7 @@ export const infoPages: InfoPage[] = [
           {
             title: "Cuentas y seguridad",
             items: [
-              "Crear una cuenta en Funjet",
+              "Crear una cuenta en Mercatrip",
               "Actualizar tu correo o teléfono",
               "Mantener tu cuenta segura",
               "Eliminar tu cuenta"
@@ -154,7 +154,7 @@ export const infoPages: InfoPage[] = [
           {
             question: "¿Mis datos de pago están seguros?",
             answer:
-              "Sí. Funjet trabaja con proveedores de pago que cumplen PCI y nunca guarda los datos completos de la tarjeta."
+              "Sí. Mercatrip trabaja con proveedores de pago que cumplen PCI y nunca guarda los datos completos de la tarjeta."
           }
         ]
       },
@@ -174,11 +174,11 @@ export const infoPages: InfoPage[] = [
     category: "support",
     path: "/contact",
     title: "Contáctanos",
-    seoTitle: "Contáctanos | Funjet",
+    seoTitle: "Contáctanos | Mercatrip",
     seoDescription: "Escríbenos para consultas de reservas, soporte al proveedor o alianzas.",
     hero: {
       eyebrow: "Soporte",
-      title: "Habla con el equipo de Funjet",
+      title: "Habla con el equipo de Mercatrip",
       subtitle:
         "Atención local para experiencias globales. Cuéntanos qué necesitas y te respondemos lo antes posible.",
       layout: "standard"
@@ -233,11 +233,11 @@ export const infoPages: InfoPage[] = [
     category: "support",
     path: "/how-it-works",
     title: "Cómo funciona",
-    seoTitle: "Cómo funciona | Funjet",
+    seoTitle: "Cómo funciona | Mercatrip",
     seoDescription: "Procesos simples, pagos blindados y ejecución premium para cada viajero. | Simple processes, secure payments, and premium execution for every traveler.",
     hero: {
       eyebrow: "Proceso",
-      title: "Cómo funciona Funjet: Su viaje perfecto, simplificado.",
+      title: "Cómo funciona Mercatrip: Su viaje perfecto, simplificado.",
       subtitle: "Desde la selección hasta la ejecución, garantizamos un estándar de seguridad y claridad en cada paso.",
       layout: "standard"
     },
@@ -268,7 +268,7 @@ export const infoPages: InfoPage[] = [
     category: "support",
     path: "/faqs",
     title: "Preguntas frecuentes",
-    seoTitle: "Preguntas frecuentes | FAQs | Funjet",
+    seoTitle: "Preguntas frecuentes | FAQs | Mercatrip",
     seoDescription: "Resuelve dudas globales sobre cobertura, seguridad y partners. | Resolve global doubts about coverage, security, and partners.",
     hero: {
       eyebrow: "Soporte",
@@ -282,7 +282,7 @@ export const infoPages: InfoPage[] = [
         title: "Resolvemos tus dudas",
         items: [
           {
-            question: "¿En qué países opera Funjet?",
+            question: "¿En qué países opera Mercatrip?",
             answer: "Somos una plataforma global en constante expansión. Actualmente cubrimos los principales hubs turísticos y aeropuertos internacionales, conectando viajeros con proveedores locales de élite en múltiples continentes.",
             ctaLabel: "Ver destinos",
             ctaHref: "/destinations"
@@ -309,12 +309,12 @@ export const infoPages: InfoPage[] = [
     key: "about",
     category: "company",
     path: "/about",
-    title: "Sobre Funjet",
-    seoTitle: "Funjet: Excelencia en Movilidad Global",
-    seoDescription: "Funjet conecta traslados premium y experiencias curadas con proveedores verificados y soporte global. Reserva con seguridad y claridad.",
+    title: "Sobre Mercatrip",
+    seoTitle: "Mercatrip: Excelencia en Movilidad Global",
+    seoDescription: "Mercatrip conecta traslados premium y experiencias curadas con proveedores verificados y soporte global. Reserva con seguridad y claridad.",
     hero: {
       eyebrow: "Empresa",
-      title: "Funjet: Excelencia en Movilidad y Experiencias Globales",
+      title: "Mercatrip: Excelencia en Movilidad y Experiencias Globales",
       subtitle: "Autoridad tecnológica, confianza internacional y operaciones diseñadas para el viajero global.",
       layout: "standard"
     },
@@ -323,7 +323,7 @@ export const infoPages: InfoPage[] = [
         type: "text",
         title: "Nuestra propuesta",
         body: [
-          "Funjet es una plataforma tecnológica líder, dedicada a la gestión de traslados privados premium y experiencias de viaje curadas en los destinos más exclusivos del mundo.",
+          "Mercatrip es una plataforma tecnológica líder, dedicada a la gestión de traslados privados premium y experiencias de viaje curadas en los destinos más exclusivos del mundo.",
           "Nuestra misión es cerrar la brecha entre los proveedores locales de alta calidad y el viajero global, garantizando estándares de seguridad, puntualidad y soporte que las agencias tradicionales no pueden ofrecer.",
           "Operamos bajo una estructura diseñada para la eficiencia internacional, permitiendo que cada reserva sea procesada con la máxima transparencia y seguridad financiera."
         ]
@@ -343,8 +343,8 @@ export const infoPages: InfoPage[] = [
     category: "company",
     path: "/our-mission",
     title: "Nuestra misión",
-    seoTitle: "Nuestra Misión y Visión | El Compromiso de Funjet",
-    seoDescription: "Conoce la mision y vision de Funjet: excelencia en traslados privados, tours curados y tecnologia global para el viajero moderno.",
+    seoTitle: "Nuestra Misión y Visión | El Compromiso de Mercatrip",
+    seoDescription: "Conoce la mision y vision de Mercatrip: excelencia en traslados privados, tours curados y tecnologia global para el viajero moderno.",
     hero: {
       eyebrow: "Empresa",
       title: "Elevando los estándares del viaje global",
@@ -384,8 +384,8 @@ export const infoPages: InfoPage[] = [
     category: "company",
     path: "/press",
     title: "Press & media",
-    seoTitle: "Sala de Prensa y Media Kit | Funjet Global",
-    seoDescription: "Acceda a los recursos oficiales de prensa, logotipos y noticias de Funjet, la plataforma líder en tecnología para viajes y movilidad.",
+    seoTitle: "Sala de Prensa y Media Kit | Mercatrip Global",
+    seoDescription: "Acceda a los recursos oficiales de prensa, logotipos y noticias de Mercatrip, la plataforma líder en tecnología para viajes y movilidad.",
     hero: {
       eyebrow: "Prensa",
       title: "Centro de Prensa y Media Kit",
@@ -395,9 +395,9 @@ export const infoPages: InfoPage[] = [
     sections: [
       {
         type: "text",
-        title: "Sobre Funjet",
+        title: "Sobre Mercatrip",
         body: [
-          "Funjet es una plataforma tecnológica global que conecta viajeros internacionales con traslados premium y tours curados.",
+          "Mercatrip es una plataforma tecnológica global que conecta viajeros internacionales con traslados premium y tours curados.",
           "Bajo el lema 'Tourism powered by people, not bots', devolvemos la calidad y el servicio humano al centro de la industria turística."        ]
       },
       {
@@ -413,7 +413,7 @@ export const infoPages: InfoPage[] = [
         type: "columns",
         title: "Notas de prensa recientes",
         columns: [
-          { title: "Enero 2025", items: ["Funjet anuncia nuevos estándares de seguridad en su red global de traslados privados."] },
+          { title: "Enero 2025", items: ["Mercatrip anuncia nuevos estándares de seguridad en su red global de traslados privados."] },
           { title: "Diciembre 2024", items: ["Expansión del programa 'Agency Partners' para agencias minoristas."] },
           { title: "Noviembre 2024", items: ["Lanzamiento de la nueva interfaz de reserva con confirmación instantánea para mercados internacionales."] }
         ]
@@ -433,8 +433,8 @@ export const infoPages: InfoPage[] = [
     category: "company",
     path: "/partners",
     title: "Aliados",
-    seoTitle: "Alianzas estratégicas | Funjet",
-    seoDescription: "Explore oportunidades de colaboración con Funjet. Ofrecemos soluciones de movilidad y tours para hoteles, aerolíneas y empresas del sector lujo.",
+    seoTitle: "Alianzas estratégicas | Mercatrip",
+    seoDescription: "Explore oportunidades de colaboración con Mercatrip. Ofrecemos soluciones de movilidad y tours para hoteles, aerolíneas y empresas del sector lujo.",
     hero: {
       eyebrow: "Empresa",
       title: "Alianzas Estratégicas: Expandiendo los límites del Turismo Global",
@@ -454,7 +454,7 @@ export const infoPages: InfoPage[] = [
       },
       {
         type: "columns",
-        title: "El diferencial Funjet para socios",
+        title: "El diferencial Mercatrip para socios",
         columns: [
           { title: "Infraestructura global", items: ["Acceso a una red curada en destinos estratégicos."] },
           { title: "Integración flexible", items: ["Desde widgets hasta integraciones v?a API adaptadas a su stack." ] },
@@ -478,18 +478,18 @@ export const infoPages: InfoPage[] = [
     category: "work-with-us",
     path: "/become-a-supplier",
     title: "Conviértete en supplier",
-    seoTitle: "Conviértete en supplier | Funjet",
-    seoDescription: "Publica tus tours en Funjet y accede a herramientas hechas para operadores reales.",
+    seoTitle: "Conviértete en supplier | Mercatrip",
+    seoDescription: "Publica tus tours en Mercatrip y accede a herramientas hechas para operadores reales.",
     hero: {
       eyebrow: "Colabora",
-      title: "Conviértete en supplier de Funjet",
+      title: "Conviértete en supplier de Mercatrip",
       subtitle: "Publica tus tours, gestiona reservas y cobra con herramientas pensadas para operadores locales.",
       layout: "standard"
     },
     sections: [
       {
         type: "bullets",
-        title: "Por qué unirse a Funjet",
+        title: "Por qué unirse a Mercatrip",
         items: [
           "Visibilidad en el marketplace y herramientas privadas B2B en la misma plataforma.",
           "Notificaciones en tiempo real de nuevas reservas, cambios y cancelaciones.",
@@ -512,12 +512,12 @@ export const infoPages: InfoPage[] = [
     category: "work-with-us",
     path: "/agency-partners",
     title: "Agency Partners",
-    seoTitle: "Programa para Agencias de Viajes | Agency Partners Funjet",
+    seoTitle: "Programa para Agencias de Viajes | Agency Partners Mercatrip",
     seoDescription:
-      "Únase al programa de partners de Funjet. Ofrecemos traslados y tours exclusivos con las mejores comisiones para agencias de viajes globales.",
+      "Únase al programa de partners de Mercatrip. Ofrecemos traslados y tours exclusivos con las mejores comisiones para agencias de viajes globales.",
     hero: {
       eyebrow: "B2B",
-      title: "Potencie su Agencia con la Tecnología de Funjet",
+      title: "Potencie su Agencia con la Tecnología de Mercatrip",
       subtitle:
         "Únase a nuestra red global de agencias aliadas y acceda a un inventario exclusivo de traslados VIP y experiencias curadas.",
       layout: "standard"
@@ -533,7 +533,7 @@ export const infoPages: InfoPage[] = [
       },
       {
         type: "columns",
-        title: "Por qué elegir Funjet como su partner global",
+        title: "Por qué elegir Mercatrip como su partner global",
         columns: [
           {
             title: "Comisiones competitivas",
@@ -587,12 +587,12 @@ export const infoPages: InfoPage[] = [
     category: "work-with-us",
     path: "/affiliates",
     title: "Afiliados",
-    seoTitle: "Programa de afiliados | Funjet",
-    seoDescription: "Únase al programa de afiliados de Funjet. Gane dinero recomendando los mejores tours y traslados privados a nivel global.",
+    seoTitle: "Programa de afiliados | Mercatrip",
+    seoDescription: "Únase al programa de afiliados de Mercatrip. Gane dinero recomendando los mejores tours y traslados privados a nivel global.",
     hero: {
       eyebrow: "Afiliados",
       title: "Monetice su tráfico con el Líder Global en Experiencias y Traslados",
-      subtitle: "Únase al programa de afiliados de Funjet y empiece a ganar comisiones por cada reserva realizada a través de sus canales.",
+      subtitle: "Únase al programa de afiliados de Mercatrip y empiece a ganar comisiones por cada reserva realizada a través de sus canales.",
       layout: "standard"
     },
     sections: [
@@ -606,7 +606,7 @@ export const infoPages: InfoPage[] = [
       },
       {
         type: "columns",
-        title: "Ventajas de ser Afiliado de Funjet",
+        title: "Ventajas de ser Afiliado de Mercatrip",
         columns: [
           { title: "Comisiones Elevadas", items: ["Tasas de comisión superiores por cada reserva completada."] },
           { title: "Tecnología de Rastreo", items: ["Cookies de larga duración para asegurar que usted reciba la comisión aún si el cliente reserva después."] },
@@ -636,7 +636,7 @@ export const infoPages: InfoPage[] = [
       {
         type: "cta",
         title: "Empiece a ganar hoy mismo",
-        body: "Transforme su pasión por los viajes en ingresos profesionales con nuestra infraestructura global. Funjet paga con métodos internacionales como PayPal o transferencia.",
+        body: "Transforme su pasión por los viajes en ingresos profesionales con nuestra infraestructura global. Mercatrip paga con métodos internacionales como PayPal o transferencia.",
         primaryLabel: "Aplicar ahora",
         primaryHref: "/affiliates",
         secondaryLabel: "Consultas por email",
@@ -648,8 +648,8 @@ export const infoPages: InfoPage[] = [
     category: "work-with-us",
     path: "/careers",
     title: "Carreras",
-    seoTitle: "Carreras y Empleo | Únete al Equipo Global de Funjet",
-    seoDescription: "Descubra oportunidades profesionales en Funjet. Buscamos talento global para revolucionar la industria de los tours y traslados privados.",
+    seoTitle: "Carreras y Empleo | Únete al Equipo Global de Mercatrip",
+    seoDescription: "Descubra oportunidades profesionales en Mercatrip. Buscamos talento global para revolucionar la industria de los tours y traslados privados.",
     hero: {
       eyebrow: "Carreras",
       title: "Construya el Futuro del Turismo Global con Nosotros",
@@ -666,7 +666,7 @@ export const infoPages: InfoPage[] = [
       },
       {
         type: "columns",
-        title: "¿Por qué trabajar en Funjet?",
+        title: "¿Por qué trabajar en Mercatrip?",
         columns: [
           { title: "Libertad Geográfica", items: ["Trabaje desde cualquier lugar del mundo mientras cumple sus objetivos."] },
           { title: "Impacto Real", items: ["Cada línea de código o alianza impacta la experiencia de miles de viajeros."] },
@@ -700,11 +700,11 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/terms",
     title: "Términos y Condiciones de Uso",
-    seoTitle: "Términos y Condiciones Globales | Funjet",
-    seoDescription: "Marco legal y condiciones de uso para la plataforma global de experiencias y traslados Funjet.",
+    seoTitle: "Términos y Condiciones Globales | Mercatrip",
+    seoDescription: "Marco legal y condiciones de uso para la plataforma global de experiencias y traslados Mercatrip.",
     hero: {
       eyebrow: "Legal",
-      title: "Términos y Condiciones de Uso - Funjet",
+      title: "Términos y Condiciones de Uso - Mercatrip",
       subtitle: "Normas de uso para nuestra plataforma tecnológica de experiencias y traslados globales.",
       layout: "standard"
     },
@@ -713,8 +713,8 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "1. Relación Contractual",
         body: [
-          "Funjet actúa exclusivamente como una plataforma tecnológica de intermediación entre usuarios finales y proveedores de servicios.",
-          "Al utilizar este sitio, usted reconoce que Funjet no es un operador de traslados ni una agencia física, sino un facilitador tecnológico global."
+          "Mercatrip actúa exclusivamente como una plataforma tecnológica de intermediación entre usuarios finales y proveedores de servicios.",
+          "Al utilizar este sitio, usted reconoce que Mercatrip no es un operador de traslados ni una agencia física, sino un facilitador tecnológico global."
         ]
       },
       {
@@ -729,7 +729,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "3. Reservas, Pagos y Fiscalidad Global",
         body: [
-          "Procesamiento de Pagos: Funjet utiliza pasarelas de pago internacionales seguras. El cargo aparecerá bajo el nombre de la plataforma o su procesador global.",
+          "Procesamiento de Pagos: Mercatrip utiliza pasarelas de pago internacionales seguras. El cargo aparecerá bajo el nombre de la plataforma o su procesador global.",
           "Precios y Divisas: Todos los precios se muestran de forma neta. El usuario es responsable de cualquier tasa o comisión de su entidad bancaria internacional."
         ]
       },
@@ -745,7 +745,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "5. Limitación de Responsabilidad Internacional",
         body: [
-          "Servicios de Terceros: Funjet no se responsabiliza por lesiones, pérdidas, daños o retrasos de proveedores independientes.",
+          "Servicios de Terceros: Mercatrip no se responsabiliza por lesiones, pérdidas, daños o retrasos de proveedores independientes.",
           "Fuerza Mayor: La plataforma no será responsable por incumplimientos derivados de desastres naturales, conflictos civiles o restricciones gubernamentales globales."
         ]
       },
@@ -753,7 +753,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "6. Propiedad Intelectual",
         body: [
-          "Todo el contenido, marcas y tecnología de Funjet son propiedad de la entidad matriz global y están protegidos por leyes internacionales."
+          "Todo el contenido, marcas y tecnología de Mercatrip son propiedad de la entidad matriz global y están protegidos por leyes internacionales."
         ]
       },
       {
@@ -769,12 +769,12 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/privacy",
     title: "Política de privacidad",
-    seoTitle: "Política de Privacidad Global | Funjet",
+    seoTitle: "Política de Privacidad Global | Mercatrip",
     seoDescription:
-      "Conozca cómo Funjet protege sus datos a nivel internacional bajo los más altos estándares de seguridad y transparencia.",
+      "Conozca cómo Mercatrip protege sus datos a nivel internacional bajo los más altos estándares de seguridad y transparencia.",
     hero: {
       eyebrow: "Legal",
-      title: "Política de Privacidad - Funjet",
+      title: "Política de Privacidad - Mercatrip",
       subtitle: "Compromiso global con la transparencia y protección de sus datos personales.",
       layout: "standard"
     },
@@ -783,7 +783,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "1. Compromiso de Privacidad Global",
         body: [
-          "En Funjet, la protección de sus datos personales es una prioridad absoluta.",
+          "En Mercatrip, la protección de sus datos personales es una prioridad absoluta.",
           "Esta política describe cómo recopilamos, utilizamos y protegemos su información a través de nuestra plataforma global."
         ]
       },
@@ -813,7 +813,7 @@ export const infoPages: InfoPage[] = [
         title: "4. Transferencia Internacional de Datos",
         body: [
           "Su información puede ser procesada en servidores ubicados fuera de su país de residencia.",
-          "Funjet garantiza que todas las transferencias se realizan bajo protocolos de seguridad estrictos.",
+          "Mercatrip garantiza que todas las transferencias se realizan bajo protocolos de seguridad estrictos.",
           "Podemos compartir datos necesarios con procesadores de pago como Stripe, proveedores de autenticación como Google cuando el usuario elige iniciar sesión con Google, proveedores turísticos, operadores de transfer, rent car, hoteles o herramientas de comunicación estrictamente para completar la reserva, prestar soporte, prevenir fraude o cumplir obligaciones legales."
         ]
       },
@@ -849,11 +849,11 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/cookies",
     title: "Cookies",
-    seoTitle: "Política de Cookies Global | Funjet",
-    seoDescription: "Información transparente sobre el uso de cookies en la plataforma internacional Funjet para mejorar su experiencia de viaje.",
+    seoTitle: "Política de Cookies Global | Mercatrip",
+    seoDescription: "Información transparente sobre el uso de cookies en la plataforma internacional Mercatrip para mejorar su experiencia de viaje.",
     hero: {
       eyebrow: "Legal",
-      title: "Política de Cookies - Funjet",
+      title: "Política de Cookies - Mercatrip",
       subtitle: "Uso internacional de cookies, centrado en el funcionamiento técnico, rendimiento y preferencias sin atarnos a leyes locales.",
       layout: "standard"
     },
@@ -905,11 +905,11 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/information",
     title: "Información legal",
-    seoTitle: "Información Legal Corporativa | Funjet",
-    seoDescription: "Detalles legales y términos de identidad de la plataforma global Funjet.",
+    seoTitle: "Información Legal Corporativa | Mercatrip",
+    seoDescription: "Detalles legales y términos de identidad de la plataforma global Mercatrip.",
     hero: {
       eyebrow: "Legal",
-      title: "Información Legal - Funjet",
+      title: "Información Legal - Mercatrip",
       subtitle: "Transparencia corporativa sin comprometer la estrategia global.",
       layout: "standard"
     },
@@ -918,7 +918,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "1. Identidad de la Plataforma",
         body: [
-          "Funjet es una plataforma tecnológica de servicios turísticos y movilidad global.",
+          "Mercatrip es una plataforma tecnológica de servicios turísticos y movilidad global.",
           "Operamos como una entidad digital dedicada a la intermediación técnica entre proveedores locales y viajeros internacionales."
         ]
       },
@@ -926,7 +926,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "2. Propiedad Intelectual y Marcas",
         body: [
-          "Todo el contenido disponible en funjet.tours es propiedad exclusiva de la entidad matriz global de Funjet.",
+          "Todo el contenido disponible en funjet.tours es propiedad exclusiva de la entidad matriz global de Mercatrip.",
           "Queda prohibida cualquier reproducción o distribución sin autorización expresa por escrito."
         ]
       },
@@ -934,7 +934,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "3. Naturaleza del Servicio",
         body: [
-          "Intermediación: Funjet actúa como un marketplace digital que facilita la contratación de servicios de terceros.",
+          "Intermediación: Mercatrip actúa como un marketplace digital que facilita la contratación de servicios de terceros.",
           "Responsabilidad Operativa: La ejecución de tours, traslados y experiencias corresponde a los proveedores locales independientes, con sus respectivas licencias y seguros internacionales."
         ]
       },
@@ -959,11 +959,11 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/terms",
     title: "Términos y Condiciones de Uso",
-    seoTitle: "Términos y Condiciones Globales | Funjet",
-    seoDescription: "Marco legal y condiciones de uso para la plataforma global de experiencias y traslados Funjet.",
+    seoTitle: "Términos y Condiciones Globales | Mercatrip",
+    seoDescription: "Marco legal y condiciones de uso para la plataforma global de experiencias y traslados Mercatrip.",
     hero: {
       eyebrow: "Legal",
-      title: "Términos y Condiciones de Uso - Funjet",
+      title: "Términos y Condiciones de Uso - Mercatrip",
       subtitle: "Normas de uso para nuestra plataforma tecnológica de experiencias y traslados globales.",
       layout: "standard"
     },
@@ -972,8 +972,8 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "1. Relación Contractual",
         body: [
-          "Funjet actúa exclusivamente como una plataforma tecnológica de intermediación entre usuarios finales y proveedores de servicios.",
-          "Al utilizar este sitio, usted reconoce que Funjet no es un operador de traslados ni una agencia física, sino un facilitador tecnológico global."
+          "Mercatrip actúa exclusivamente como una plataforma tecnológica de intermediación entre usuarios finales y proveedores de servicios.",
+          "Al utilizar este sitio, usted reconoce que Mercatrip no es un operador de traslados ni una agencia física, sino un facilitador tecnológico global."
         ]
       },
       {
@@ -988,7 +988,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "3. Reservas, Pagos y Fiscalidad Global",
         body: [
-          "Procesamiento de Pagos: Funjet utiliza pasarelas de pago internacionales seguras. El cargo aparecerá bajo el nombre de la plataforma o su procesador global.",
+          "Procesamiento de Pagos: Mercatrip utiliza pasarelas de pago internacionales seguras. El cargo aparecerá bajo el nombre de la plataforma o su procesador global.",
           "Precios y Divisas: Todos los precios se muestran de forma neta. El usuario es responsable de cualquier tasa o comisión de su entidad bancaria internacional."
         ]
       },
@@ -1004,7 +1004,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "5. Limitación de Responsabilidad Internacional",
         body: [
-          "Servicios de Terceros: Funjet no se responsabiliza por lesiones, pérdidas, daños o retrasos de proveedores independientes.",
+          "Servicios de Terceros: Mercatrip no se responsabiliza por lesiones, pérdidas, daños o retrasos de proveedores independientes.",
           "Fuerza Mayor: La plataforma no será responsable por incumplimientos derivados de desastres naturales, conflictos civiles o restricciones gubernamentales globales."
         ]
       },
@@ -1012,7 +1012,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "6. Propiedad Intelectual",
         body: [
-          "Todo el contenido, marcas y tecnología de Funjet son propiedad de la entidad matriz global y están protegidos por leyes internacionales."
+          "Todo el contenido, marcas y tecnología de Mercatrip son propiedad de la entidad matriz global y están protegidos por leyes internacionales."
         ]
       },
       {
@@ -1028,12 +1028,12 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/privacy",
     title: "Política de privacidad",
-    seoTitle: "Política de Privacidad Global | Funjet",
+    seoTitle: "Política de Privacidad Global | Mercatrip",
     seoDescription:
-      "Conozca cómo Funjet protege sus datos a nivel internacional bajo los más altos estándares de seguridad y transparencia.",
+      "Conozca cómo Mercatrip protege sus datos a nivel internacional bajo los más altos estándares de seguridad y transparencia.",
     hero: {
       eyebrow: "Legal",
-      title: "Política de Privacidad - Funjet",
+      title: "Política de Privacidad - Mercatrip",
       subtitle: "Compromiso global con la transparencia y protección de sus datos personales.",
       layout: "standard"
     },
@@ -1042,7 +1042,7 @@ export const infoPages: InfoPage[] = [
         type: "legal-section",
         title: "1. Compromiso de Privacidad Global",
         body: [
-          "En Funjet, la protección de sus datos personales es una prioridad absoluta.",
+          "En Mercatrip, la protección de sus datos personales es una prioridad absoluta.",
           "Esta política describe cómo recopilamos, utilizamos y protegemos su información a través de nuestra plataforma global."
         ]
       },
@@ -1072,7 +1072,7 @@ export const infoPages: InfoPage[] = [
         title: "4. Transferencia Internacional de Datos",
         body: [
           "Su información puede ser procesada en servidores ubicados fuera de su país de residencia.",
-          "Funjet garantiza que todas las transferencias se realizan bajo protocolos de seguridad estrictos.",
+          "Mercatrip garantiza que todas las transferencias se realizan bajo protocolos de seguridad estrictos.",
           "Podemos compartir datos necesarios con procesadores de pago como Stripe, proveedores de autenticación como Google cuando el usuario elige iniciar sesión con Google, proveedores turísticos, operadores de transfer, rent car, hoteles o herramientas de comunicación estrictamente para completar la reserva, prestar soporte, prevenir fraude o cumplir obligaciones legales."
         ]
       },
@@ -1108,11 +1108,11 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/cookies",
     title: "Cookies",
-    seoTitle: "Política de Cookies Global | Funjet",
-    seoDescription: "Información transparente sobre el uso de cookies en la plataforma internacional Funjet para mejorar su experiencia de viaje.",
+    seoTitle: "Política de Cookies Global | Mercatrip",
+    seoDescription: "Información transparente sobre el uso de cookies en la plataforma internacional Mercatrip para mejorar su experiencia de viaje.",
     hero: {
       eyebrow: "Legal",
-      title: "Política de Cookies - Funjet",
+      title: "Política de Cookies - Mercatrip",
       subtitle: "Uso internacional de cookies, centrado en el funcionamiento técnico, rendimiento y preferencias sin atarnos a leyes locales.",
       layout: "standard"
     },
@@ -1164,12 +1164,12 @@ export const infoPages: InfoPage[] = [
     category: "legal",
     path: "/legal/information",
     title: "Información legal",
-    seoTitle: "Información legal | Funjet",
-    seoDescription: "Datos legales y corporativos de Funjet.",
+    seoTitle: "Información legal | Mercatrip",
+    seoDescription: "Datos legales y corporativos de Mercatrip.",
     hero: {
       eyebrow: "Legal",
       title: "Información legal",
-      subtitle: "Detalles corporativos y regulatorios de Funjet.",
+      subtitle: "Detalles corporativos y regulatorios de Mercatrip.",
       layout: "narrow"
     },
     sections: [
@@ -1177,7 +1177,7 @@ export const infoPages: InfoPage[] = [
         type: "text",
         title: "Datos de la empresa",
         body: [
-          "Funjet es operada por Owen Dominicanfunjet Limited.",
+          "Mercatrip es operada por Owen Dominicanfunjet Limited.",
           "Registrada como empresa en Estados Unidos mediante Stripe Atlas (jurisdicción y número de registro se añadirán aquí)."
         ]
       },

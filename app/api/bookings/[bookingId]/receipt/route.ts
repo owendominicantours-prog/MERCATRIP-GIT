@@ -97,7 +97,7 @@ export async function GET(
   doc.info.Title = `Comprobante ${orderCode}`;
   doc.font("Helvetica");
 
-  doc.fillColor("#0f172a").fontSize(24).text("Funjet", { align: "left" });
+  doc.fillColor("#0f172a").fontSize(24).text("Mercatrip", { align: "left" });
   doc.fontSize(10).fillColor("#64748b").text("Comprobante de reserva y pago", { align: "left" });
   doc.moveDown();
 
@@ -106,7 +106,7 @@ export async function GET(
   doc.moveDown();
 
   const rows = [
-    ["Cliente", booking.customerName ?? "Cliente Funjet"],
+    ["Cliente", booking.customerName ?? "Cliente Mercatrip"],
     ["Correo", booking.customerEmail],
     ["Servicio", booking.Tour.title],
     ["Fecha del servicio", formatDate(booking.travelDate)],
@@ -115,7 +115,7 @@ export async function GET(
     ["Estado pago", booking.paymentStatus ?? "Pendiente"],
     ["Metodo", booking.paymentMethod ?? "No registrado"],
     ["Total", `${formatMoney(booking.totalAmount)} USD`],
-    ["Proveedor", booking.Tour.SupplierProfile?.company ?? "Funjet"],
+    ["Proveedor", booking.Tour.SupplierProfile?.company ?? "Mercatrip"],
     ["ID interno", booking.id]
   ];
 
@@ -135,7 +135,7 @@ export async function GET(
     .fontSize(10)
     .fillColor("#475569")
     .text(
-      "Este comprobante refleja la informacion registrada en la plataforma Funjet. Si el pago aun aparece pendiente, completa el pago desde tu cuenta para confirmar el servicio.",
+      "Este comprobante refleja la informacion registrada en la plataforma Mercatrip. Si el pago aun aparece pendiente, completa el pago desde tu cuenta para confirmar el servicio.",
       { width: doc.page.width - 96 }
     );
 

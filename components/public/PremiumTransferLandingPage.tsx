@@ -497,7 +497,7 @@ export default async function PremiumTransferLandingPage({ locale, variant }: Pr
       {
         "@type": "Organization",
         "@id": `${FUNJET_URL}#organization`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: FUNJET_URL,
         logo: `${FUNJET_URL}/LOGO.png`,
         sameAs: SAME_AS_URLS
@@ -514,7 +514,7 @@ export default async function PremiumTransferLandingPage({ locale, variant }: Pr
       {
         "@type": "WebSite",
         "@id": `${FUNJET_URL}#website`,
-        name: "Funjet",
+        name: "Mercatrip",
         url: FUNJET_URL,
         publisher: { "@id": `${FUNJET_URL}#organization` },
         inLanguage: locale

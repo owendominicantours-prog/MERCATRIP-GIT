@@ -22,6 +22,16 @@ import { ensureLeadingCapital, normalizeDisplayText } from "@/lib/text-format";
 import { getActiveOfferPriceMapForTours } from "@/lib/offerPricing";
 import { formatDurationDisplay } from "@/lib/formatDuration";
 import { normalizeTourLocation, normalizeTourLanguages } from "@/lib/tour-display";
+import {
+  findStaticTourBySlug,
+  getStaticTourDescription,
+  getStaticTourHighlights,
+  getStaticTourIncludes,
+  getStaticTourShortDescription,
+  getStaticTourTitle,
+  type StaticTour
+} from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 const DEFAULT_TOUR_IMAGE = "/fototours/fotosimple.jpg";
 
@@ -1463,6 +1473,193 @@ const buildTourFaq = (
   ];
 };
 
+function StaticTourDetailPage({ tour, locale }: { tour: StaticTour; locale: Locale }) {
+  const title = ensureLeadingCapital(normalizeDisplayText(getStaticTourTitle(tour, locale)));
+  const shortDescription = normalizeDisplayText(getStaticTourShortDescription(tour, locale));
+  const description = normalizeDisplayText(getStaticTourDescription(tour, locale));
+  const includes = getStaticTourIncludes(tour, locale);
+  const highlights = getStaticTourHighlights(tour, locale);
+  const gallery = Array.from(new Set([tour.heroImage, ...tour.gallery].filter(Boolean))).slice(0, 5);
+  const contactHref = locale === "es" ? "/contact" : `/${locale}/contact`;
+  const toursHref = locale === "es" ? "/tours" : `/${locale}/tours`;
+  const priceLabel = `$${tour.price.toFixed(0)} USD`;
+  const heroImage = gallery[0] ?? DEFAULT_TOUR_IMAGE;
+  const schemaUrl = `${FUNJET_URL}${locale === "es" ? "" : `/${locale}`}/tours/${tour.slug}`;
+  const absoluteImage = heroImage.startsWith("http") ? heroImage : `${FUNJET_URL}${heroImage}`;
+  const labels = {
+    eyebrow:
+      locale === "es"
+        ? "Catalogo estatico Mercatrip"
+        : locale === "fr"
+          ? "Catalogue statique Mercatrip"
+          : "Mercatrip static catalog",
+    from: locale === "es" ? "Desde" : locale === "fr" ? "A partir de" : "From",
+    reserve:
+      locale === "es"
+        ? "Solicitar disponibilidad"
+        : locale === "fr"
+          ? "Demander disponibilite"
+          : "Request availability",
+    back: locale === "es" ? "Ver mas tours" : locale === "fr" ? "Voir plus d excursions" : "See more tours",
+    duration: locale === "es" ? "Duracion" : locale === "fr" ? "Duree" : "Duration",
+    location: locale === "es" ? "Zona" : locale === "fr" ? "Zone" : "Area",
+    language: locale === "es" ? "Idioma" : locale === "fr" ? "Langue" : "Language",
+    capacity: locale === "es" ? "Cupo" : locale === "fr" ? "Capacite" : "Capacity",
+    highlights: locale === "es" ? "Lo mas importante" : locale === "fr" ? "Points forts" : "Highlights",
+    includes: locale === "es" ? "Incluye" : locale === "fr" ? "Inclus" : "Included",
+    notIncluded: locale === "es" ? "No incluido" : locale === "fr" ? "Non inclus" : "Not included",
+    details: locale === "es" ? "Detalles del producto" : locale === "fr" ? "Details du produit" : "Product details",
+    policy: locale === "es" ? "Politica" : locale === "fr" ? "Politique" : "Policy"
+  };
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${schemaUrl}#product`,
+    name: title,
+    description,
+    image: absoluteImage,
+    brand: { "@type": "Brand", name: "Mercatrip" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: tour.price,
+      availability: "https://schema.org/InStock",
+      url: schemaUrl,
+      priceValidUntil: getPriceValidUntil()
+    }
+  };
+
+  return (
+    <div className="travel-surface pb-16">
+      <StructuredData data={productSchema} />
+      <section className="relative overflow-hidden bg-brand text-white">
+        <div className="absolute inset-x-0 top-0 h-2 bg-[linear-gradient(90deg,#43cdd2,#f4a51c)]" aria-hidden />
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-stretch">
+          <div className="flex flex-col justify-center">
+            <p className="text-xs font-black uppercase tracking-[0.35em] text-brand-soft">{labels.eyebrow}</p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight md:text-5xl">{title}</h1>
+            <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-white/82">{shortDescription}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={contactHref}
+                className="rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-brand shadow-sm transition hover:bg-[#eefafa]"
+              >
+                {labels.reserve}
+              </Link>
+              <Link
+                href={toursHref}
+                className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-[0.2em] text-white transition hover:bg-white/20"
+              >
+                {labels.back}
+              </Link>
+            </div>
+          </div>
+          <div className="relative min-h-[360px] overflow-hidden rounded-[30px] bg-[#003244] shadow-[0_24px_70px_rgba(0,0,0,0.22)]">
+            <Image src={heroImage} alt={title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 420px" priority />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/10 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/25 bg-white/90 p-4 text-brand shadow-xl backdrop-blur">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">{labels.from}</p>
+              <p className="mt-1 text-3xl font-black">{priceLabel}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-8">
+          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-black text-slate-900">{labels.details}</h2>
+            <p className="mt-4 leading-7 text-slate-600">{description}</p>
+          </section>
+
+          {gallery.length > 1 ? (
+            <section className="grid gap-3 sm:grid-cols-2">
+              {gallery.slice(1).map((image, index) => (
+                <div key={`${image}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-200">
+                  <Image src={image} alt={`${title} ${index + 2}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+                </div>
+              ))}
+            </section>
+          ) : null}
+
+          <section className="grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-black text-slate-900">{labels.highlights}</h2>
+              <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                {highlights.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-1 h-2 w-2 rounded-full bg-brand-soft" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-black text-slate-900">{labels.includes}</h2>
+              <ul className="mt-4 space-y-3 text-sm text-slate-700">
+                {includes.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="text-brand">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {tour.notIncluded.length ? (
+            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-black text-slate-900">{labels.notIncluded}</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {tour.notIncluded.map((item) => (
+                  <span key={item} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
+
+        <aside className="space-y-5">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-slate-500">{labels.from}</p>
+            <p className="mt-2 text-4xl font-black text-brand">{priceLabel}</p>
+            <Link
+              href={contactHref}
+              className="mt-5 block rounded-full bg-brand px-5 py-3 text-center text-xs font-black uppercase tracking-[0.2em] text-white transition hover:bg-[#00566e]"
+            >
+              {labels.reserve}
+            </Link>
+          </div>
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <dl className="space-y-4 text-sm">
+              {[
+                [labels.duration, tour.duration],
+                [labels.location, tour.destinationName],
+                [labels.language, tour.language],
+                [labels.capacity, tour.capacity ? `${tour.capacity} pax` : "Consultar"]
+              ].map(([label, value]) => (
+                <div key={label} className="border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
+                  <dt className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">{label}</dt>
+                  <dd className="mt-1 font-semibold text-slate-900">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="rounded-3xl border border-slate-200 bg-[#e8fbfb] p-6 text-sm text-brand shadow-sm">
+            <p className="text-xs font-black uppercase tracking-[0.24em]">{labels.policy}</p>
+            <p className="mt-3 leading-6">
+              {tour.cancellationPolicy ??
+                "Politica flexible segun disponibilidad del operador. Confirmamos condiciones antes del pago."}
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  );
+}
+
 export default async function TourDetailPage({
   params,
   searchParams,
@@ -1475,12 +1672,6 @@ export default async function TourDetailPage({
   const bookingCodeFromQuery = resolvedSearchParams?.bookingCode;
   const agencyLinkFromQuery = resolvedSearchParams?.agencyLink;
   const optionIdFromQuery = resolvedSearchParams?.option;
-  const originHotel =
-    hotelSlugFromQuery !== undefined
-      ? await prisma.location.findUnique({
-          where: { slug: hotelSlugFromQuery }
-        })
-      : null;
   if (!slug) notFound();
   const normalizedSlug = slug.toLowerCase();
   const legacyDirectPath = LEGACY_TOUR_SLUG_REDIRECTS[normalizedSlug];
@@ -1499,6 +1690,19 @@ export default async function TourDetailPage({
   if (slug === HIDDEN_TRANSFER_SLUG) {
     redirect(toLocalizedPath("/punta-cana/premium-transfer-services", locale));
   }
+
+  const staticTour = findStaticTourBySlug(slug);
+  if (USE_PUBLIC_STATIC_CATALOG) {
+    if (staticTour) return <StaticTourDetailPage tour={staticTour} locale={locale} />;
+    notFound();
+  }
+
+  const originHotel =
+    hotelSlugFromQuery !== undefined
+      ? await prisma.location.findUnique({
+          where: { slug: hotelSlugFromQuery }
+        })
+      : null;
   const session = await getServerSession(authOptions);
   const sessionUserId = (session?.user as { id?: string } | null)?.id ?? null;
   const sessionUserRole = (session?.user as { role?: string } | null)?.role ?? null;
@@ -1568,10 +1772,14 @@ export default async function TourDetailPage({
         }
       }
     }
+  }).catch((error) => {
+    console.warn("[PublicTourDetailPage] Falling back without database tour", error);
+    return null;
   });
 
   if (!tour) {
-    const fallback = await prisma.tour.findUnique({ where: { id: slug } });
+    if (staticTour) return <StaticTourDetailPage tour={staticTour} locale={locale} />;
+    const fallback = await prisma.tour.findUnique({ where: { id: slug } }).catch(() => null);
     if (fallback?.slug) redirect(`/tours/${fallback.slug}`);
     notFound();
   }
@@ -2064,7 +2272,7 @@ export default async function TourDetailPage({
     mainEntityOfPage: tourUrl,
     brand: {
       "@type": "Brand",
-      name: "Funjet"
+      name: "Mercatrip"
     },
     category: touristTypeFallback ?? "Tour",
     sku: tour.slug,
@@ -2250,7 +2458,7 @@ export default async function TourDetailPage({
     isPartOf: {
       "@type": "WebSite",
       "@id": `${FUNJET_URL}#website`,
-      name: "Funjet",
+      name: "Mercatrip",
       url: FUNJET_URL
     },
     about: [
@@ -2515,7 +2723,7 @@ export default async function TourDetailPage({
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-5" />
                   </svg>
-                  {localeLabel(locale, "Original Funjet", "Original Funjet", "Original Funjet")}
+                  {localeLabel(locale, "Original Mercatrip", "Original Mercatrip", "Original Mercatrip")}
                 </p>
                 <h1 className="text-[2rem] font-black leading-tight text-slate-950">
                   {visibleHeroTitle}

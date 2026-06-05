@@ -21,7 +21,7 @@ const sections = [
 export const Sidebar = () => (
   <aside className="fixed left-0 top-0 h-screen w-64 border-r border-slate-900/20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 p-6 text-white shadow-xl">
     <Link href="/admin" className="mb-10 inline-flex rounded-2xl bg-white px-4 py-3">
-      <Image src="/logo.png" alt="Funjet" width={170} height={50} className="h-9 w-auto object-contain" />
+      <Image src="/logo.png?v=mercatrip-source" alt="Mercatrip" width={170} height={50} className="h-9 w-auto object-contain" />
     </Link>
     <div className="space-y-2 text-sm">
       {sections.map((section) => (

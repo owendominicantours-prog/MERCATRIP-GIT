@@ -55,10 +55,10 @@ export async function GET(request: NextRequest) {
         senderName: message.User?.name ?? "Soporte",
         senderTitle:
           message.User?.WorkplaceEmployee?.department?.name || message.User?.WorkplaceEmployee?.jobTitle
-            ? `${message.User?.WorkplaceEmployee?.department?.name ?? "Funjet"}${message.User?.WorkplaceEmployee?.jobTitle ? ` - ${message.User.WorkplaceEmployee.jobTitle}` : ""}`
+            ? `${message.User?.WorkplaceEmployee?.department?.name ?? "Mercatrip"}${message.User?.WorkplaceEmployee?.jobTitle ? ` - ${message.User.WorkplaceEmployee.jobTitle}` : ""}`
             : message.User?.role === "ADMIN"
-              ? "Administracion Funjet"
-              : "Asistencia Funjet"
+              ? "Administracion Mercatrip"
+              : "Asistencia Mercatrip"
         }))
     });
 
@@ -132,7 +132,7 @@ export async function POST(request: NextRequest) {
       baseUrl: "https://funjet.tours",
       tone: "dark",
       disclaimer:
-        "Este correo fue enviado por Funjet para avisar de una nueva conversacion iniciada en el chat de visitantes.",
+        "Este correo fue enviado por Mercatrip para avisar de una nueva conversacion iniciada en el chat de visitantes.",
       footerNote: `Conversacion: ${session.conversationId}`,
       contentHtml: `
         <div style="padding:20px;border-radius:18px;background:#f8fafc;border:1px solid rgba(15,23,42,0.08);">

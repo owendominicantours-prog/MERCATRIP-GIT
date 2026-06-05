@@ -98,7 +98,7 @@ export default function LoginPage() {
         <div className="text-center">
           <h1 className="text-2xl font-semibold text-slate-900">Iniciar sesion</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Accede a tu cuenta para revisar reservas, pagos, notificaciones y herramientas segun tu perfil dentro de Funjet.
+            Accede a tu cuenta para revisar reservas, pagos, notificaciones y herramientas segun tu perfil dentro de Mercatrip.
           </p>
         </div>
         <div className="mt-6 space-y-3">
@@ -161,7 +161,7 @@ export default function LoginPage() {
             Acceso oficial de plataforma
           </p>
           <p className="mt-2 text-xs leading-6 text-slate-600">
-            Este formulario pertenece al sistema oficial de acceso de Funjet. Utiliza una conexion segura para la autenticacion
+            Este formulario pertenece al sistema oficial de acceso de Mercatrip. Utiliza una conexion segura para la autenticacion
             de clientes, agencias, suppliers y personal autorizado. No compartas tus credenciales con terceros.
           </p>
           <p className="mt-3 text-[11px] leading-6 text-slate-500">

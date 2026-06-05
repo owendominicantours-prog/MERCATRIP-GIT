@@ -51,7 +51,7 @@ const copy = {
     proof: ["Empresas, familias y bodas", "Guia privado", "Experiencias sin ruta masiva"],
     primaryCta: "Empezar mi propuesta",
     secondaryCta: "Ver ideas en RD",
-    readyTicketCta: "Quiero comprar un ticket listo en Funjet",
+    readyTicketCta: "Quiero comprar un ticket listo en Mercatrip",
     visualCaption: "Una sola propuesta para transporte, guia, horarios, comidas y experiencia privada.",
     noTicket: "No vendemos tickets sueltos aqui. Diseñamos la experiencia completa para tu grupo.",
     searchLabel: "Buscador de destinos para grupos",
@@ -128,7 +128,7 @@ const copy = {
     proof: ["Companies, families and weddings", "Private guide", "No mass-route experience"],
     primaryCta: "Start my proposal",
     secondaryCta: "See DR ideas",
-    readyTicketCta: "I want to buy a ready ticket on Funjet",
+    readyTicketCta: "I want to buy a ready ticket on Mercatrip",
     visualCaption: "One proposal for transport, guide, timing, meals and a private experience.",
     noTicket: "We are not selling loose tickets here. We design the full experience for your group.",
     searchLabel: "Group destination search",
@@ -205,7 +205,7 @@ const copy = {
     proof: ["Entreprises, familles et mariages", "Guide prive", "Pas de route massive"],
     primaryCta: "Commencer ma proposition",
     secondaryCta: "Voir idees RD",
-    readyTicketCta: "Je veux acheter un ticket pret sur Funjet",
+    readyTicketCta: "Je veux acheter un ticket pret sur Mercatrip",
     visualCaption: "Une seule proposition pour transport, guide, horaires, repas et experience privee.",
     noTicket: "Nous ne vendons pas de tickets separes ici. Nous concevons l experience complete pour votre groupe.",
     searchLabel: "Recherche de destination groupe",
@@ -292,7 +292,7 @@ export default async function ProDiscoveryPlannerPage({ locale, initialCity, lan
       {
         "@type": "Organization",
         "@id": organizationId,
-        name: "Funjet",
+        name: "Mercatrip",
         url: FUNJET_URL,
         logo: `${FUNJET_URL}/icon.png`
       },
@@ -300,7 +300,7 @@ export default async function ProDiscoveryPlannerPage({ locale, initialCity, lan
         "@type": "WebSite",
         "@id": websiteId,
         url: FUNJET_URL,
-        name: "Funjet",
+        name: "Mercatrip",
         publisher: { "@id": organizationId },
         potentialAction: {
           "@type": "SearchAction",
@@ -352,7 +352,7 @@ export default async function ProDiscoveryPlannerPage({ locale, initialCity, lan
           {
             "@type": "ListItem",
             position: 1,
-            name: "Funjet",
+            name: "Mercatrip",
             item: FUNJET_URL
           },
           {

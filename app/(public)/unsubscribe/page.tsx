@@ -29,11 +29,11 @@ export default async function UnsubscribePage({ searchParams }: PageProps) {
       ? "Te dimos de baja correctamente"
       : finalStatus === "invalid"
         ? "El enlace de baja no es valido"
-        : "Gestionar correos de Funjet";
+        : "Gestionar correos de Mercatrip";
 
   const body =
     finalStatus === "success"
-      ? `El correo ${email || "indicado"} ya no recibira correos no esenciales de Funjet. Los mensajes operativos de reservas, pagos o seguridad podrian seguir llegando cuando sean necesarios.`
+      ? `El correo ${email || "indicado"} ya no recibira correos no esenciales de Mercatrip. Los mensajes operativos de reservas, pagos o seguridad podrian seguir llegando cuando sean necesarios.`
       : finalStatus === "invalid"
         ? "No pudimos validar ese enlace de baja. Intenta usar el ultimo correo recibido o escribe a soporte para que gestionemos la suscripcion manualmente."
         : "Usa el enlace que enviamos en el correo para darte de baja de mensajes no esenciales.";
@@ -41,7 +41,7 @@ export default async function UnsubscribePage({ searchParams }: PageProps) {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-16">
       <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-500">Funjet</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-500">Mercatrip</p>
         <h1 className="mt-3 text-3xl font-semibold text-slate-900">{title}</h1>
         <p className="mt-4 text-sm leading-7 text-slate-600">{body}</p>
         <div className="mt-8 flex flex-wrap gap-3">

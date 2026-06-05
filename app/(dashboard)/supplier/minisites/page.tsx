@@ -56,7 +56,7 @@ export default async function SupplierMinisiteDashboardPage() {
 
   const eligible = supplier.productsEnabled && approvedTours > 0;
   const marketingBenefits = [
-    "Landing en dominio Funjet con diseño premium",
+    "Landing en dominio Mercatrip con diseño premium",
     "Tus tours aprobados aparecen automáticamente",
     "WhatsApp + botón de llamadas directo",
     "Control total desde el panel operador"
@@ -67,7 +67,7 @@ export default async function SupplierMinisiteDashboardPage() {
   return (
     <main className="space-y-6 pb-16">
       <header className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
-        <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Minisites Funjet</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Minisites Mercatrip</p>
         <h1 className="text-3xl font-semibold text-slate-900">Crea tu landing en https://funjet.tours/s/</h1>
         <p className="text-sm text-slate-500">
           Cada minisite muestra tus tours aprobados, contacto directo y branding propio. No afecta el SEO global y solo se activa cuando tú lo decides.
@@ -80,7 +80,7 @@ export default async function SupplierMinisiteDashboardPage() {
             WhatsApp directo
           </span>
           <span className="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">
-            Dominio Funjet
+            Dominio Mercatrip
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -113,7 +113,7 @@ export default async function SupplierMinisiteDashboardPage() {
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
-              href={`mailto:info@funjet.tours?subject=Minisite%20Activation%20Request&body=Hello%20Funjet%2C%20I%20want%20to%20activate%20my%20minisite.%20My%20operator%20ID%20is%3A%20${supplier.id}%20and%20my%20company%20name%20is%3A%20${encodeURIComponent(
+              href={`mailto:info@funjet.tours?subject=Minisite%20Activation%20Request&body=Hello%20Mercatrip%2C%20I%20want%20to%20activate%20my%20minisite.%20My%20operator%20ID%20is%3A%20${supplier.id}%20and%20my%20company%20name%20is%3A%20${encodeURIComponent(
                 supplier.company ?? ""
               )}`}
               className="primary-btn text-xs"
@@ -130,7 +130,7 @@ export default async function SupplierMinisiteDashboardPage() {
 
       {eligible && (
         <SupplierMinisiteWizard
-          supplierName={supplier.company ?? session.user?.name ?? "Funjet"}
+          supplierName={supplier.company ?? session.user?.name ?? "Mercatrip"}
           baseSlug={baseSlug}
           baseUrl={FUNJET_URL}
           initial={initialData}

@@ -253,7 +253,7 @@ export function formatSupportBooking(booking: SupportBookingRecord) {
     status: booking.status,
     paymentStatus: booking.paymentStatus ?? "pending",
     source: booking.source,
-    service: booking.Tour?.title ?? "Servicio Funjet",
+    service: booking.Tour?.title ?? "Servicio Mercatrip",
     supplier: booking.Tour?.SupplierProfile?.company ?? "Proveedor pendiente",
     travelDate: booking.travelDate,
     returnTravelDate: booking.returnTravelDate,

@@ -66,7 +66,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "¿Puedo pagar con tarjeta?",
-    answer: "Aceptamos Visa, MasterCard y transferencias. El pago se procesa dentro de Funjet."
+    answer: "Aceptamos Visa, MasterCard y transferencias. El pago se procesa dentro de Mercatrip."
   },
   {
     question: "¿Qué pasa si llueve?",
@@ -87,7 +87,7 @@ const WHY_BOOK_LIST = [
 ];
 
 const MARKETING_BENEFITS = [
-  "Landing brandable en dominio Funjet",
+  "Landing brandable en dominio Mercatrip",
   "Tours aprobados muestran disponibilidad real",
   "WhatsApp directo y CTA “Book now”",
   "Control completo desde tu panel"
@@ -101,8 +101,8 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   return {
-    title: "Minisite Funjet",
-    description: "Landing oficial del proveedor dentro de Funjet con tours aprobados.",
+    title: "Minisite Mercatrip",
+    description: "Landing oficial del proveedor dentro de Mercatrip con tours aprobados.",
     metadataBase: new URL(FUNJET_URL),
     robots: { index: false, follow: true },
     alternates: { canonical: `${FUNJET_URL}/tours` }
@@ -176,7 +176,7 @@ export default async function SupplierMinisitePublicPage({ params, searchParams 
               </div>
             )}
             <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-white/70">Minisite Funjet</p>
+              <p className="text-sm uppercase tracking-[0.3em] text-white/70">Minisite Mercatrip</p>
               <h1 className="text-4xl font-semibold">{minisite.brandName}</h1>
             </div>
           </div>
@@ -216,12 +216,12 @@ export default async function SupplierMinisitePublicPage({ params, searchParams 
       {showMarketing && (
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-16">
           <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-6 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Minisite Funjet</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Minisite Mercatrip</p>
             <h2 className="text-3xl font-semibold text-slate-900">Tu landing está casi lista</h2>
             <p className="mt-2 text-sm text-slate-500">
               {minisite.Supplier.productsEnabled
                 ? "Aún no se ha publicado ningún tour aprobado; publica uno para mostrarlo aquí."
-                : "Activa tus productos con operaciones y prepara tus tours para enviarlos a Funjet."}
+                : "Activa tus productos con operaciones y prepara tus tours para enviarlos a Mercatrip."}
             </p>
             <div className="mt-4 grid gap-3 md:grid-cols-2">
               {MARKETING_BENEFITS.map((benefit) => (
@@ -242,7 +242,7 @@ export default async function SupplierMinisitePublicPage({ params, searchParams 
                 {minisite.Supplier.productsEnabled ? "Publicar un tour" : "Activar productos"}
               </a>
               <Link href="/contact" className="text-xs font-semibold text-slate-800 underline">
-                Contacta al equipo Funjet
+                Contacta al equipo Mercatrip
               </Link>
             </div>
           </div>
@@ -345,7 +345,7 @@ export default async function SupplierMinisitePublicPage({ params, searchParams 
           <p>
             {minisite.brandName} · {new Date().getFullYear()} · Powered by{" "}
             <Link href={FUNJET_URL} className="font-semibold text-slate-900">
-              Funjet
+              Mercatrip
             </Link>
           </p>
           <div className="flex gap-3">

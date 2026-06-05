@@ -202,7 +202,7 @@ const vehicleCatalog: VehicleCatalogEntry[] = [
 type VehicleOption = VehicleCatalogEntry & { price: number | null };
 
 const transferTourId = process.env.NEXT_PUBLIC_TRANSFER_TOUR_ID;
-const transferTourTitle = process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Funjet";
+const transferTourTitle = process.env.NEXT_PUBLIC_TRANSFER_TITLE ?? "Transfer privado Mercatrip";
 const transferTourImage = process.env.NEXT_PUBLIC_TRANSFER_IMAGE ?? "/transfer/sedan.png";
 
 const bookingSteps: { step: number; nameKey: TranslationKey }[] = [

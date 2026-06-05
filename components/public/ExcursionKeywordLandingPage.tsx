@@ -239,7 +239,7 @@ export async function buildExcursionLandingMetadata(landingSlug: string, locale:
       : locale === "fr"
         ? `${normalizedLanding.keyword} | Excursions a Punta Cana`
         : `${normalizedLanding.keyword} | Excursiones en Punta Cana`;
-  const seoTitle = ensureLeadingCapital(`${marketTitle} | Funjet`);
+  const seoTitle = ensureLeadingCapital(`${marketTitle} | Mercatrip`);
   const seoDescription = normalizedLanding.metaDescription[locale];
   const imageUrl = encodeURI(`${BASE_URL}/fototours/fototour.jpeg`);
   return {
@@ -258,7 +258,7 @@ export async function buildExcursionLandingMetadata(landingSlug: string, locale:
       title: seoTitle,
       description: seoDescription,
       url: canonical,
-      siteName: "Funjet",
+      siteName: "Mercatrip",
       type: "website",
       locale: locale === "es" ? "es_DO" : locale === "fr" ? "fr_FR" : "en_US",
       images: [
@@ -335,7 +335,7 @@ export async function ExcursionKeywordLandingPage({ landingSlug, locale }: { lan
       <StructuredData data={itemListSchema} />
       <section className="bg-gradient-to-br from-[rgba(247,250,251,0.86)] to-[rgba(245,250,250,0.72)]">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <p className="text-xs uppercase tracking-[0.4em] text-emerald-600">Funjet Tours</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-emerald-600">Mercatrip Tours</p>
           <h1 className="mt-4 text-4xl font-black text-slate-900 md:text-5xl">{normalizedLanding.titles[locale]}</h1>
           <p className="mt-4 max-w-2xl text-base text-slate-600">{normalizedLanding.descriptions[locale]}</p>
           <div className="mt-6 grid gap-3 text-sm text-slate-600 md:grid-cols-3">

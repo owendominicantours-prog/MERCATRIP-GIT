@@ -61,9 +61,9 @@ const generateBookingCode = async () => {
   throw new Error("No se pudo generar un codigo unico.");
 };
 
-const ensureOriginalFunjetSupplier = async () => {
+const ensureOriginalMercatripSupplier = async () => {
   const existing = await prisma.supplierProfile.findFirst({
-    where: { company: { equals: "Original Funjet", mode: "insensitive" } },
+    where: { company: { equals: "Original Mercatrip", mode: "insensitive" } },
     include: { User: true }
   });
 
@@ -73,7 +73,7 @@ const ensureOriginalFunjetSupplier = async () => {
   const user = await prisma.user.upsert({
     where: { email },
     update: {
-      name: "Original Funjet",
+      name: "Original Mercatrip",
       role: "SUPPLIER",
       supplierApproved: true,
       accountStatus: "APPROVED"
@@ -81,7 +81,7 @@ const ensureOriginalFunjetSupplier = async () => {
     create: {
       id: randomUUID(),
       email,
-      name: "Original Funjet",
+      name: "Original Mercatrip",
       password: await bcrypt.hash(randomUUID(), 12),
       role: "SUPPLIER",
       supplierApproved: true,
@@ -93,14 +93,14 @@ const ensureOriginalFunjetSupplier = async () => {
   return prisma.supplierProfile.upsert({
     where: { userId: user.id },
     update: {
-      company: "Original Funjet",
+      company: "Original Mercatrip",
       approved: true,
       productsEnabled: true
     },
     create: {
       id: randomUUID(),
       userId: user.id,
-      company: "Original Funjet",
+      company: "Original Mercatrip",
       approved: true,
       productsEnabled: true
     },
@@ -109,17 +109,17 @@ const ensureOriginalFunjetSupplier = async () => {
 };
 
 const ensureRentCarTour = async (price: number) => {
-  const supplier = await ensureOriginalFunjetSupplier();
+  const supplier = await ensureOriginalMercatripSupplier();
 
   const tour = await prisma.tour.upsert({
     where: { slug: HIDDEN_RENT_CAR_SLUG },
     update: {
-      title: "Rent a car Funjet",
+      title: "Rent a car Mercatrip",
       price,
       duration: "Variable",
       description: "Producto interno usado para registrar reservas formales de rent car.",
       language: "Espanol / Ingles / Frances",
-      includes: "Vehiculo; coordinacion de entrega; soporte Funjet",
+      includes: "Vehiculo; coordinacion de entrega; soporte Mercatrip",
       location: "Republica Dominicana",
       supplierId: supplier.id,
       featured: false,
@@ -127,14 +127,14 @@ const ensureRentCarTour = async (price: number) => {
     },
     create: {
       id: randomUUID(),
-      title: "Rent a car Funjet",
+      title: "Rent a car Mercatrip",
       slug: HIDDEN_RENT_CAR_SLUG,
       productId: randomUUID(),
       price,
       duration: "Variable",
       description: "Producto interno usado para registrar reservas formales de rent car.",
       language: "Espanol / Ingles / Frances",
-      includes: "Vehiculo; coordinacion de entrega; soporte Funjet",
+      includes: "Vehiculo; coordinacion de entrega; soporte Mercatrip",
       location: "Republica Dominicana",
       supplierId: supplier.id,
       featured: false,

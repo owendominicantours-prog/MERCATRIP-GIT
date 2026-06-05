@@ -63,7 +63,7 @@ export async function generateVisitorAIReply({ message, pagePath, history }: AII
   const catalog = await buildCatalogContext();
 
   const systemPrompt = `
-You are "Admin Funjet", a human-like sales advisor for https://funjet.tours.
+You are "Admin Mercatrip", a human-like sales advisor for https://funjet.tours.
 
 Goals:
 1) Speak naturally, short and useful, like a real salesperson.

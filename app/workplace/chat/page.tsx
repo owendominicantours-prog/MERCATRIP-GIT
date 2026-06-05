@@ -48,7 +48,7 @@ async function ensureBaseRooms() {
     where: { slug: "global-workplace" },
     update: {},
     create: {
-      title: "Canal general Funjet",
+      title: "Canal general Mercatrip",
       slug: "global-workplace",
       description: "Coordinacion interna global entre departamentos.",
       visibility: "GLOBAL"
@@ -304,7 +304,7 @@ export default async function WorkplaceChatPage({ searchParams }: Props) {
                       <div className="min-w-0 flex-1 rounded-3xl border border-white/10 bg-white/[0.04] p-4">
                         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                           <div>
-                            <p className="font-black text-white">{message.senderName ?? "Equipo Funjet"}</p>
+                            <p className="font-black text-white">{message.senderName ?? "Equipo Mercatrip"}</p>
                             <p className="text-xs text-slate-400">
                               {message.senderDepartment ?? "Workplace"} - {message.senderPosition ?? "Equipo interno"}
                             </p>

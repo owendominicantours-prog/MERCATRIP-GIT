@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
   void notifyAdminContactRequest({ name, email, topic, message, bookingCode: bookingCode || null });
 
   const ackHtml = buildEmailShell({
-    eyebrow: "Contacto Funjet",
+    eyebrow: "Contacto Mercatrip",
     title: "Recibimos tu mensaje",
     intro: `Hola ${name || "viajero"}, gracias por escribirnos. Nuestro equipo revisara tu caso y respondera lo antes posible.`,
     baseUrl: APP_BASE_URL,

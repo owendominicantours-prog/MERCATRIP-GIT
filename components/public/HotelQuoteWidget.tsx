@@ -118,7 +118,7 @@ export default function HotelQuoteWidget({ hotelSlug, hotelName, locale, ctaLabe
   return (
     <div id="hotel-quote-widget" className="rounded-[1.7rem] border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/70 sm:p-5">
       <div className="rounded-2xl bg-slate-950 p-4 text-white">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-300">Funjet stays</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-300">Mercatrip stays</p>
         <h2 className="mt-2 text-xl font-semibold">{copy.title}</h2>
         <p className="mt-1 text-xs leading-5 text-slate-300">{copy.subtitle}</p>
       </div>

@@ -3,29 +3,46 @@ import type { Prisma } from "@prisma/client";
 import { TourCard } from "@/components/public/TourCard";
 import { HIDDEN_TRANSFER_SLUG } from "@/lib/hiddenTours";
 import { Locale, translate } from "@/lib/translations";
-import { getTourReviewSummaryForTours } from "@/lib/tourReviews";
+import { getTourReviewSummaryForTours, type TourReviewSummary } from "@/lib/tourReviews";
 import { getActiveOfferPriceMapForTours } from "@/lib/offerPricing";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import {
+  getStaticTours,
+  getStaticTourShortDescription,
+  getStaticTourTitle,
+  type StaticTour
+} from "@/data/staticCatalog";
+import { USE_PUBLIC_STATIC_CATALOG } from "@/lib/staticMode";
 
 let tourTranslationTableExists: boolean | null = null;
 
 const checkTourTranslationTable = async () => {
   if (tourTranslationTableExists !== null) return tourTranslationTableExists;
-  const result = await prisma.$queryRaw<
-    { exists: boolean }[]
-  >`SELECT EXISTS (
-    SELECT 1 FROM information_schema.tables
-    WHERE table_schema = 'public' AND table_name = 'TourTranslation'
-  ) AS "exists"`;
-  tourTranslationTableExists = result[0]?.exists ?? false;
+  try {
+    const result = await prisma.$queryRaw<
+      { exists: boolean }[]
+    >`SELECT EXISTS (
+      SELECT 1 FROM information_schema.tables
+      WHERE table_schema = 'public' AND table_name = 'TourTranslation'
+    ) AS "exists"`;
+    tourTranslationTableExists = result[0]?.exists ?? false;
+  } catch (error) {
+    console.warn("[FeaturedToursSection] Falling back without translation table", error);
+    tourTranslationTableExists = false;
+  }
   return tourTranslationTableExists;
 };
 
 const fetchFeaturedTours = async (
   locale: Locale,
   filters?: { countries?: string[]; destinations?: string[] }
-) => {
+): Promise<FeaturedTourRow[]> => {
+  const staticTours = mapStaticFeaturedTours(locale, filters);
+  if (USE_PUBLIC_STATIC_CATALOG) {
+    return staticTours;
+  }
+
   const hasTranslations = await checkTourTranslationTable();
   const select: Prisma.TourSelect = {
     id: true,
@@ -66,16 +83,64 @@ const fetchFeaturedTours = async (
     };
   }
 
-  return prisma.tour.findMany({
-    where,
-    orderBy: [
-      { featured: "desc" },
-      { createdAt: "desc" }
-    ],
-    take: 20,
-    select
-  });
+  const tours = await prisma.tour
+    .findMany({
+      where,
+      orderBy: [
+        { featured: "desc" },
+        { createdAt: "desc" }
+      ],
+      take: 20,
+      select
+    })
+    .catch((error) => {
+      console.warn("[FeaturedToursSection] Falling back without tours", error);
+      return [];
+    });
+  return tours.length ? (tours as FeaturedTourRow[]) : staticTours;
 };
+
+type FeaturedTourRow = {
+  id: string;
+  title: string;
+  slug: string;
+  price: number;
+  shortDescription: string | null;
+  heroImage: string | null;
+  gallery: string | null;
+  location: string | null;
+  duration: string | null;
+  capacity: number | null;
+  translations?: {
+    locale?: string;
+    title: string | null;
+    shortDescription: string | null;
+    description?: string | null;
+  }[];
+};
+
+const mapStaticFeaturedTours = (
+  locale: Locale,
+  filters?: { countries?: string[]; destinations?: string[] }
+): FeaturedTourRow[] =>
+  getStaticTours({
+    country: filters?.countries?.[0],
+    destination: filters?.destinations?.[0]
+  })
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    .map((tour: StaticTour) => ({
+      id: tour.id,
+      title: getStaticTourTitle(tour, locale),
+      slug: tour.slug,
+      price: tour.price,
+      shortDescription: getStaticTourShortDescription(tour, locale),
+      heroImage: tour.heroImage,
+      gallery: JSON.stringify(tour.gallery),
+      location: tour.location,
+      duration: tour.duration,
+      capacity: tour.capacity ?? null,
+      translations: []
+    }));
 
 const formatDurationValue = (value?: string | null) => {
   if (!value) return "4 horas";
@@ -103,7 +168,7 @@ const parseGalleryImages = (gallery?: string | null) => {
   }
 };
 
-const selectRotatingTours = (tours: Awaited<ReturnType<typeof fetchFeaturedTours>>) => {
+const selectRotatingTours = (tours: FeaturedTourRow[]) => {
   if (!tours.length) return [];
   const copy = [...tours];
   for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -118,13 +183,23 @@ type Props = {
 };
 
 export default async function FeaturedToursSection({ locale }: Props) {
-  const session = await getServerSession(authOptions);
+  const session = USE_PUBLIC_STATIC_CATALOG
+    ? null
+    : await getServerSession(authOptions).catch((error) => {
+        console.warn("[FeaturedToursSection] Falling back without session", error);
+        return null;
+      });
   const userId = (session?.user as { id?: string } | null)?.id ?? null;
-  const preference = userId
-    ? await prisma.customerPreference.findUnique({
-        where: { userId },
-        select: { preferredCountries: true, preferredDestinations: true, completedAt: true, discountEligible: true, discountRedeemedAt: true }
-      })
+  const preference = !USE_PUBLIC_STATIC_CATALOG && userId
+    ? await prisma.customerPreference
+        .findUnique({
+          where: { userId },
+          select: { preferredCountries: true, preferredDestinations: true, completedAt: true, discountEligible: true, discountRedeemedAt: true }
+        })
+        .catch((error) => {
+          console.warn("[FeaturedToursSection] Falling back without customer preference", error);
+          return null;
+        })
     : null;
   const preferredCountries = (preference?.preferredCountries as string[] | undefined) ?? [];
   const preferredDestinations = (preference?.preferredDestinations as string[] | undefined) ?? [];
@@ -136,8 +211,6 @@ export default async function FeaturedToursSection({ locale }: Props) {
     destinations: preferredDestinations
   });
   const displayedTours = selectRotatingTours(tours);
-  const reviewSummary = await getTourReviewSummaryForTours(tours.map((tour) => tour.id));
-  const offerPriceMap = await getActiveOfferPriceMapForTours(tours.map((tour) => ({ id: tour.id, price: tour.price })));
 
   if (!tours.length) {
     return (
@@ -147,6 +220,19 @@ export default async function FeaturedToursSection({ locale }: Props) {
       </div>
     );
   }
+
+  const reviewSummary = USE_PUBLIC_STATIC_CATALOG
+    ? ({} as Record<string, TourReviewSummary>)
+    : await getTourReviewSummaryForTours(tours.map((tour) => tour.id)).catch((error) => {
+        console.warn("[FeaturedToursSection] Falling back without review summary", error);
+        return {} as Record<string, TourReviewSummary>;
+      });
+  const offerPriceMap = USE_PUBLIC_STATIC_CATALOG
+    ? new Map()
+    : await getActiveOfferPriceMapForTours(tours.map((tour) => ({ id: tour.id, price: tour.price }))).catch((error) => {
+        console.warn("[FeaturedToursSection] Falling back without active offers", error);
+        return new Map();
+      });
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

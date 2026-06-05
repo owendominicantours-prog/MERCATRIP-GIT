@@ -70,7 +70,7 @@ const copy = {
     days: "Dias de operacion",
     capacity: "Capacidad",
     minAge: "Edad minima",
-    fallbackIncludes: ["Soporte local de Funjet", "Confirmacion de reserva", "Detalles claros antes del pago"],
+    fallbackIncludes: ["Soporte local de Mercatrip", "Confirmacion de reserva", "Detalles claros antes del pago"],
     support: "Soporte humano antes y despues de reservar"
   },
   en: {
@@ -101,7 +101,7 @@ const copy = {
     days: "Operating days",
     capacity: "Capacity",
     minAge: "Minimum age",
-    fallbackIncludes: ["Local Funjet support", "Booking confirmation", "Clear details before payment"],
+    fallbackIncludes: ["Local Mercatrip support", "Booking confirmation", "Clear details before payment"],
     support: "Human support before and after booking"
   },
   fr: {
@@ -132,7 +132,7 @@ const copy = {
     days: "Jours d operation",
     capacity: "Capacite",
     minAge: "Age minimum",
-    fallbackIncludes: ["Support local Funjet", "Confirmation de reservation", "Details clairs avant paiement"],
+    fallbackIncludes: ["Support local Mercatrip", "Confirmation de reservation", "Details clairs avant paiement"],
     support: "Support humain avant et apres reservation"
   }
 } as const;
@@ -303,7 +303,7 @@ export default function TourMarketVariantLanding({ locale, tour, intent }: Props
     { label: t.requirements, value: tour.requirements },
     { label: t.cancellation, value: tour.cancellationPolicy },
     { label: t.confirmation, value: tour.confirmationType },
-    { label: "Funjet", value: t.support }
+    { label: "Mercatrip", value: t.support }
   ].filter((item) => Boolean(item.value)) as Array<{ label: string; value: string }>;
 
   return (

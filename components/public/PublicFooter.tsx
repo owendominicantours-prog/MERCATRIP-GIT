@@ -51,7 +51,7 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
     },
     company: {
       title: "Empresa",
-      links: ["Sobre Funjet", "Nuestra mision", "Prensa", "Equipo editorial"]
+      links: ["Sobre Mercatrip", "Nuestra mision", "Prensa", "Equipo editorial"]
     },
     collaborate: {
       title: "Servicios",
@@ -61,7 +61,7 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
       title: "Legal",
       links: ["Términos y Condiciones", "Privacidad", "Cookies", "Información Legal"]
     },
-    tagline: "Funjet - Turismo impulsado por personas, no por bots. Oficina central global."
+    tagline: "Mercatrip - Turismo impulsado por personas, no por bots. Oficina central global."
   },
   en: {
     support: {
@@ -70,7 +70,7 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
     },
     company: {
       title: "Company",
-      links: ["About Funjet", "Our mission", "Press", "Editorial Team"]
+      links: ["About Mercatrip", "Our mission", "Press", "Editorial Team"]
     },
     collaborate: {
       title: "Services",
@@ -80,7 +80,7 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
       title: "Legal",
       links: ["Terms & Conditions", "Privacy", "Cookies", "Legal information"]
     },
-    tagline: "Funjet - Tourism powered by people, not bots. Global headquarters."
+    tagline: "Mercatrip - Tourism powered by people, not bots. Global headquarters."
   },
   fr: {
     support: {
@@ -89,7 +89,7 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
     },
     company: {
       title: "Entreprise",
-      links: ["A propos de Funjet", "Notre mission", "Presse", "Equipe editoriale"]
+      links: ["A propos de Mercatrip", "Notre mission", "Presse", "Equipe editoriale"]
     },
     collaborate: {
       title: "Services",
@@ -99,15 +99,15 @@ const FOOTER_TRANSLATIONS: Record<Locale, FooterCopy> = {
       title: "Mentions légales",
       links: ["Conditions", "Confidentialité", "Cookies", "Informations juridiques"]
     },
-    tagline: "Funjet - Le tourisme porté par des personnes, pas des robots. Siège mondial."
+    tagline: "Mercatrip - Le tourisme porté par des personnes, pas des robots. Siège mondial."
   }
 };
 
 const paymentMethods = ["Visa", "Mastercard", "Amex", "PayPal", "Apple Pay", "Google Pay"];
 const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/funjet" },
-  { label: "Facebook", href: "https://www.facebook.com/funjet" },
-  { label: "TikTok", href: "https://www.tiktok.com/@funjet" }
+  { label: "Instagram", href: "https://www.instagram.com/mercatrip" },
+  { label: "Facebook", href: "https://www.facebook.com/mercatrip" },
+  { label: "TikTok", href: "https://www.tiktok.com/@mercatrip" }
 ];
 
 const shouldHidePublicFooter = (pathname: string | null) => {
@@ -162,8 +162,8 @@ export function PublicFooter() {
   }));
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-slate-900 bg-slate-950 px-6 py-10 text-sm text-gray-200 font-[var(--font-open-sans)]">
-      <div className="pointer-events-none absolute inset-0 bg-slate-950" aria-hidden="true" />
+    <footer className="relative isolate overflow-hidden border-t border-[#003d52] bg-[#002b3a] px-6 py-10 text-sm text-gray-200 font-[var(--font-open-sans)]">
+      <div className="pointer-events-none absolute inset-0 bg-[#002b3a]" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-6xl space-y-6 px-0 text-gray-400 md:hidden">
         {groups.map((group) => (
           <div key={group.title} className="rounded-2xl border border-white/10 bg-slate-900/80">
@@ -177,7 +177,7 @@ export function PublicFooter() {
             {openGroup === group.title && (
               <div className="space-y-1 px-4 pb-4 text-xs uppercase tracking-[0.3em]">
                 {group.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="block text-slate-200 transition hover:text-sky-300">
+                  <Link key={link.href} href={link.href} className="block text-slate-200 transition hover:text-brand-soft">
                     {link.label}
                   </Link>
                 ))}
@@ -194,14 +194,14 @@ export function PublicFooter() {
         </Link>
         <div className="flex flex-wrap justify-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-slate-300">
           {socialLinks.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-sky-300">
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-brand-soft">
               {link.label}
             </a>
           ))}
         </div>
         <div className="space-y-2 border-t border-white/10 pt-4 text-[0.65rem] uppercase tracking-[0.3em] text-gray-500">
           <p className="text-center font-semibold text-slate-100">{copy.tagline}</p>
-          <p className="text-center">&copy; {new Date().getFullYear()} Funjet</p>
+          <p className="text-center">&copy; {new Date().getFullYear()} Mercatrip</p>
         </div>
       </div>
 
@@ -212,7 +212,7 @@ export function PublicFooter() {
               <div key={group.title} className="space-y-3">
                 <p className="text-xs uppercase tracking-[0.3em] text-slate-400">{group.title}</p>
                 {group.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="block text-white transition hover:text-sky-300">
+                  <Link key={link.href} href={link.href} className="block text-white transition hover:text-brand-soft">
                     {link.label}
                   </Link>
                 ))}
@@ -233,7 +233,7 @@ export function PublicFooter() {
           <div className="space-y-2 md:space-y-1">
             <p className="flex flex-wrap justify-center gap-3 text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-slate-300 md:justify-start">
               {socialLinks.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-sky-300">
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="transition hover:text-brand-soft">
                   {link.label}
                 </a>
               ))}
@@ -247,7 +247,7 @@ export function PublicFooter() {
               </Link>
             </p>
             <p className="text-center text-[0.65rem] uppercase tracking-[0.3em] text-gray-500 md:text-left">
-              &copy; {new Date().getFullYear()} Funjet
+              &copy; {new Date().getFullYear()} Mercatrip
             </p>
             <p className="text-center text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-slate-200 md:text-left">
               {copy.tagline}

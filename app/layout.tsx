@@ -30,37 +30,37 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://funjet.tours"),
-  title: "Funjet | Tours, Traslados y Actividades para Reservar",
+  title: "Mercatrip | Tours, Traslados y Actividades para Reservar",
   description:
-    "Reserva tours, traslados privados y actividades con Funjet. Confirmacion inmediata, precios claros y soporte 24/7.",
+    "Reserva tours, traslados privados y actividades con Mercatrip. Confirmacion inmediata, precios claros y soporte 24/7.",
   icons: {
     icon: [
-      { url: "/logo.png", type: "image/png" },
-      { url: "/logo.png", sizes: "96x96", type: "image/png" }
+      { url: "/icon.png", type: "image/png" },
+      { url: "/icon.png", sizes: "96x96", type: "image/png" }
     ],
-    shortcut: ["/logo.png"],
-    apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }]
+    shortcut: ["/icon.png"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }]
   },
   openGraph: {
-    title: "Funjet | Tours, Traslados y Actividades para Reservar",
+    title: "Mercatrip | Tours, Traslados y Actividades para Reservar",
     description:
-      "Reserva tours, traslados privados y actividades con Funjet. Confirmacion inmediata, precios claros y soporte 24/7.",
+      "Reserva tours, traslados privados y actividades con Mercatrip. Confirmacion inmediata, precios claros y soporte 24/7.",
     url: "https://funjet.tours",
-    siteName: "Funjet",
+    siteName: "Mercatrip",
     type: "website",
     images: [
       {
         url: "https://www.funjet.tours/logo.png",
-        alt: "Funjet logo"
+        alt: "Mercatrip logo"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    site: "@funjet",
-    title: "Funjet | Tours, Traslados y Actividades",
+    site: "@mercatrip",
+    title: "Mercatrip | Tours, Traslados y Actividades",
     description:
-      "Reserva tours, traslados privados y actividades con Funjet. Confirmacion inmediata, precios claros y soporte 24/7.",
+      "Reserva tours, traslados privados y actividades con Mercatrip. Confirmacion inmediata, precios claros y soporte 24/7.",
     images: ["https://www.funjet.tours/logo.png"]
   }
 };
